@@ -1,68 +1,13 @@
-name: Release pedagog-expert.ru over SFTP
+name: Switch to project service deployment
 on:
   push:
     branches: [main]
-  workflow_dispatch:
-    inputs:
-      directory:
-        description: Confirmed SFTP document root, optional
-        type: string
-        required: false
-
-permissions:
-  contents: read
+permissions: {}
 concurrency:
   group: pedagog-expert-hosting
-  cancel-in-progress: false
-
+  cancel-in-progress: true
 jobs:
-  release:
-    if: github.repository == 'SNTAMO/pedagog-expert' && github.ref == 'refs/heads/main'
+  transition:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Build and verify static site
-        env:
-          ALLOW_INDEX: '0'
-          NEXT_PUBLIC_SERVER_URL: 'https://pedagog-expert.ru'
-          NEXT_TELEMETRY_DISABLED: '1'
-        run: |
-          npm ci --no-audit --no-fund
-          npm run build
-          node scripts/export-sftp.mjs "$RUNNER_TEMP/pedagog-export"
-      - name: Save the tested SFTP release
-        uses: actions/upload-artifact@v4
-        with:
-          name: pedagog-expert-static-${{ github.sha }}
-          path: ${{ runner.temp }}/pedagog-export/out
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 7
-      - name: Find the site directory through SFTP
-        env:
-          SFTP_ENV: ${{ secrets.SFTP_ENV }}
-          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-        run: python3 ops/with-sftp-env.py bash ops/discover-sftp.sh
-      - name: Install the SFTP client on the runner
-        run: |
-          python3 -m venv "$RUNNER_TEMP/sftp-client"
-          "$RUNNER_TEMP/sftp-client/bin/pip" --disable-pip-version-check install paramiko==4.0.0
-      - name: Upload by SFTP and verify the public website
-        env:
-          SFTP_ENV: ${{ secrets.SFTP_ENV }}
-          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-          SFTP_REMOTE_DIR: ${{ inputs.directory || vars.SFTP_REMOTE_DIR }}
-        run: |
-          python3 ops/with-sftp-env.py bash -euc '
-            source ops/sftp-session.sh
-            export SFTP_KNOWN_HOSTS="$known"
-            "$RUNNER_TEMP/sftp-client/bin/python" ops/publish-sftp.py "$RUNNER_TEMP/pedagog-export/out"
-          '
+      - run: echo "The static publication was superseded by the server-side Node build."
