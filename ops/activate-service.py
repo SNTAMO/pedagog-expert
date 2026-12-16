@@ -120,9 +120,9 @@ def main():
                 dest.unlink(missing_ok=True)
             touched.append(name)
         env = {**os.environ, **OPTIONS, "NEXT_TELEMETRY_DISABLED": "1", "npm_config_include": "dev"}
-        subprocess.run(["npm", "ci"], env=env, check=True)
+        subprocess.run(["npm", "ci"], env=env, stdin=subprocess.DEVNULL, check=True)
         print("npm ci completed.")
-        subprocess.run(["npm", "run", "build"], env=env, check=True)
+        subprocess.run(["npm", "run", "build"], env=env, stdin=subprocess.DEVNULL, check=True)
         if not (ROOT / ".next/BUILD_ID").is_file():
             raise RuntimeError("Build is missing .next/BUILD_ID")
         print("npm run build completed.")

@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: pedagog-expert-hosting
+  group: pedagog-expert-systemd
   cancel-in-progress: false
 jobs:
   deploy:
