@@ -1,0 +1,37 @@
+{
+  "name": "seo-zavod-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Стартер сайта SEO-завода: Next.js 15 + MDX-контент фабрики, режимы site и blog",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "check": "node scripts/check-local.mjs",
+    "layout": "node scripts/layout-check.mjs"
+  },
+  "dependencies": {
+    "gray-matter": "4.0.3",
+    "next": "15.5.25",
+    "next-mdx-remote": "6.0.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.1",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "20.19.9",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.1",
+    "eslint": "9.39.1",
+    "eslint-config-next": "15.5.25",
+    "playwright-core": "1.59.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
+  }
+}

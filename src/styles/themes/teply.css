@@ -1,0 +1,33 @@
+/* ── Тёплое направление: кремовая бумага + терракота ─────────────────────────
+   Куда годится: услуги для людей, мастерские, локальный бизнес, всё, где
+   уместна человеческая интонация. Акцент один — терракотовый; всё остальное
+   держится на бумаге и типографике, а не на цвете.
+   Радиусы намеренно РАЗНЫЕ по ролям: у поля ввода и у секции не может быть
+   одинакового скругления, иначе страница читается как набор одинаковых плиток. */
+[data-theme='teply'] {
+  --bg: #faf6f0;
+  --surface: #ffffff;
+  --surface-sunk: #f2ebe1;
+  --ink: #2b2320;
+  --ink-soft: #5c4f48;
+  --muted: #857468;
+  --rule: #e3d8ca;
+  --rule-strong: #cbb9a4;
+  --accent: #b4522e;
+  --accent-hover: #983f1f;
+  --accent-ink: #fffaf5;
+  --accent-soft: #f7e5da;
+  --focus: #7a4630;
+
+  --face-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --face-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Roboto, Arial, sans-serif;
+
+  --rad-field: 10px;
+  --rad-button: 14px;
+  --rad-card: 20px;
+  --rad-media: 24px;
+  --rad-slab: 32px;
+
+  --elev-raised: 0 1px 2px rgb(43 35 32 / 0.05), 0 8px 24px -14px rgb(43 35 32 / 0.28);
+  --elev-sticky: 0 -6px 24px -14px rgb(43 35 32 / 0.35);
+}

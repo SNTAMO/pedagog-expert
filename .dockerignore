@@ -1,0 +1,14 @@
+node_modules
+.next
+.next-build
+.github
+ops
+out
+.git
+.env
+.env.local
+.env.*
+data/leads/*.jsonl
+*.md
+!README.md
+.DS_Store

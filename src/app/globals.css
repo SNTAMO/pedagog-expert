@@ -1,0 +1,516 @@
+@import 'tailwindcss';
+@import '../styles/pedagog.css';
+
+@import '../styles/themes/teply.css';
+@import '../styles/themes/strogiy.css';
+@import '../styles/themes/svezhiy.css';
+
+@source '../../src';
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Токены Tailwind.
+
+   ⚠️ Грабля, на которой теряют полдня: если объявить цвет как готовое значение,
+   а тему переключать переменной, модификаторы прозрачности (`bg-accent/10`)
+   молча перестают работать — Tailwind подставит цвет темы по умолчанию.
+   Поэтому здесь `@theme inline`: утилита получает саму `var(--accent)`, а не
+   ссылку на копию, и `color-mix` для `/10` считается уже от значения текущей
+   темы. Проверяется на живой странице, а не в переменных: см. блок
+   `.mix-check` внизу файла — он окрашен через `/12` и должен быть заметно
+   светлее сплошного акцента.
+   ───────────────────────────────────────────────────────────────────────── */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunk: var(--surface-sunk);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-display: var(--face-display);
+  --font-text: var(--face-text);
+
+  --radius-field: var(--rad-field);
+  --radius-button: var(--rad-button);
+  --radius-card: var(--rad-card);
+  --radius-media: var(--rad-media);
+  --radius-slab: var(--rad-slab);
+
+  --shadow-raised: var(--elev-raised);
+  --shadow-sticky: var(--elev-sticky);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Липкая шапка не должна накрывать заголовок, на который ведёт оглавление. */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--face-text);
+    /* 17px, а не 16: основной текст на 16 читается мелко на широких экранах,
+       а верхняя граница 18 оставлена для крупных разрешений (ниже, в clamp). */
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--face-display);
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  /* Разный интерлиньяж по уровням: одинаковый на заголовке и на абзаце —
+     первый признак вёрстки «по умолчанию». */
+  h1 { line-height: 1.08; letter-spacing: -0.015em; }
+  h2 { line-height: 1.18; letter-spacing: -0.01em; }
+  h3 { line-height: 1.28; }
+
+  a { color: inherit; }
+
+  /* Видимый фокус обязателен: без него по сайту нельзя ходить с клавиатуры. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  img, video { max-width: 100%; height: auto; }
+}
+
+/* ── Тело материала ─────────────────────────────────────────────────────────
+   Два режима одной типографики.
+
+   `.prose` — сплошной текст (статья, юр-страница): одна колонка 65–75 символов.
+
+   `.mdx-blocks` — страница, собранная из блоков: секции блоков идут во всю
+   ширину и приносят свой ритм сами, а обычный markdown между ними всё равно
+   обязан лечь в колонку и совпасть по краям с контейнером блока (46rem + те же
+   боковые поля). Без этого текст между секциями растягивался на всю ширину и
+   страница разъезжалась.
+
+   Это не «prose из плагина», а свой набор: крупные отбивки между разделами и
+   заметно более мелкий шаг внутри абзацев. */
+.prose {
+  max-width: 68ch;
+}
+.prose > * + * { margin-top: 1.1em; }
+
+.mdx-blocks > :where(p, ul, ol, h2, h3, h4, blockquote, pre, hr, figure, .table-scroll) {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 640px) {
+  .mdx-blocks > :where(p, ul, ol, h2, h3, h4, blockquote, pre, hr, figure, .table-scroll) {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+}
+.mdx-blocks > :where(p, ul, ol, h2, h3, h4, blockquote, pre, hr, figure)
+  + :where(p, ul, ol, h2, h3, h4, blockquote, pre, hr, figure) {
+  margin-top: 1.1em;
+}
+
+:is(.prose, .mdx-blocks) h2 {
+  margin-top: 2.4em;
+  margin-bottom: 0.6em;
+  font-size: clamp(1.35rem, 1.2rem + 0.75vw, 1.75rem);
+}
+:is(.prose, .mdx-blocks) h3 {
+  margin-top: 1.8em;
+  margin-bottom: 0.4em;
+  font-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+}
+:is(.prose, .mdx-blocks) p { color: var(--ink-soft); }
+:is(.prose, .mdx-blocks) strong { color: var(--ink); font-weight: 650; }
+/* Ссылки тела статьи. `:not(:where(.not-prose, .not-prose *))` — не украшение:
+   селектор `:is(.prose,.mdx-blocks) a` имеет специфичность 0,1,1 и перебивает
+   утилиту `.text-accent-ink` (0,1,0). Как только во врезке вместо формы стоит
+   кнопка-ССЫЛКА (а так делают все, у кого заявки идут в мессенджер), она
+   получает color: var(--accent) поверх заливки bg-accent — текст того же цвета,
+   что фон, контраст 1:1, кнопка читается как пустой прямоугольник. Найдено на
+   живом сайте участника 20.09.2026: невидимой была главная кнопка «отправить
+   заявку» во всех статьях блога. Класс `not-prose` у врезки стоял, но здесь
+   `.prose` свёрстан руками, без плагина Tailwind Typography, и сам по себе
+   `not-prose` не значит ничего — исключение нужно записать явно. */
+:is(.prose, .mdx-blocks) a:not(:where(.not-prose, .not-prose *)) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+:is(.prose, .mdx-blocks) a:not(:where(.not-prose, .not-prose *)):hover { color: var(--accent-hover); }
+
+/* Вторая страховка на тот же случай: что бы ни случилось с каскадом, подпись
+   кнопки с заливкой акцентом красится «чернилами по акценту», а не акцентом. */
+:is(.prose, .mdx-blocks) a:where(.bg-accent, .bg-accent-hover) {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+:is(.prose, .mdx-blocks) ul,
+:is(.prose, .mdx-blocks) ol { padding-left: 1.3em; color: var(--ink-soft); }
+:is(.prose, .mdx-blocks) ul { list-style: disc; }
+:is(.prose, .mdx-blocks) ol { list-style: decimal; }
+:is(.prose, .mdx-blocks) li + li { margin-top: 0.45em; }
+/* Маркер списка — цветом бренда, как в эталоне: обычный чёрный кружок
+   читается как «по умолчанию», номер — тем же весом, что и текст. */
+:is(.prose, .mdx-blocks) ul > li::marker { color: var(--accent); }
+:is(.prose, .mdx-blocks) ol > li::marker {
+  color: var(--ink);
+  font-family: var(--face-display);
+  font-weight: 600;
+}
+
+/* Чек-лист: `- [ ] пункт` из markdown. Класс ставит remark-плагин
+   (src/lib/remark-checklist.ts), а `<input>` остаётся только в форме —
+   серые отключённые чекбоксы в тексте выглядят как сломанная форма.
+   Квадрат — рамка цветом бренда; `[x]` — заполненный, с галочкой. */
+:is(.prose, .mdx-blocks) ul.checklist { list-style: none; padding-left: 0; }
+:is(.prose, .mdx-blocks) .checklist > li { position: relative; padding-left: 1.9em; }
+:is(.prose, .mdx-blocks) .checklist > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.32em;
+  width: 1.05em;
+  height: 1.05em;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+}
+:is(.prose, .mdx-blocks) .checklist > li.is-done::before {
+  background: var(--accent);
+}
+:is(.prose, .mdx-blocks) .checklist > li.is-done::after {
+  content: '';
+  position: absolute;
+  left: 0.36em;
+  top: 0.42em;
+  width: 0.32em;
+  height: 0.6em;
+  border: solid var(--accent-ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+:is(.prose, .mdx-blocks) blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.15em 0 0.15em 1.1em;
+  color: var(--ink);
+  font-family: var(--face-display);
+  font-size: 1.08em;
+}
+:is(.prose, .mdx-blocks) code {
+  background: var(--surface-sunk);
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+  font-size: 0.92em;
+}
+/* Код переносится по строкам, а не уезжает лентой вбок (методичка сайтов, 05 §7): лента
+   внутри статьи — та же поломка, что прокрутка страницы. */
+:is(.prose, .mdx-blocks) pre {
+  background: var(--surface-sunk);
+  border-radius: var(--rad-card);
+  padding: 1rem 1.1rem;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+:is(.prose, .mdx-blocks) pre code { background: none; padding: 0; }
+:is(.prose, .mdx-blocks) hr { border: 0; border-top: 1px solid var(--rule); margin: 2.2em 0; }
+
+/* Списки внутри блоков размечены компонентом, а не типографикой тела —
+   маркеры и отступы им не нужны. */
+.mdx-blocks section :where(ul, ol) { list-style: none; padding-left: 0; }
+.mdx-blocks section :where(li + li) { margin-top: 0; }
+
+/* ── Лид-ответ «Коротко» ────────────────────────────────────────────────────
+   Первый абзац статьи — прямой ответ на запрос. Из него берут цитату ИИ-поиск
+   и сниппет, и на нём висят 20 баллов из 100 в geo_citability (text_limits:
+   LEDE_MIN/MAX = 25–90 слов). До 1.21.6 он рисовался рядовым абзацем и тонул
+   в тексте: содержание было на месте, а статья читалась бедно.
+
+   Цепляемся за ПОЗИЦИЮ, а не только за класс. Промпт писателя просит обернуть
+   лид в `<p class="b-lede-p">`, но модель ставит его не всегда, и на живой
+   статье участника класса не оказалось вовсе — оформление, завязанное только
+   на класс, молча пропало бы. `p:first-child` работает независимо от модели.
+
+   Бейдж налезает на верхний край — приём эталона (buropraktika): это метка
+   типа контента, функциональная деталь, а не декорация. */
+:is(.prose, .mdx-blocks) > p:first-child,
+:is(.prose, .mdx-blocks) > p.b-lede-p {
+  position: relative;
+  margin-top: 1.8em;
+  margin-bottom: 2.6em;
+  padding: 1.9rem 1.4rem 1.5rem;
+  background: var(--accent-soft);
+  border-radius: var(--rad-card);
+  font-size: 1.06em;
+  line-height: 1.62;
+  color: var(--ink);
+}
+:is(.prose, .mdx-blocks) > p:first-child::before,
+:is(.prose, .mdx-blocks) > p.b-lede-p::before {
+  content: "Коротко";
+  position: absolute;
+  top: -0.78em;
+  left: 1.4rem;
+  padding: 0.38em 0.85em;
+  border-radius: var(--rad-field);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--face-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@media (min-width: 640px) {
+  :is(.prose, .mdx-blocks) > p:first-child,
+  :is(.prose, .mdx-blocks) > p.b-lede-p { padding: 2.1rem 1.9rem 1.7rem; }
+}
+
+/* Врезка в теле статьи: «Важно» и произвольная. Тот же приём бейджа, другой
+   тон. Ставится автором/агентом руками: <div class="callout">…</div>. */
+:is(.prose, .mdx-blocks) .callout {
+  position: relative;
+  margin: 2.4em 0;
+  padding: 1.9rem 1.4rem 1.4rem;
+  background: var(--surface-sunk);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-card);
+}
+:is(.prose, .mdx-blocks) .callout::before {
+  content: "Важно";
+  position: absolute;
+  top: -0.78em;
+  left: 1.4rem;
+  padding: 0.38em 0.85em;
+  border-radius: var(--rad-field);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--face-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+:is(.prose, .mdx-blocks) .callout > :first-child { margin-top: 0; }
+:is(.prose, .mdx-blocks) .callout > :last-child { margin-bottom: 0; }
+
+/* ── Слоты в теле статьи ────────────────────────────────────────────────────
+   Врезка с формой, аккордеон вопросов и «Источники» стоят ВНУТРИ .prose —
+   на месте маркеров фабрики. Ритм тела задаёт owl-селектор выше, поэтому
+   собственные отступы блокам даём здесь, а не утилитами (в Tailwind v4
+   утилиты лежат в @layer и проигрывают этим правилам). */
+.prose > .inline-cta { margin-top: 2.2em; margin-bottom: 2.2em; }
+.inline-cta {
+  padding: 1.5rem 1.4rem;
+  border-radius: var(--rad-card);
+  background: var(--accent-soft);
+}
+@media (min-width: 640px) { .inline-cta { padding: 1.75rem 1.9rem; } }
+
+.prose > .faq, .prose > .sources { margin-top: 2.6em; }
+.prose > .faq h2, .prose > .sources h2 { margin-top: 0; }
+.faq h2 { margin-bottom: 0.7em; }
+
+/* FAQ — <details> в рамке одного токена; раскрытый выделяется цветом рамки,
+   а не тенью. Плюс поворачивается в крестик — как в эталоне buropraktika. */
+.faq-list { display: grid; gap: 0.6rem; }
+.faq-item {
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-card);
+  background: var(--surface);
+  transition: border-color 0.18s ease;
+}
+.faq-item[open] { border-color: var(--accent); }
+.faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  font-family: var(--face-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-plus {
+  flex: none;
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  transition: transform 0.22s ease;
+}
+.faq-plus::before, .faq-plus::after {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+  border-radius: 1px;
+}
+.faq-plus::before { left: 0.4rem; right: 0.4rem; top: calc(50% - 1px); height: 2px; }
+.faq-plus::after { top: 0.4rem; bottom: 0.4rem; left: calc(50% - 1px); width: 2px; }
+.faq-item[open] .faq-plus { transform: rotate(45deg); }
+.faq-body { padding: 0 1.25rem 1.1rem; }
+.faq-body p { margin: 0; color: var(--ink-soft); }
+
+/* «Источники» — блок на мягком фоне, а не ещё один раздел текста. Заголовок
+   остаётся h2 (по нему блок находит приёмка), но мельче: это приложение к
+   статье, а не её часть. */
+.sources {
+  padding: 1.3rem 1.4rem;
+  border-radius: var(--rad-card);
+  background: var(--surface-sunk);
+}
+.prose .sources h2 { font-size: 1.05rem; margin-bottom: 0.7em; }
+.sources ul { list-style: none; padding-left: 0; display: grid; gap: 0.5rem; font-size: 0.95rem; }
+.sources li { position: relative; padding-left: 1.1rem; }
+.sources li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.5rem;
+  height: 2px;
+  background: var(--accent);
+}
+.sources-note { color: var(--muted); }
+
+/* ── Сетка карточек ─────────────────────────────────────────────────────────
+   Одна раскладка на ленту, рубрику, «Читайте также» и «Из блога». Правила
+   (см. CardGrid в components/ui.tsx):
+   · колонок = число карточек, но не больше трёх, числом, не auto-fit;
+   · нечётный хвост — последняя карточка на остаток ряда (data-tail-*,
+     порт fillLastRow из Петровки); одна карточка — WideCard, сюда не попадает;
+   · разделители — рамки ячеек одного токена --rule, НЕ фон контейнера с
+     gap: 1px (он красит и пустые ячейки);
+   · до 640px — одна колонка. */
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+.card-grid > li {
+  min-width: 0;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 640px) {
+  .card-grid[data-cols='2'], .card-grid[data-cols='3'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-grid[data-tail-2='1'] > li:last-child { grid-column: span 2; }
+}
+@media (min-width: 1024px) {
+  .card-grid[data-cols='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card-grid[data-cols='3'] > li:last-child { grid-column: span 1; }
+  .card-grid[data-cols='3'][data-tail-3='1'] > li:last-child { grid-column: span 3; }
+  .card-grid[data-cols='3'][data-tail-3='2'] > li:last-child { grid-column: span 2; }
+}
+
+/* Таблица: вбок не прокручивается и не обрезается ни на какой ширине (методичка сайтов,
+   05 §7; грабли 29.09 и 06.10.2026). Прежняя обёртка `overflow-x: auto` + `min-width: 34rem`
+   давала ленту, которую листают пальцем, — владелец считает её той же поломкой, что
+   прокрутку страницы. А `overflow: hidden` вместо неё прячет правые столбцы молча.
+   - перенос по слогам слов от 10 букв: длинное слово перестаёт задавать ширину столбца, и
+     таблица ужимается до колонки текста; короткие слова целые. НЕ overflow-wrap: anywhere — он
+     тоже ужимает, но рвёт посреди любое слово: узкий по содержимому столбец получал «Точеч/ный»
+     (top-santehnika, 06.10.2026). overflow: hidden ниже — только под скругление рамки;
+   - 5+ колонок — плотнее поля и мельче шрифт;
+   - тесно — строки карточками с подписями из шапки (`data-label` ставит
+     src/lib/remark-table-labels.ts, блоки — сами). Порог — по ширине самой таблицы
+     (container query), а не окна: колонку статьи сужает боковая панель. */
+.table-scroll {
+  container: tbl / inline-size;
+  margin: 1.4em 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-card);
+  overflow: hidden;
+}
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.table-scroll th, .table-scroll td {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+}
+.table-scroll th {
+  background: var(--surface-sunk);
+  font-family: var(--face-display);
+  font-weight: 600;
+}
+.table-scroll tr:last-child td { border-bottom: 0; }
+.table-scroll:has(th:nth-child(5)) table { font-size: 0.875em; }
+.table-scroll:has(th:nth-child(5)) :is(th, td) { padding: 0.6rem 0.65rem; }
+
+/* Карточки: шапка скрыта, первая ячейка — заголовок карточки, остальные — «подпись / значение».
+   Таблица в 1–2 столбца остаётся таблицей с переносом. Пороги: 3–4 колонки уже 520 px
+   (телефон), 5+ колонок уже 760 px. */
+@container tbl (max-width: 520px) {
+  .table-scroll:has(th:nth-child(3)) thead { display: none; }
+  .table-scroll:has(th:nth-child(3)) :is(table, tbody, tr, td) { display: block; width: 100%; }
+  .table-scroll:has(th:nth-child(3)) tr { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--rule); }
+  .table-scroll:has(th:nth-child(3)) tr:last-child { border-bottom: 0; }
+  .table-scroll:has(th:nth-child(3)) td { padding: 0; border: 0; hyphens: manual; }
+  .table-scroll:has(th:nth-child(3)) td:first-child { font-weight: 600; color: var(--ink); }
+  .table-scroll:has(th:nth-child(3)) td:not(:first-child)[data-label]::before { content: attr(data-label); display: block; font-size: 0.8em; color: var(--muted); }
+}
+@container tbl (max-width: 759px) {
+  .table-scroll:has(th:nth-child(5)) thead { display: none; }
+  .table-scroll:has(th:nth-child(5)) :is(table, tbody, tr, td) { display: block; width: 100%; }
+  .table-scroll:has(th:nth-child(5)) tr { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--rule); }
+  .table-scroll:has(th:nth-child(5)) tr:last-child { border-bottom: 0; }
+  .table-scroll:has(th:nth-child(5)) td { padding: 0; border: 0; hyphens: manual; }
+  .table-scroll:has(th:nth-child(5)) td:first-child { font-weight: 600; color: var(--ink); }
+  .table-scroll:has(th:nth-child(5)) td:not(:first-child)[data-label]::before { content: attr(data-label); display: block; font-size: 0.8em; color: var(--muted); }
+}
+
+/* Проверка прозрачностей на живой странице (см. комментарий у @theme):
+   если модификатор `/12` сломан, этот блок станет сплошным акцентом. */
+.mix-check { background: color-mix(in oklab, var(--accent) 12%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* FRDO article diagram: readable text in both layouts, no raster assets. */
+.frdo-check-diagram {margin:2rem 0;}
+.frdo-check-diagram svg {width:100%;height:auto;font-family:Arial,sans-serif;}
+.frdo-check-diagram .frdo-diagram-narrow {display:none;}
+.frdo-check-diagram figcaption {margin-top:.75rem;color:var(--muted);font-size:.9rem;line-height:1.6;}
+@media(max-width:600px){.frdo-check-diagram .frdo-diagram-wide{display:none}.frdo-check-diagram .frdo-diagram-narrow{display:block}}

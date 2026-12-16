@@ -1,0 +1,52 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { NextConfig } from 'next';
+import { loadRedirects } from './scripts/redirects.mjs';
+
+/**
+ * Публичный адрес сайта обязателен на сборке. Без него canonical, og:url,
+ * sitemap и JSON-LD молча собираются с localhost и уезжают в прод — это
+ * самая дорогая опечатка запуска, поэтому падаем сразу и по-русски.
+ */
+const serverUrl = process.env.NEXT_PUBLIC_SERVER_URL?.trim();
+if (!serverUrl) {
+  throw new Error(
+    'NEXT_PUBLIC_SERVER_URL не задана — нужен публичный адрес сайта '
+    + '(например https://example.ru, без слэша на конце). Скопируй .env.example в .env.',
+  );
+}
+
+/**
+ * Один рычаг индексации на два механизма. robots.txt защищает от честного
+ * робота, заголовок X-Robots-Tag — от нечестного и от прямых ссылок на
+ * страницу: robots.txt запрещает обход, но не запрещает попадание в индекс.
+ */
+const allowIndex = process.env.ALLOW_INDEX === '1';
+
+const nextConfig: NextConfig = {
+  experimental: { webpackBuildWorker: false, workerThreads: process.platform === 'win32', cpus: 2 },
+  distDir: process.env.SEO_BUILD_CHECK === '1' ? '.next-build' : '.next',
+  output: 'standalone',
+  devIndicators: false,
+  // Dev cache changes while local preview runs; it is not a deployment dependency.
+  outputFileTracingExcludes: { '*': ['./.next/cache/**'] },
+  // Корень трассировки — сам проект. Без этого Next при сборке ищет lock-файл
+  // выше по дереву и может собрать standalone от чужого каталога: в докере
+  // это оборачивается «Cannot find module» уже на запуске.
+  outputFileTracingRoot: path.dirname(fileURLToPath(import.meta.url)),
+  poweredByHeader: false,
+  async redirects() {
+    return loadRedirects();
+  },
+  async headers() {
+    if (allowIndex) return [];
+    return [
+      {
+        source: '/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
+};
+
+export default nextConfig;

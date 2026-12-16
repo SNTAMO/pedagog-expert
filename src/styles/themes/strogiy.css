@@ -1,0 +1,33 @@
+/* ── Строгое направление: графит + один акцент ───────────────────────────────
+   Куда годится: b2b, инженерия, юридические и финансовые услуги, всё, где
+   лишний цвет читается как несерьёзность. Акцент ровно один и появляется
+   только на действии — на кнопке, ссылке и активном пункте, больше нигде.
+   Текст набран антиквой, заголовки — гротеском: это разные роли, а не
+   «два шрифта для разнообразия». */
+[data-theme='strogiy'] {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --surface-sunk: #eceef0;
+  --ink: #16191d;
+  --ink-soft: #3d444c;
+  --muted: #6b747e;
+  --rule: #dde1e5;
+  --rule-strong: #b9c0c8;
+  --accent: #1d4ed8;
+  --accent-hover: #163ba8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4ebfb;
+  --focus: #1d4ed8;
+
+  --face-display: 'Helvetica Neue', Helvetica, Arial, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --face-text: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, 'Times New Roman', serif;
+
+  --rad-field: 6px;
+  --rad-button: 8px;
+  --rad-card: 14px;
+  --rad-media: 16px;
+  --rad-slab: 20px;
+
+  --elev-raised: 0 1px 2px rgb(22 25 29 / 0.06), 0 10px 28px -18px rgb(22 25 29 / 0.4);
+  --elev-sticky: 0 -6px 22px -14px rgb(22 25 29 / 0.4);
+}

@@ -1,0 +1,3 @@
+import Link from 'next/link';
+export const metadata={title:'Демонстрационная форма | Педагог Эксперт',description:'Локальный просмотр формы заявки. В демонстрационном режиме обращения не отправляются и не сохраняются.',robots:{index:false,follow:false},alternates:{canonical:'/spasibo'}};
+export default function ThanksPage(){return <section className="ped-section"><div className="ped-container ped-reading"><h1>Форма работает в демонстрационном режиме</h1><p className="ped-lead">Заявки пока не отправляются и не сохраняются. Здесь можно посмотреть сайт и выбрать программу.</p><Link className="ped-button" href="/programmy">Вернуться к программам</Link></div></section>;}
