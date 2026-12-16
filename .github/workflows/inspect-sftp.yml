@@ -20,3 +20,9 @@ jobs:
           SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
         run: python3 ops/with-sftp-env.py bash ops/inspect-service.sh
+      - name: Verify public pages against the current main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          revision=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          bash ops/verify-site.sh https://pedagog-expert.ru "$revision"
