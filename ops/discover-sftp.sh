@@ -9,8 +9,11 @@ home=$(sed -n 's/^Remote working directory: //p' <<<"$listing")
 [[ "$home" == /* && "$home" != *$'\n'* && "$home" != *$'\r'* && "$home" != *'"'* && "$home" != *'\'* ]]
 printf 'Authenticated SFTP starting directory: %s\n' "$home"
 paths=(www wwwroot public_html httpdocs htdocs web pedagog-expert.ru www/pedagog-expert.ru
-  /var/www/pedagog-expert.ru /var/www/pedagog-expert.ru/public_html /var/www/html /srv/www/pedagog-expert.ru
-  /var/lib/pedagog-expert/sftp-inbox)
+  www/pedagog-expert.ru/public_html domains/pedagog-expert.ru/public_html
+  /var/www/pedagog-expert.ru /var/www/pedagog-expert.ru/public_html /var/www/html /srv/www/pedagog-expert.ru)
+if [[ "$SFTP_USERNAME" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+  paths+=("/var/www/$SFTP_USERNAME/data/www/pedagog-expert.ru")
+fi
 {
   for dir in "${paths[@]}"; do
     printf 'cd "%s"\n-cd "%s"\npwd\n' "$home" "$dir"
