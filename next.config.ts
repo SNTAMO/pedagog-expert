@@ -54,4 +54,12 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const staticExport: NextConfig = {
+  ...nextConfig,
+  output: 'export',
+  trailingSlash: true,
+  images: { unoptimized: true },
+  headers: undefined,
+  redirects: undefined,
+};
+export default process.env.PEDAGOG_SFTP_EXPORT === '1' ? staticExport : nextConfig;

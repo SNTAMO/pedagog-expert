@@ -1,21 +1,16 @@
-name: Release pedagog-expert.ru
+name: Release pedagog-expert.ru over SFTP
 on:
   push:
     branches: [main]
   workflow_dispatch:
     inputs:
-      bootstrap:
-        description: Configure this project's empty Debian 13 VPS before deploying
-        type: boolean
-        default: false
-      login:
-        description: Initial VPS login (only for bootstrap)
+      directory:
+        description: Confirmed SFTP document root, optional
         type: string
         required: false
 
 permissions:
   contents: read
-
 concurrency:
   group: pedagog-expert-hosting
   cancel-in-progress: false
@@ -24,83 +19,50 @@ jobs:
   release:
     if: github.repository == 'SNTAMO/pedagog-expert' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    env:
-      VPS_HOST: '212.193.186.25'
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build and test the exact image for this domain
-        shell: bash
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify static site
+        env:
+          ALLOW_INDEX: '0'
+          NEXT_PUBLIC_SERVER_URL: 'https://pedagog-expert.ru'
+          NEXT_TELEMETRY_DISABLED: '1'
         run: |
-          set -euo pipefail
-          printf '%s\n' "$GITHUB_SHA" > public/deployment-revision.txt
-          tag="pedagog-expert:$GITHUB_SHA"
-          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-            --build-arg NEXT_PUBLIC_SERVER_URL=https://pedagog-expert.ru --build-arg ALLOW_INDEX=0 -t "$tag" .
-          container=$(docker run -d -p 127.0.0.1::3000 -e ALLOW_INDEX=0 -e NEXT_PUBLIC_SERVER_URL=https://pedagog-expert.ru "$tag")
-          trap 'docker rm -f "$container" > /dev/null' EXIT
-          endpoint="http://$(docker port "$container" 3000/tcp)"
-          for i in {1..30}; do
-            if curl -fsS --max-time 2 "$endpoint/robots.txt" >/dev/null 2>&1; then break; fi
-            sleep 2
-          done
-          bash ops/verify-site.sh "$endpoint" "$GITHUB_SHA"
-          docker save "$tag" | gzip -1 > "$RUNNER_TEMP/pedagog-expert.tar.gz"
-      - name: Keep the tested image for this release
+          npm ci --no-audit --no-fund
+          npm run build
+          node scripts/export-sftp.mjs "$RUNNER_TEMP/pedagog-export"
+      - name: Save the tested SFTP release
         uses: actions/upload-artifact@v4
         with:
-          name: pedagog-expert-${{ github.sha }}
-          path: ${{ runner.temp }}/pedagog-expert.tar.gz
+          name: pedagog-expert-static-${{ github.sha }}
+          path: ${{ runner.temp }}/pedagog-export/out
+          include-hidden-files: true
           if-no-files-found: error
-          retention-days: 3
-      - name: Verify hosting access and domain DNS
-        shell: bash
+          retention-days: 7
+      - name: Find the site directory through SFTP
         env:
-          VPS_FINGERPRINT: ${{ secrets.REG_VPS_ED25519_SHA256 }}
-          DEPLOY_KEY: ${{ secrets.REG_VPS_DEPLOY_KEY }}
+          SFTP_ENV: ${{ secrets.SFTP_ENV }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: python3 ops/with-sftp-env.py bash ops/discover-sftp.sh
+      - name: Install the SFTP client on the runner
         run: |
-          set -euo pipefail
-          umask 077
-          ready=yes
-          ips=$(getent ahostsv4 pedagog-expert.ru | awk '{print $1}' | sort -u || true)
-          printf 'Domain IPv4: %s\n' "${ips:-none}"
-          if [[ "$ips" != "$VPS_HOST" ]]; then echo '::error::Domain A record does not point to this VPS'; ready=no; fi
-          if [[ -z "$DEPLOY_KEY" ]]; then echo '::error::Missing REG_VPS_DEPLOY_KEY'; ready=no; fi
-          if [[ -z "$VPS_FINGERPRINT" ]]; then echo '::error::Missing trusted REG_VPS_ED25519_SHA256'; ready=no; fi
-          bash ops/prepare-ssh.sh || ready=no
-          [[ "$ready" == yes ]]
-          printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/pedagog_key"
-          ssh-keygen -y -P '' -f "$RUNNER_TEMP/pedagog_key" > "$RUNNER_TEMP/deploy.pub"
-      - name: Configure the VPS for its first release
-        if: github.event_name == 'workflow_dispatch' && inputs.bootstrap
-        shell: bash
+          python3 -m venv "$RUNNER_TEMP/sftp-client"
+          "$RUNNER_TEMP/sftp-client/bin/pip" --disable-pip-version-check install paramiko==4.0.0
+      - name: Upload by SFTP and verify the public website
         env:
-          VPS_FINGERPRINT: ${{ secrets.REG_VPS_ED25519_SHA256 }}
-          VPS_LOGIN: ${{ inputs.login }}
-          VPS_PASSWORD: ${{ secrets.REG_VPS_BOOTSTRAP_PASSWORD }}
+          SFTP_ENV: ${{ secrets.SFTP_ENV }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_REMOTE_DIR: ${{ inputs.directory || vars.SFTP_REMOTE_DIR }}
         run: |
-          set -euo pipefail
-          : "${VPS_PASSWORD:?Missing temporary bootstrap credential}"
-          [[ "$VPS_LOGIN" =~ ^[a-z_][a-z0-9_-]*$ ]]
-          source ops/prepare-ssh.sh
-          askpass="$RUNNER_TEMP/pedagog_askpass"
-          printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$VPS_PASSWORD"' > "$askpass"
-          chmod 700 "$askpass"
-          export SSH_ASKPASS="$askpass" SSH_ASKPASS_REQUIRE=force DISPLAY=:0
-          tar czf - -C ops bootstrap.sh receive.sh verify-site.sh -C "$RUNNER_TEMP" deploy.pub | \
-            ssh "${ssh_opts[@]}" -o PubkeyAuthentication=no -o PreferredAuthentications=password -o NumberOfPasswordPrompts=1 \
-              -l "$VPS_LOGIN" "$VPS_HOST" 'set -eu; umask 077; d=$(mktemp -d); trap '\''rm -f "$d"/bootstrap.sh "$d"/receive.sh "$d"/verify-site.sh "$d"/deploy.pub; rmdir "$d"'\'' EXIT; tar xzf - --no-same-owner -C "$d"; if [ "$(id -u)" = 0 ]; then bash "$d/bootstrap.sh"; else sudo -n bash "$d/bootstrap.sh"; fi'
-      - name: Install the tested revision and verify HTTPS
-        shell: bash
-        env:
-          VPS_FINGERPRINT: ${{ secrets.REG_VPS_ED25519_SHA256 }}
-        run: |
-          set -euo pipefail
-          source ops/prepare-ssh.sh
-          archive="$RUNNER_TEMP/pedagog-expert.tar.gz"
-          checksum=$(sha256sum "$archive" | cut -d ' ' -f 1)
-          { printf '%s\n%s\n' "$GITHUB_SHA" "$checksum"; cat "$archive"; } | \
-            ssh "${ssh_opts[@]}" -o BatchMode=yes -i "$RUNNER_TEMP/pedagog_key" -l pedagog-deploy "$VPS_HOST"
-          bash ops/verify-site.sh https://pedagog-expert.ru "$GITHUB_SHA"
+          python3 ops/with-sftp-env.py bash -euc '
+            source ops/sftp-session.sh
+            export SFTP_KNOWN_HOSTS="$known"
+            "$RUNNER_TEMP/sftp-client/bin/python" ops/publish-sftp.py "$RUNNER_TEMP/pedagog-export/out"
+          '

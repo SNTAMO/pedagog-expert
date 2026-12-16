@@ -14,20 +14,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check availability of the saved SFTP login
-        shell: bash
+      - name: Inspect directories without writing to the server
         env:
+          SFTP_ENV: ${{ secrets.SFTP_ENV }}
           SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-        run: |
-          missing=0
-          for name in SFTP_USERNAME SFTP_PASSWORD; do
-            if [[ -z "${!name}" ]]; then echo "::error::Missing Actions secret $name"; missing=1; fi
-          done
-          exit "$missing"
-      - name: Look up project directories over SFTP
-        shell: bash
-        env:
-          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-        run: bash ops/discover-sftp.sh
+        run: python3 ops/with-sftp-env.py bash ops/discover-sftp.sh
