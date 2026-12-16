@@ -1,0 +1,33 @@
+name: Inspect project SFTP
+on:
+  workflow_dispatch:
+  push:
+    branches: [sftp-setup]
+permissions:
+  contents: read
+jobs:
+  discover:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check availability of the saved SFTP login
+        shell: bash
+        env:
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          missing=0
+          for name in SFTP_USERNAME SFTP_PASSWORD; do
+            if [[ -z "${!name}" ]]; then echo "::error::Missing Actions secret $name"; missing=1; fi
+          done
+          exit "$missing"
+      - name: Look up project directories over SFTP
+        shell: bash
+        env:
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: bash ops/discover-sftp.sh
