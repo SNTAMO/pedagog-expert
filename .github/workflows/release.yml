@@ -1,13 +1,44 @@
-name: Switch to project service deployment
+name: Deploy pedagog-expert.ru
 on:
   push:
     branches: [main]
-permissions: {}
+  workflow_dispatch:
+permissions:
+  contents: read
 concurrency:
   group: pedagog-expert-hosting
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
-  transition:
+  deploy:
+    if: github.repository == 'SNTAMO/pedagog-expert' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    timeout-minutes: 35
     steps:
-      - run: echo "The static publication was superseded by the server-side Node build."
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package website sources from the selected commit
+        run: |
+          set -eu
+          git archive --format=tar.gz -o "$RUNNER_TEMP/site.tgz" "$GITHUB_SHA" -- \
+            src public data content/authors.json scripts package.json package-lock.json \
+            next.config.ts tsconfig.json postcss.config.mjs eslint.config.mjs
+          tar -tzf "$RUNNER_TEMP/site.tgz" > "$RUNNER_TEMP/site-files"
+          grep -Fxq package.json "$RUNNER_TEMP/site-files"
+          grep -Fxq data/programs.json "$RUNNER_TEMP/site-files"
+          if grep -Eq '(^|/)(\.env([^/]*)(/|$)|\.git(/|$)|node_modules/)|^data/leads/|^content/blog/' "$RUNNER_TEMP/site-files"; then
+            echo 'Private or unreviewed files in the package'; exit 1
+          fi
+      - name: Upload by SFTP, build on the VPS and activate systemd
+        env:
+          SFTP_ENV: ${{ secrets.SFTP_ENV }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: python3 ops/with-sftp-env.py bash ops/deploy-service.sh
+      - name: Check the released revision over public HTTPS
+        run: |
+          for attempt in {1..10}; do
+            if bash ops/verify-site.sh https://pedagog-expert.ru "$GITHUB_SHA"; then exit 0; fi
+            sleep 5
+          done
+          exit 1

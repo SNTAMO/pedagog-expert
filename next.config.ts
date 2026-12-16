@@ -24,14 +24,14 @@ if (!serverUrl) {
 const allowIndex = process.env.ALLOW_INDEX === '1';
 
 const nextConfig: NextConfig = {
-  experimental: { webpackBuildWorker: false, workerThreads: process.platform === 'win32', cpus: 2 },
+  experimental: { webpackBuildWorker: false, workerThreads: process.platform === 'win32', cpus: process.env.PEDAGOG_VPS_BUILD === '1' ? 1 : 2 },
   distDir: process.env.SEO_BUILD_CHECK === '1' ? '.next-build' : '.next',
-  output: 'standalone',
+  output: process.env.PEDAGOG_VPS_BUILD === '1' ? undefined : 'standalone',
   devIndicators: false,
   outputFileTracingExcludes: {
     '**': [
       './.git/**', './.github/**', './.env', './.env.*', './.seo-scaffold.json', './PROJECT_RULES.md',
-      './.next/cache/**', './.next-build/cache/**',
+      './.next/cache/**', './.next-build/cache/**', './.pedagog-deploy/**',
       process.env.SEO_BUILD_CHECK === '1' ? './.next/**' : './.next-build/**',
     ],
   },
