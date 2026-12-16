@@ -16,4 +16,12 @@ case "$start" in *standalone*) echo 'Service command: standalone server.js';; *n
 for path in package.json .next/BUILD_ID .env.production.local; do if test -e "$path"; then printf 'Present: %s\n' "$path"; fi; done
 df -Pm . | awk 'NR==2{print "Available disk MiB:",$4}'
 awk '/^(MemAvailable|SwapTotal):/{print $1,$2,"KiB"}' /proc/meminfo
+for artifact in node_modules .next .next/BUILD_ID .pedagog-deploy/current.json; do
+  if test -e "$artifact"; then printf 'Build artifact: %s\n' "$artifact"; fi
+done
+ps -u "$(id -u)" -o etime=,pcpu=,comm= | awk '/npm|next|node|python3|sftp-server/{print "Build process:",$0}'
+if command -v curl >/dev/null; then
+  curl -sS -I -o /dev/null --max-time 10 -w 'npm registry HTTP %{http_code} in %{time_total}s\n' https://registry.npmjs.org/next || true
+fi
 REMOTE
+curl -sS -o /dev/null --max-time 10 -w 'Public site HTTP %{http_code}, IP %{remote_ip}\n' https://pedagog-expert.ru/ || true
