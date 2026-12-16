@@ -24,4 +24,4 @@ if command -v curl >/dev/null; then
   curl -sS -I -o /dev/null --max-time 10 -w 'npm registry HTTP %{http_code} in %{time_total}s\n' https://registry.npmjs.org/next || true
 fi
 REMOTE
-curl -sS -o /dev/null --max-time 10 -w 'Public site HTTP %{http_code}, IP %{remote_ip}\n' https://pedagog-expert.ru/ || true
+curl -sS -I -o /dev/null --max-time 10 -w 'Public site HTTP %{http_code}, IP %{remote_ip}\n' https://pedagog-expert.ru/ || true

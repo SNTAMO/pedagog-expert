@@ -5,7 +5,7 @@ revision=${2:?revision}
 [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
 tmp=$(mktemp -d)
 trap 'rm -f "$tmp/headers" "$tmp/body"; rmdir "$tmp"' EXIT
-get() { curl --silent --show-error --max-time 12 --dump-header "$tmp/headers" --output "$tmp/body" --write-out '%{http_code}' "$url$1"; }
+get() { curl --compressed --silent --show-error --connect-timeout 8 --max-time 35 --dump-header "$tmp/headers" --output "$tmp/body" --write-out '%{http_code}' "$url$1"; }
 expect_status() {
   local actual
   actual=$(get "$1") || { echo "Connection failed for $1"; return 1; }
