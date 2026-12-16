@@ -43,6 +43,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 # любая страница, которую позже сделают динамической.
 COPY --from=builder --chown=nextjs:nodejs /app/content ./content
 COPY --from=builder --chown=nextjs:nodejs /app/data ./data
+RUN test ! -e /app/.git && test -z "$(find /app -maxdepth 1 -name '.env*' -print)"
 
 # Журнал заявок пишется сюда. В compose на этот путь вешается том, иначе
 # заявки исчезнут вместе с контейнером при первом же обновлении.

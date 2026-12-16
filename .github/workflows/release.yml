@@ -25,6 +25,8 @@ jobs:
     if: github.repository == 'SNTAMO/pedagog-expert' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      VPS_HOST: '212.193.186.25'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -56,22 +58,25 @@ jobs:
       - name: Verify hosting access and domain DNS
         shell: bash
         env:
-          VPS_HOST: ${{ secrets.REG_VPS_HOST }}
           VPS_FINGERPRINT: ${{ secrets.REG_VPS_ED25519_SHA256 }}
           DEPLOY_KEY: ${{ secrets.REG_VPS_DEPLOY_KEY }}
         run: |
           set -euo pipefail
-          : "${VPS_HOST:?Missing REG_VPS_HOST}" "${DEPLOY_KEY:?Missing REG_VPS_DEPLOY_KEY}"
-          ips=$(getent ahostsv4 pedagog-expert.ru | awk '{print $1}' | sort -u)
-          [[ "$ips" == "$VPS_HOST" ]] || { echo 'Check the A record for pedagog-expert.ru'; exit 1; }
-          source ops/prepare-ssh.sh
+          umask 077
+          ready=yes
+          ips=$(getent ahostsv4 pedagog-expert.ru | awk '{print $1}' | sort -u || true)
+          printf 'Domain IPv4: %s\n' "${ips:-none}"
+          if [[ "$ips" != "$VPS_HOST" ]]; then echo '::error::Domain A record does not point to this VPS'; ready=no; fi
+          if [[ -z "$DEPLOY_KEY" ]]; then echo '::error::Missing REG_VPS_DEPLOY_KEY'; ready=no; fi
+          if [[ -z "$VPS_FINGERPRINT" ]]; then echo '::error::Missing trusted REG_VPS_ED25519_SHA256'; ready=no; fi
+          bash ops/prepare-ssh.sh || ready=no
+          [[ "$ready" == yes ]]
           printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/pedagog_key"
           ssh-keygen -y -P '' -f "$RUNNER_TEMP/pedagog_key" > "$RUNNER_TEMP/deploy.pub"
       - name: Configure the VPS for its first release
         if: github.event_name == 'workflow_dispatch' && inputs.bootstrap
         shell: bash
         env:
-          VPS_HOST: ${{ secrets.REG_VPS_HOST }}
           VPS_FINGERPRINT: ${{ secrets.REG_VPS_ED25519_SHA256 }}
           VPS_LOGIN: ${{ inputs.login }}
           VPS_PASSWORD: ${{ secrets.REG_VPS_BOOTSTRAP_PASSWORD }}
@@ -90,7 +95,6 @@ jobs:
       - name: Install the tested revision and verify HTTPS
         shell: bash
         env:
-          VPS_HOST: ${{ secrets.REG_VPS_HOST }}
           VPS_FINGERPRINT: ${{ secrets.REG_VPS_ED25519_SHA256 }}
         run: |
           set -euo pipefail

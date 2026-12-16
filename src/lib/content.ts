@@ -220,8 +220,9 @@ export function faqFromFrontmatter(value: unknown): QA[] {
     .filter((x) => x.q && x.a);
 }
 
-export function readDir(dir: string): { file: string; raw: string }[] {
-  const full = path.join(process.cwd(), dir);
+export function readDir(dir: 'content/blog' | 'content/pages' | 'content/uslugi'): { file: string; raw: string }[] {
+  // Anchor Next.js file tracing to the content tree when the section is dynamic.
+  const full = path.join(process.cwd(), 'content', path.basename(dir));
   if (!fs.existsSync(full)) return [];
   return fs
     .readdirSync(full)

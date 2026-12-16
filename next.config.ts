@@ -28,8 +28,13 @@ const nextConfig: NextConfig = {
   distDir: process.env.SEO_BUILD_CHECK === '1' ? '.next-build' : '.next',
   output: 'standalone',
   devIndicators: false,
-  // Dev cache changes while local preview runs; it is not a deployment dependency.
-  outputFileTracingExcludes: { '*': ['./.next/cache/**'] },
+  outputFileTracingExcludes: {
+    '**': [
+      './.git/**', './.github/**', './.env', './.env.*', './.seo-scaffold.json', './PROJECT_RULES.md',
+      './.next/cache/**', './.next-build/cache/**',
+      process.env.SEO_BUILD_CHECK === '1' ? './.next/**' : './.next-build/**',
+    ],
+  },
   // Корень трассировки — сам проект. Без этого Next при сборке ищет lock-файл
   // выше по дереву и может собрать standalone от чужого каталога: в докере
   // это оборачивается «Cannot find module» уже на запуске.
