@@ -67,6 +67,12 @@ button:disabled{cursor:default;opacity:.45}
 .ped-help{border-radius:10px;background:#eef0ed;padding:38px 42px}
 .ped-help h2{font-size:32px}
 .ped-help-intro{margin:12px 0 25px;color:#59635e;font-size:17px;line-height:1.5}
+.ped-contact-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px}
+.ped-contact-methods .ped-button{justify-content:flex-start;gap:14px;padding:14px 18px;text-align:left}
+.ped-contact-methods .ped-button-outline{background:#fff}
+.ped-contact-methods strong,.ped-contact-methods small{display:block}
+.ped-contact-methods small{margin-top:3px;font-size:15px;font-weight:400;overflow-wrap:anywhere}
+.ped-contact-methods .ped-button>span{min-width:0}
 .ped-form{display:grid;grid-template-columns:1fr 1fr .8fr;gap:16px 22px;align-items:start;margin-top:20px}
 .ped-form label{display:block;font-size:14px;margin-bottom:8px}
 .ped-form>button{margin-top:27px}
@@ -235,6 +241,7 @@ button:disabled{cursor:default;opacity:.45}
  .ped-help{padding:25px 20px;border-radius:9px}
  .ped-help h2{font-size:28px}
  .ped-help-intro{font-size:16px}
+ .ped-contact-methods{grid-template-columns:minmax(0,1fr)}
  .ped-form{grid-template-columns:1fr;gap:18px}
  .ped-form>button{margin-top:0}
  .ped-form-notice{font-size:12px}

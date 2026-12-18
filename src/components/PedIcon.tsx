@@ -1,5 +1,7 @@
 import type {CSSProperties} from 'react';
 const shapes:Record<string,React.ReactNode>={
+ phone:<path d="m5 3 3.5-.5 2 5-2.2 1.9a13 13 0 0 0 6.3 6.3l1.9-2.2 5 2L21 19c-.2 1.4-1.5 2.4-3 2.1A20.5 20.5 0 0 1 2.9 6C2.6 4.5 3.6 3.2 5 3Z"/>,
+ mail:<><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m4 7 8 6 8-6"/></>,
  book:<><path d="M12 5C8 2 4 3 2 4v16c3-2 7-2 10 0 3-2 7-2 10 0V4c-3-1-7-2-10 1Z"/><path d="M12 5v15"/></>,
  diploma:<><path d="m4 5 14-2c4 0 4 7 0 7L4 12C0 12 0 5 4 5Z"/><path d="M5 5c3 1 3 6 0 7M18 3c-3 1-3 6 0 7"/><circle cx="12" cy="12" r="3"/><path d="m10 15-1 7 3-2 3 1-1-6"/></>,
  blocks:<><path d="m12 2 5 3v6l-5 3-5-3V5ZM7 11l-5 3v6l5 3 5-3v-6M17 11l5 3v6l-5 3-5-3"/></>,
