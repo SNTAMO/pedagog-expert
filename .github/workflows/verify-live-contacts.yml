@@ -1,0 +1,25 @@
+name: Verify released mobile program contacts
+on:
+  push:
+    branches: [audit/program-contact-release-20261218]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check phone, email, noindex and disabled leads
+        env:
+          EXPECTED_REVISION: c2d91adbcf0d3f0179c782dfbaba1fa9a7ae6b02
+        run: node ops/verify-live-contacts.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-contact-evidence
+          path: mobile-contact-evidence/
+          retention-days: 14
