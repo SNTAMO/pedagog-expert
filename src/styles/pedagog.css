@@ -32,6 +32,12 @@ button:disabled{cursor:default;opacity:.45}
 .ped-menu-toggle{display:none}
 .ped-hero{padding:52px 0 26px}
 .ped-hero-grid{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;gap:60px}
+.ped-hero-options{display:grid;gap:12px;margin-top:28px;max-width:490px}
+.ped-hero-options a{display:flex;align-items:center;gap:16px;padding:15px 20px;border:1px solid #859b90;border-radius:8px;background:#fff;color:var(--ped-green);text-decoration:none}
+.ped-hero-options strong,.ped-hero-options small{display:block}
+.ped-hero-options strong{font-size:19px;font-weight:600;line-height:1.25}
+.ped-hero-options small{margin-top:4px;font-size:15px;line-height:1.35;color:var(--ink-soft)}
+.ped-hero-options a:is(:hover,:focus-visible){border-color:var(--ped-green);background:#f3f6f2}
 .ped-hero h1{font-size:clamp(38px,4.05vw,58px);line-height:1.09}
 .ped-lead{font-size:19px;line-height:1.6;color:#59635e;margin:24px 0 28px;max-width:780px}
 .ped-photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:9px;background:#eef0ed}
@@ -99,6 +105,18 @@ button:disabled{cursor:default;opacity:.45}
 .ped-course-facts{display:flex;gap:25px;flex-wrap:wrap;margin:auto 0 22px;padding-top:6px;font-size:14px;color:#59635e}
 .ped-course-facts>span{display:flex;gap:8px;align-items:center}
 .ped-course-body>.ped-button{width:100%}
+.ped-program-link{--card-pad:26px;display:grid;flex:1;min-width:0;grid-template:"photo" auto "heading" auto "description" 1fr "facts" auto "action" auto / minmax(0,1fr);color:inherit;text-decoration:none;border-radius:inherit}
+.ped-program-link>.ped-photo{grid-area:photo;aspect-ratio:2.15;border-radius:0;object-position:50% 43%}
+.ped-card-heading{grid-area:heading;padding:var(--card-pad) var(--card-pad) 0}
+.ped-program-link>.ped-course-description{grid-area:description;margin-inline:var(--card-pad)}
+.ped-program-link>.ped-course-facts{grid-area:facts;margin-inline:var(--card-pad)}
+.ped-program-link>.ped-button{grid-area:action;width:auto;margin:0 var(--card-pad) var(--card-pad)}
+.ped-program-card:has(.ped-program-link:focus-visible){outline:3px solid var(--ped-green);outline-offset:3px}
+.ped-program-link:focus-visible{outline:0}
+@media(hover:hover){
+ .ped-program-card:hover{border-color:var(--ped-green)}
+ .ped-program-link:hover .ped-button{background:var(--ped-green);color:#fff}
+}
 .ped-pagination{display:flex;align-items:center;justify-content:center;gap:32px;margin:40px 0 0;font-size:15px}
 .ped-empty{padding:65px 28px;text-align:center;background:#eef0ed;border-radius:9px}
 .ped-empty h2{font-size:26px}
@@ -189,7 +207,11 @@ button:disabled{cursor:default;opacity:.45}
  .ped-container h3{font-size:23px}
  .ped-hero{padding:28px 0 15px}
  .ped-hero-grid,.ped-program-hero,.ped-entry-grid,.ped-two-col{grid-template-columns:1fr;gap:28px}
- .ped-hero h1{font-size:39px;line-height:1.14}
+ .ped-hero-grid{grid-template-columns:minmax(0,1fr)}
+ .ped-hero h1{font-size:clamp(30px,9.3vw,39px);line-height:1.14}
+ .ped-hero-options{max-width:none;margin-top:22px}
+ .ped-hero-options a{padding:14px 16px;gap:14px}
+ .ped-hero-options strong{font-size:clamp(16px,4.62vw,18px)}
  .ped-lead{font-size:18px;line-height:1.6;margin:22px 0 25px}
  .ped-button{width:100%;min-height:48px}
  .ped-hero-grid>.ped-photo{aspect-ratio:1.05;object-position:57% center}
@@ -238,6 +260,10 @@ button:disabled{cursor:default;opacity:.45}
  .ped-course-type{font-size:13px;margin-bottom:14px}
  .ped-course-description{font-size:16px}
  .ped-course-facts{flex-direction:column;gap:10px;margin-top:auto}
+ .ped-program-link{--card-pad:20px;grid-template:"heading" auto "facts" auto "photo" auto "description" 1fr "action" auto / minmax(0,1fr)}
+ .ped-program-link>.ped-course-facts{flex-direction:row;gap:8px 16px;margin-block:12px 18px;padding:0}
+ .ped-program-link>.ped-photo{aspect-ratio:1.85;object-position:50% 42%}
+ .ped-program-link>.ped-course-description{margin-block:16px 20px}
  .ped-pagination{flex-direction:column;gap:17px;margin-top:30px}
  .ped-empty{padding:30px 20px;text-align:left}
  .ped-empty h2{font-size:26px}
