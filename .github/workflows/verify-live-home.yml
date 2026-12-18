@@ -1,0 +1,25 @@
+name: Verify released homepage and program cards
+on:
+  push:
+    branches: [audit/mobile-home-release-20261218]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check the live homepage, program cards and noindex
+        env:
+          EXPECTED_REVISION: 2089f39b0cd2940fde80d8450b84ee2bc40962db
+        run: node ops/verify-live-home.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-home-evidence
+          path: mobile-home-evidence/
+          retention-days: 14
