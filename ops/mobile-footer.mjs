@@ -42,8 +42,9 @@ try {
       const text=await footer.innerText();
       assert.doesNotMatch(await footer.textContent(),/локальный\s+просмотр/iu);
       assert.ok(text.includes('Дополнительное профессиональное образование для педагогов'));
-      assert.ok(text.includes('Фотоиллюстрации. Заявки не отправляются.'));
-      const lastLine=footer.getByText('Фотоиллюстрации. Заявки не отправляются.',{exact:true});
+      assert.doesNotMatch(await footer.textContent(),/фотоиллюстрации|заявки\s+не\s+отправляются/iu);
+      assert.deepEqual(await footer.locator('.ped-footer-bottom > p').allTextContents(),['Дополнительное профессиональное образование для педагогов']);
+      const lastLine=footer.getByText('Дополнительное профессиональное образование для педагогов',{exact:true});
       const bounds=await lastLine.boundingBox();
       assert.ok(bounds && bounds.y>=0 && bounds.y+bounds.height<=height+1);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
