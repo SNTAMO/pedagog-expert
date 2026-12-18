@@ -1,0 +1,25 @@
+name: Verify published footer on mobile
+on:
+  push:
+    branches: [audit/footer-release-20261218]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check footer and robots on the released website
+        env:
+          EXPECTED_REVISION: eccfe752a9234eaaa4ba77bbacff2d9325f6e302
+        run: node ops/mobile-footer.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: footer-evidence
+          path: footer-evidence/
+          retention-days: 14
