@@ -1,0 +1,25 @@
+name: Verify released mobile catalog search
+on:
+  push:
+    branches: [audit/catalog-search-release-20261218]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check live searches, saved filters and noindex
+        env:
+          EXPECTED_REVISION: 4c86923ecd8bfe1b2d4ce8d909ff59b2729b7617
+        run: node ops/verify-live-search.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-search-evidence
+          path: mobile-search-evidence/
+          retention-days: 14
