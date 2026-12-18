@@ -11,10 +11,29 @@ expect_status() {
   actual=$(get "$1") || { echo "Connection failed for $1"; return 1; }
   [[ "$actual" == "$2" ]] || { echo "$1 returned HTTP $actual (expected $2)"; return 1; }
 }
-for page in / /programmy /programmy/pp-vospitatel-doshkolnogo-uchrezhdeniya; do
+check_noindex_page() {
+  local page=$1
   expect_status "$page" 200
   grep -Eiq '^x-robots-tag:.*noindex' "$tmp/headers" || { echo "$page has no noindex header"; exit 1; }
   grep -Eiq '<meta[^>]+name="robots"[^>]+content="[^"]*noindex' "$tmp/body" || { echo "$page has no noindex meta tag"; exit 1; }
+}
+for page in / /programmy /programmy/pp-vospitatel-doshkolnogo-uchrezhdeniya /blog; do
+  check_noindex_page "$page"
+done
+blog_listing=$(cat "$tmp/body")
+while read -r digest filename; do
+  slug=${filename##*/}
+  slug=${slug%.mdx}
+  article="/blog/$slug"
+  grep -Fq "href=\"$article\"" <<< "$blog_listing" || { echo "Missing link to $article in the blog"; exit 1; }
+  check_noindex_page "$article"
+  grep -Fq "property=\"og:type\" content=\"article\"" "$tmp/body" || { echo "Missing article metadata at $article"; exit 1; }
+  expect_status "/preview/blog/$slug" 404
+  echo "Verified $article: HTTP 200, linked in the blog, noindex header and meta."
+done < ops/approved-articles.sha256
+for image in /images/activity-rectangles-704.webp /images/activity-rectangles-diagram.webp; do
+  expect_status "$image" 200
+  cmp -s "$tmp/body" "public$image" || { echo "Image mismatch: $image"; exit 1; }
 done
 expect_status /deployment-revision.txt 200
 [[ "$(cat "$tmp/body")" == "$revision" ]] || { echo 'The domain is serving a different revision'; exit 1; }
