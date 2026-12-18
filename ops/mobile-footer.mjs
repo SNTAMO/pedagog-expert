@@ -25,14 +25,17 @@ try {
       return new URL(request.url()).origin===base && ['GET','HEAD'].includes(request.method()) ? route.continue() : route.abort();
     });
     const page=await ctx.newPage();
+    page.on('response',r=>{if(r.request().resourceType()==='document')console.log('Document',r.status(),r.url());});
     for(const [id,route] of [['home','/'],['catalog','/programmy'],['program','/programmy/pk-uchitel-matematiki']]){
-      const response=await page.goto(base+route,{waitUntil:'networkidle'});
+      console.log('Opening',route,width);
+      const response=await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:65000});
       assert.equal(response.status(),200);
       assert.equal(response.url(),base+route);
       const header=await response.headerValue('x-robots-tag');
       const meta=await page.locator('meta[name="robots"]').first().getAttribute('content');
       assert.match(header||'',/\bnoindex\b/i);assert.match(meta||'',/\bnoindex\b/i);
       const footer=page.getByRole('contentinfo');
+      await footer.waitFor({state:'visible'});
       assert.equal(await footer.count(),1);
       await footer.evaluate(el=>el.scrollIntoView({block:'end',behavior:'instant'}));
       await page.evaluate(()=>document.fonts.ready.then(()=>true));

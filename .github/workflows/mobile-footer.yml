@@ -17,6 +17,12 @@ jobs:
         env:
           EXPECTED_REVISION: eccfe752a9234eaaa4ba77bbacff2d9325f6e302
         run: node ops/mobile-footer.mjs
+      - name: Record HTTP response timing if mobile navigation fails
+        if: failure()
+        run: |
+          for route in / /programmy /deployment-revision.txt; do
+            curl --compressed --silent --show-error --max-time 15 -o /dev/null -w "$route status=%{http_code} bytes=%{size_download} ttfb=%{time_starttransfer} total=%{time_total}\n" "https://pedagog-expert.ru$route" || true
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
