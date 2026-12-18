@@ -38,7 +38,10 @@ async function layout(browser,width,height) {
     data.shots.push(file);
   }
   async function tap(locator,label) {
+    const href=await locator.getAttribute('href');
+    const expected=href ? new URL(href,page.url()) : null;
     await locator.tap();
+    if(expected)await page.waitForURL(url=>url.pathname.replace(/\/$/, '')===expected.pathname.replace(/\/$/, '') && url.hash===expected.hash);
     await settle(page);
     data.steps.push({label,path:new URL(page.url()).pathname});
   }
@@ -60,13 +63,15 @@ async function layout(browser,width,height) {
     const row=l.locator('xpath=ancestor::article[1]');
     const pos=await measure(l), cardSize=await measure(row);
     await tap(l,'Подробнее: '+title);
-    assert.equal(await page.locator('h1').innerText(),title);
+    await page.getByRole('heading',{level:1,name:title,exact:true}).waitFor();
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
-    const info={url:page.url(),listCta:pos,card:cardSize,facts:await $('.ped-program-facts').innerText(),factPosition:await measure($('.ped-program-facts')),cta:await measure($('.ped-hero-application')),
+    const mobileCta=page.locator('.ped-application-bar a:visible, .ped-hero-application:visible').first();
+    await mobileCta.waitFor();
+    const info={url:page.url(),listCta:pos,card:cardSize,facts:await $('.ped-program-facts').innerText(),factPosition:await measure($('.ped-program-facts')),cta:await measure(mobileCta),
       topicCount:await $('#soderzhanie .ped-topic-list li').count(),methods:await page.locator('main a[href^="tel:"], main a[href^="mailto:"]').allTextContents(),
       widthOverflow:await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)};
     await snap(tag+'-detail');
-    await tap($('.ped-hero-application'),'Подать заявку (переход к форме)');
+    await tap(mobileCta,'Подать заявку (переход к форме)');
     await page.waitForFunction(()=>location.hash==='#zayavka');
     info.form={heading:await $('#zayavka h2').first().innerText(),notice:await $('#zayavka .ped-form-notice').innerText(),placeholderBoxes:await $('#zayavka input:not([type=hidden])').count(),noticePosition:await measure($('#zayavka .ped-form-notice')),viewportTop:await page.evaluate(()=>Math.round(scrollY))};
     await snap(tag+'-form');
