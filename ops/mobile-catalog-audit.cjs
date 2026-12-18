@@ -115,6 +115,8 @@ async function layout(browser,width,height) {
     data.menu=await $('#main-navigation a').allTextContents();
     await tap($('#main-navigation').getByRole('link',{name:'Переподготовка',exact:true}),'Переподготовка в меню');
     await search('воспитатель детского сада');
+    await page.locator('#catalog-search').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+    await snap('educator-empty');
     await search('воспитатель');
     await goHome();
     await tap(page.getByRole('link',{name:'Выбрать программу',exact:true}),'Контроль поиска в общем каталоге');
@@ -122,10 +124,18 @@ async function layout(browser,width,height) {
     await tap(page.getByRole('button',{name:'Повышение квалификации',exact:true}),'Повышение квалификации');
     await tap(page.getByRole('button',{name:'Показать программы'}),'Показать программы');
     await search('повышение квалификации учителя математики');
+    await page.locator('#catalog-search').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+    await snap('teacher-empty');
     if(await $('.ped-empty').count()) {
       await tap($('.ped-empty').getByRole('button',{name:'Сбросить фильтры'}),'Сбросить фильтры в пустой выдаче');
       data.reset={url:page.url(),found:await $('.ped-result-row').innerText(),input:await $('#catalog-search').inputValue()};
     }
+    await goHome();
+    await tap(page.getByRole('button',{name:'Меню'}),'Прямой маршрут учителя через меню');
+    await tap(page.locator('#main-navigation').getByRole('link',{name:'Повышение квалификации',exact:true}),'Повышение квалификации в меню');
+    data.teacherViaMenu=await search('математики');
+    await tap(page.getByRole('link',{name:'Подробнее: '+teacherTitle,exact:true}),'Открыть программу учителя из меню');
+    await page.getByRole('heading',{level:1,name:teacherTitle,exact:true}).waitFor();
     return data;
   } finally {await ctx.close();}
 }
