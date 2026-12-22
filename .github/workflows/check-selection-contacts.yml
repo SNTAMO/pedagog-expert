@@ -15,7 +15,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check mobile phone and email links and robots directives
         env:
-          EXPECTED_REVISION: f00b481a1152eff13464f5f13d134052f3555e48
+          EXPECTED_REVISION: 53aebe311c75f95bffeacebda2ea0c77b089d8c4
         run: node ops/check-selection-contacts.mjs
       - uses: actions/upload-artifact@v4
         if: always()
