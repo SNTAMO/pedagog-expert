@@ -118,3 +118,20 @@
 @media(max-width: 760px) {
   .shortcut {width: 100%}
 }
+
+.more {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: 14px;
+  color: var(--ped-green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.page :global(.ped-show-catalog) {margin: 0 0 24px}
+.page :global(.ped-filters) {justify-content: flex-start}
+.page :global(.ped-filters) label {min-width: 0}
+@media (max-width: 760px) {
+  .more {width: 100%}
+  .page :global(.ped-show-catalog), .page :global(.ped-result-row button) {width: 100%}
+}

@@ -1,4 +1,10 @@
-import ProgramHub from '@/components/ProgramHub';
+import CollectionPage from '@/components/CollectionPage';
+import {getDirectionGuide} from '@/lib/direction-guides';
 import {pageSeo} from '@/lib/page-seo';
-export const metadata=pageSeo('Повышение квалификации педагогов | Педагог Эксперт','Повышение квалификации педагогов: выберите направление, сравните предметные темы, объём и формат программ. Учебные планы и условия поступления.','/povyshenie-kvalifikacii');
-export default function Page(){return <ProgramHub type="pk"/>;}
+
+const hub = getDirectionGuide('/povyshenie-kvalifikacii')!;
+export const metadata = pageSeo(hub.seoTitle, hub.description, hub.path);
+
+export default function Page() {
+  return <CollectionPage collection={hub}/>;
+}

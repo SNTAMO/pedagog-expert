@@ -3,6 +3,8 @@ import {abs} from '@/lib/site';
 import {directionName, typeLabel, typePath, type ProgramSummary} from '@/lib/catalog';
 import {getCollection, type Collection, type Guide} from '@/lib/collections';
 import {getDirectionGuide} from '@/lib/direction-guides';
+import CatalogNavigation from './CatalogNavigation';
+import {programs as allPrograms} from '@/lib/catalog';
 import ProgramCatalog from './ProgramCatalog';
 import ProgramCard from './ProgramCard';
 import PedPhoto from './PedPhoto';
@@ -21,11 +23,15 @@ export default function GuidedCollection({collection: c, guide, programs}: Props
   const type = c.type!;
   const root = typePath(type);
   const direction = getDirectionGuide(c.path);
+  const isHub = c.path === root;
+  const catalog = guide.mode === 'catalog';
+  const fixedDirection = c.path.split('/')[2];
+  const count = catalog ? allPrograms.filter(p => p.type === type && (!fixedDirection || p.direction === fixedDirection)).length : programs.length;
   const other = getDirectionGuide(guide.related[0].href) ?? getCollection(guide.related[0].href);
   const crumbs = [
     {href: '/', label: 'Главная'},
-    {href: root, label: typeLabel(type)},
-    ...(c.parent === root ? [] : [{href: c.parent, label: directionName(c.parent.split('/').pop()!)}])
+    ...(isHub ? [{href: '/programmy', label: 'Каталог'}] : [{href: root, label: typeLabel(type)}]),
+    ...(isHub || c.parent === root ? [] : [{href: c.parent, label: directionName(c.parent.split('/').pop()!)}])
   ];
   const groups = guide.groups.map(g => ({
     ...g, items: programs.filter(p => guide.cards[p.slug].group === g.id)
@@ -48,9 +54,9 @@ export default function GuidedCollection({collection: c, guide, programs}: Props
 
   const cards = <>
       {groups.length > 1 && <nav aria-label="Перейти к группе программ" className={styles.jump}>
-        {groups.map(g => <a key={g.id} href={'#'+g.id}>{g.label}<span>{g.items.length}</span></a>)}
+        {groups.map(g => <a key={g.id} href={'#'+g.id}>{g.label}{!catalog && <span>{g.items.length}</span>}</a>)}
       </nav>}
-      {direction?.guide.shortcuts.map(item =>
+      {!catalog && guide.shortcuts?.map(item =>
         <Link className={styles.shortcut} key={item.href} href={item.href}>{item.label}</Link>)}
       {groups.map(g => <section key={g.id} className={styles.group} id={g.id} aria-labelledby={g.id+'-title'}>
         <h2 id={g.id+'-title'}>{g.title}</h2>
@@ -58,6 +64,8 @@ export default function GuidedCollection({collection: c, guide, programs}: Props
           {g.items.map(p => <ProgramCard key={p.slug} showPhoto={false}
             program={{...p,description:guide.cards[p.slug].summary}}/>)}
         </div>
+        {catalog && guide.shortcuts?.filter(item => item.label === g.label).map(item =>
+          <Link key={item.href} href={item.href} className={styles.more}>Все программы по предмету «{item.label}»</Link>)}
       </section>)}
   </>;
 
@@ -71,14 +79,17 @@ export default function GuidedCollection({collection: c, guide, programs}: Props
         <div className={styles.hero}>
           <div>
             <div className={styles.count}>
-              {programCount(programs.length)} · Дистанционно
-              {direction && <span> ·&nbsp;{type === 'pk' ? 'Удостоверение' : 'Диплом'}</span>}
+              {programCount(count)} · Дистанционно
+              {(direction || guide.mode === 'subject') && <span> ·&nbsp;{type === 'pk' ? 'Удостоверение' : 'Диплом'}</span>}
             </div>
             <h1>{c.title}</h1>
             <p className="ped-lead">{c.intro}</p>
             <div className={styles.actions}>
               <a className="ped-button" href="#vybor">Выбрать программу</a>
-              {other?.type && other.type !== type &&
+              {guide.mode ?
+                <Link className="ped-text-link" href={guide.related[0].href}>
+                  {type === 'pk' ? 'Перейти к переподготовке' : 'Перейти к повышению квалификации'}
+                </Link> : other?.type && other.type !== type &&
                 <Link className="ped-text-link" href={other.path}>
                   {other.type === 'pp' ? 'Перейти к переподготовке' : 'Перейти к повышению квалификации'}
                 </Link>}
@@ -89,8 +100,20 @@ export default function GuidedCollection({collection: c, guide, programs}: Props
       </div>
     </section>
     <div className="ped-container" id="vybor">
-      {direction ? <div id="programmy">
-        <ProgramCatalog fixedType={type} fixedDirection={c.path.split('/')[2]}>{cards}</ProgramCatalog>
+      {isHub && <CatalogNavigation type={type}/>}
+      {catalog && !!guide.shortcuts?.length && <div className="ped-catalog-navigation">
+        <details><summary>Подборки по школьным предметам</summary>
+          <nav className="ped-link-grid" aria-label="Подборки по школьным предметам">
+            {guide.shortcuts.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+          </nav>
+        </details>
+      </div>}
+      {direction || guide.mode === 'subject' ? <div id="programmy">
+        <ProgramCatalog fixedType={type} fixedDirection={fixedDirection}
+          subjectIds={guide.mode === 'subject' ? c.programIds : undefined}
+          featured={catalog} filterHours={isHub}>
+          {cards}
+        </ProgramCatalog>
       </div> : cards}
       <aside className={styles.alternative}>
         <p>{c.selection}</p>

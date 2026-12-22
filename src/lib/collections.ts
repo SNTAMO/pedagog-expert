@@ -3,6 +3,8 @@ import {programs,type ProgramType} from './catalog';
 import type {PhotoName} from '@/components/PedPhoto';
 export type Guide = {
   photo: PhotoName;
+  mode?: 'catalog' | 'direction' | 'subject';
+  shortcuts?: {href: string; label: string}[];
   groups: {id:string; title:string; label:string}[];
   cards: Record<string, {group:string; summary:string}>;
   related: {href:string; label:string}[];
