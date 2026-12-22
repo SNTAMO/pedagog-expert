@@ -1,0 +1,25 @@
+name: Check published project and documents pages
+on:
+  push:
+    branches: [audit/commercial-20261222-7c7003c]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check published pages in mobile Chrome and confirm noindex
+        env:
+          EXPECTED_REVISION: 7c7003ce5638a17d699fde5a8982f60f65169d8a
+        run: node ops/check-commercial.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-commercial-evidence
+          path: mobile-commercial-evidence/
+          retention-days: 14
