@@ -1,0 +1,51 @@
+name: Check 10 published course directions on mobile
+on:
+  push:
+    branches: [audit/directions-20261222-5a05006]
+permissions:
+  contents: read
+jobs:
+  verify-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run the original release checks with retries on connection timeouts
+        shell: bash
+        run: |
+          curl() {
+            local status code attempt
+            for attempt in 1 2 3 4; do
+              if status=$(command curl "$@"); then
+                printf '%s' "$status"
+                return 0
+              else
+                code=$?
+              fi
+              if [[ "$code" != 28 && "$code" != 7 && "$code" != 56 && "$code" != 35 ]]; then return "$code"; fi
+              sleep 2
+            done
+            return "$code"
+          }
+          export -f curl
+          bash ops/verify-site.sh https://pedagog-expert.ru "5a0500601ccdddad9edf71878c839d3acac04fce"
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check live revision, noindex and course navigation on mobile
+        env:
+          EXPECTED_REVISION: 5a0500601ccdddad9edf71878c839d3acac04fce
+        run: node ops/check-directions.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-direction-evidence
+          path: mobile-landing-evidence/
+          retention-days: 14
