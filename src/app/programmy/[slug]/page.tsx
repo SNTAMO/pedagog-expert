@@ -6,13 +6,14 @@ import {notFound} from 'next/navigation';
 
 import {programs,typeLabel,typePath,directionName,directionPath,hourLabel} from '@/lib/programs';
 
-import {abs,site} from '@/lib/site';
+import {abs} from '@/lib/site';
 
 import {pageSeo,programSeoTitle} from '@/lib/page-seo';
 
 import {collections} from '@/lib/collections';
 
 import ProgramAction from '@/components/ProgramAction';
+import ProgramContact from '@/components/ProgramContact';
 
 import PedIcon from '@/components/PedIcon';
 
@@ -85,20 +86,7 @@ export default async function ProgramPage({params}:{params:Promise<{slug:string}
 
  <section className="ped-section ped-help-section" id="zayavka" tabIndex={-1} aria-labelledby="program-contact-title">
    <div className="ped-container">
-     <div className="ped-help">
-       <h2 id="program-contact-title">Связаться по программе</h2>
-       <p className="ped-help-intro">«{p.title}»</p>
-       <div className="ped-contact-methods">
-         <a className="ped-button" href={'tel:'+site.org.phone.replace(/[^+\d]/g,'')}>
-           <PedIcon name="phone" size={23}/>
-           <span><strong>Позвонить</strong><small>{site.org.phone}</small></span>
-         </a>
-         <a className="ped-button ped-button-outline" href={`mailto:${site.org.email}?subject=${encodeURIComponent('Вопрос о программе «'+p.title+'»')}`}>
-           <PedIcon name="mail" size={23}/>
-           <span><strong>Написать на почту</strong><small>{site.org.email}</small></span>
-         </a>
-       </div>
-     </div>
+     <ProgramContact title="Связаться по программе" programTitle={p.title} headingId="program-contact-title" />
    </div>
  </section>
 

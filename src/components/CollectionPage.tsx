@@ -2,7 +2,7 @@ import Link from 'next/link';
 import {abs} from '@/lib/site';
 import {collectionPrograms,type Collection} from '@/lib/collections';
 import {typeLabel} from '@/lib/catalog';
-import ApplicationDraft from './ApplicationDraft';
+import ProgramContact from './ProgramContact';
 import ProgramCard from './ProgramCard';
 export default function CollectionPage({collection:c}:{collection:Collection}){
  const programs=collectionPrograms(c);
@@ -15,5 +15,5 @@ export default function CollectionPage({collection:c}:{collection:Collection}){
  <section className="ped-intro"><div className="ped-container"><nav className="ped-crumbs" aria-label="Хлебные крошки"><Link href="/">Главная</Link><span>/</span><Link href={c.parent}>{c.type?typeLabel(c.type):'Каталог программ'}</Link></nav><h1>{c.title}</h1><p className="ped-lead">{c.intro}</p><p className="ped-small">{programs.length} программ в подборке. {c.selection}</p></div></section>
  <section className="ped-section"><div className="ped-container"><h2>Программы обучения</h2><div className="ped-course-grid ped-collection-programs">{programs.map(p=><ProgramCard key={p.slug} program={p}/>)}</div></div></section>
  <section className="ped-section"><div className="ped-container ped-reading">{c.sections.map(s=><section key={s.title}><h2>{s.title}</h2><p>{s.text}</p></section>)}<h2>Вопросы о выборе программы</h2><div className="ped-faq">{c.faq.map(f=><details key={f.question}><summary>{f.question}</summary><p>{f.answer}</p></details>)}</div><Link href={c.parent} className="ped-text-link">Посмотреть другие программы направления</Link></div></section>
- <section className="ped-section ped-help-section" id="zayavka"><div className="ped-container"><ApplicationDraft intro="Обсудим вашу задачу, содержание программы и условия поступления."/></div></section></>;
+ <section className="ped-section ped-help-section" id="zayavka"><div className="ped-container"><ProgramContact intro="Обсудим вашу задачу, содержание программы и условия поступления."/></div></section></>;
 }

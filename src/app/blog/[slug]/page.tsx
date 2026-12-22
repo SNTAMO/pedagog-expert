@@ -8,7 +8,7 @@ import {pageTitle} from '@/lib/site';
 import {articleLd,organizationLd,websiteLd,personLd,breadcrumbLd,faqLd,ldScript,ogImage} from '@/lib/seo';
 import ArticleLayout from '@/components/ArticleLayout';
 import MdxBody from '@/components/MdxBody';
-import ApplicationDraft from '@/components/ApplicationDraft';
+import ProgramContact from '@/components/ProgramContact';
 import {Faq,Sources} from '@/components/ui';
 export const revalidate=3600;
 export const dynamicParams=true;
@@ -25,5 +25,5 @@ export default async function PostPage({params}:{params:Promise<{slug:string}>})
  return <><script type="application/ld+json" dangerouslySetInnerHTML={ldScript(nodes)}/><ArticleLayout title={p.h1} description={p.description} toc={tocItems(p.headings)} meta={<p>{p.category} · <Link href={authorHref(author)}>{author.name}</Link>{p.date&&<> · <time dateTime={p.date}>{new Date(p.date).toLocaleDateString('ru-RU',{timeZone:'UTC'})}</time></>}{p.updated&&p.updated!==p.date&&<> · Обновлено <time dateTime={p.updated}>{new Date(p.updated).toLocaleDateString('ru-RU',{timeZone:'UTC'})}</time></>} · {p.readMin} мин. чтения</p>} cover={p.cover?(
  /* eslint-disable-next-line @next/next/no-img-element */
  <img src={p.cover} alt={p.coverAlt||''} width={1280} height={720} className="ped-photo" fetchPriority="high"/>
- ):undefined}><MdxBody source={p.content} slots={{cta:<ApplicationDraft/>,faq,sources:<Sources items={p.sources}/>}}/>{p.faqSlot?null:faq}</ArticleLayout></>;
+ ):undefined}><MdxBody source={p.content} slots={{cta:<ProgramContact/>,faq,sources:<Sources items={p.sources}/>}}/>{p.faqSlot?null:faq}</ArticleLayout></>;
 }
