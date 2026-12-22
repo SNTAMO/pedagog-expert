@@ -4,8 +4,10 @@ import {collectionPrograms,type Collection} from '@/lib/collections';
 import {typeLabel} from '@/lib/catalog';
 import ProgramContact from './ProgramContact';
 import ProgramCard from './ProgramCard';
+import GuidedCollection from './GuidedCollection';
 export default function CollectionPage({collection:c}:{collection:Collection}){
  const programs=collectionPrograms(c);
+ if(c.guide) return <GuidedCollection collection={c} guide={c.guide} programs={programs}/>;
  const ld={'@context':'https://schema.org','@graph':[
  {'@type':'CollectionPage','@id':abs(c.path),name:c.title,description:c.description,url:abs(c.path)},
  {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Главная',item:abs('/')},{'@type':'ListItem',position:2,name:'Программы',item:abs('/programmy')},{'@type':'ListItem',position:3,name:c.title,item:abs(c.path)}]},

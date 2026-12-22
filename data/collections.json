@@ -374,5 +374,580 @@
       "pp-specialnoe-defektologicheskoe-obrazovanie-logopediya",
       "pk-tehnologii-organizacii-i-provedeniya-korrekcionno-pedagogicheskoy-raboty-po-ustraneniyu-narusheni-d4ea78"
     ]
+  },
+  {
+    "path": "/povyshenie-kvalifikacii/fgos",
+    "parent": "/povyshenie-kvalifikacii",
+    "type": "pk",
+    "label": "Курсы по ФГОС для педагогов",
+    "title": "Повышение квалификации педагогов по ФГОС",
+    "description": "Сравните 10 дистанционных курсов по ФГОС на 72 и 144 часа. Для учителей начальных классов, предметников, классных руководителей и методистов.",
+    "intro": "Что вы хотите изменить в работе по федеральным государственным образовательным стандартам? Выберите курс для своего урока, класса или методического объединения.",
+    "selection": "Для работы с детьми с ОВЗ есть отдельные программы по стандартам и организации занятий.",
+    "sections": [
+      {
+        "title": "Как выбрать курс по ФГОС для своей ступени",
+        "text": "Учителю начальных классов, который готовит задание для работы в парах, важно оценить и ответ ученика, и то, как он объяснил решение однокласснику. Этому запросу ближе курс о результатах обучения в начальной школе. Если задача связана с конкретной темой урока, начните с раздела по предметам."
+      },
+      {
+        "title": "С чем идти на методическое объединение",
+        "text": "Возьмите два примера работ учеников и выпишите, по каким признакам вы оцениваете результат. Если коллеги по-разному понимают один критерий, посмотрите программу по организации методической работы. Для вопросов о жизни класса, общении и документации есть отдельный курс классного руководителя."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Какой курс выбрать учителю начальных классов?",
+        "answer": "В разделе «Работа в школе» откройте «Новое в работе учителя начальных классов». Это 72 часа о предметных, метапредметных и личностных результатах, учебной мотивации и универсальных учебных действиях."
+      },
+      {
+        "question": "Есть ли программы по ФГОС ДО для воспитателей?",
+        "answer": "Здесь есть узкая программа по адаптивной физкультуре для дошкольников. Для организации занятий в группе и внедрения федеральной образовательной программы перейдите в раздел дошкольного образования."
+      },
+      {
+        "question": "Какой курс посвящён старшим классам?",
+        "answer": "В программе по математике и информатике в условиях ФГОС СОО рассматривают алгебру, алгоритмы и программирование. Объём курса составляет 72 академических часа."
+      },
+      {
+        "question": "Как проверить, какая редакция стандарта рассматривается?",
+        "answer": "Укажите ступень образования, предмет и нужную редакцию при обращении. Попросите актуальный учебный план и перечень нормативных документов по выбранному курсу."
+      },
+      {
+        "question": "Где искать ФГОС для обучающихся с ОВЗ?",
+        "answer": "В подборке по работе с детьми с ОВЗ есть две программы по стандартам. Одна раскрывает концепцию ФГОС, другая посвящена организации обучения в начальной школе."
+      }
+    ],
+    "programIds": [
+      "pk-osnovnoe-soderzhanie-i-organizaciya-professionalnoy-deyatelnosti-pedagoga-v-usloviyah-realizacii-fgos",
+      "pk-organizaciya-metodicheskoy-raboty-v-obrazovatelnoy-organizacii-v-ramkah-realizacii-fgos",
+      "pk-soderzhanie-i-funkcii-klassnogo-rukovoditelya-v-ramkah-realizacii-fgos",
+      "pk-novoe-v-rabote-uchitelya-nachalnyh-klassov-v-usloviyah-realizacii-fgos-predmetnye-metapredmetnye-3d7c18",
+      "pk-aktualnye-voprosy-prepodavaniya-matematiki-v-usloviyah-realizacii-fgos",
+      "pk-innovacionnye-tehnologii-v-rabote-uchitelya-muzyki-v-usloviyah-realizacii-fgos",
+      "pk-pedagogika-i-metodika-prepodavaniya-biologii-v-usloviyah-realizacii-fgos",
+      "pk-pedagogika-i-metodika-prepodavaniya-matematiki-i-informatiki-v-usloviyah-realizacii-fgos-soo",
+      "pk-adaptivnaya-fizkultura-dlya-doshkolnikov-v-ramkah-realizacii-fgos",
+      "pk-organizaciya-sovmestnoy-uchebnoy-i-vospitatelnoy-deyatelnosti-obuchayuschihsya-v-tom-chisle-s-oso-203836"
+    ],
+    "guide": {
+      "photo": "teacher-study",
+      "groups": [
+        {
+          "id": "shkola",
+          "title": "Учитель, методист и классный руководитель",
+          "label": "Работа в школе"
+        },
+        {
+          "id": "predmety",
+          "title": "Предметные методики",
+          "label": "Школьные предметы"
+        },
+        {
+          "id": "sovmestnye-zanyatiya",
+          "title": "Адаптивная физкультура и совместные занятия",
+          "label": "Адаптация занятий"
+        }
+      ],
+      "cards": {
+        "pk-osnovnoe-soderzhanie-i-organizaciya-professionalnoy-deyatelnosti-pedagoga-v-usloviyah-realizacii-fgos": {
+          "group": "shkola",
+          "summary": "Как спланировать работу педагога и подобрать образовательные технологии под требования стандарта."
+        },
+        "pk-organizaciya-metodicheskoy-raboty-v-obrazovatelnoy-organizacii-v-ramkah-realizacii-fgos": {
+          "group": "shkola",
+          "summary": "Как оценить работу методического объединения, поддержать коллег и представить их педагогический опыт."
+        },
+        "pk-soderzhanie-i-funkcii-klassnogo-rukovoditelya-v-ramkah-realizacii-fgos": {
+          "group": "shkola",
+          "summary": "Как вести документацию класса, организовать общие дела и разбирать конфликтные ситуации."
+        },
+        "pk-novoe-v-rabote-uchitelya-nachalnyh-klassov-v-usloviyah-realizacii-fgos-predmetnye-metapredmetnye-3d7c18": {
+          "group": "shkola",
+          "summary": "Как связать предметные результаты с развитием самостоятельности и учебной мотивации младших школьников."
+        },
+        "pk-aktualnye-voprosy-prepodavaniya-matematiki-v-usloviyah-realizacii-fgos": {
+          "group": "predmety",
+          "summary": "Углублённое изучение математики, исследовательские задачи и способы поддержать интерес к предмету."
+        },
+        "pk-innovacionnye-tehnologii-v-rabote-uchitelya-muzyki-v-usloviyah-realizacii-fgos": {
+          "group": "predmety",
+          "summary": "Виртуальные инструменты и музыкальные библиотеки для уроков и ученических проектов в основной школе."
+        },
+        "pk-pedagogika-i-metodika-prepodavaniya-biologii-v-usloviyah-realizacii-fgos": {
+          "group": "predmety",
+          "summary": "Методика преподавания биологии и подготовка школьников к итоговой аттестации."
+        },
+        "pk-pedagogika-i-metodika-prepodavaniya-matematiki-i-informatiki-v-usloviyah-realizacii-fgos-soo": {
+          "group": "predmety",
+          "summary": "Как соединить алгебру, алгоритмическое мышление и программирование в старших классах."
+        },
+        "pk-adaptivnaya-fizkultura-dlya-doshkolnikov-v-ramkah-realizacii-fgos": {
+          "group": "sovmestnye-zanyatiya",
+          "summary": "Как подобрать двигательную нагрузку для дошкольников и наблюдать за их физическим развитием."
+        },
+        "pk-organizaciya-sovmestnoy-uchebnoy-i-vospitatelnoy-deyatelnosti-obuchayuschihsya-v-tom-chisle-s-oso-203836": {
+          "group": "sovmestnye-zanyatiya",
+          "summary": "Как организовать совместную работу детей с разными образовательными потребностями на уроках и вне занятий."
+        }
+      },
+      "related": [
+        {
+          "href": "/povyshenie-kvalifikacii/ovz#fgos-ovz",
+          "label": "ФГОС для обучающихся с ОВЗ"
+        },
+        {
+          "href": "/povyshenie-kvalifikacii/shkolnoe",
+          "label": "Начальная школа"
+        },
+        {
+          "href": "/povyshenie-kvalifikacii/doshkolnoe",
+          "label": "Дошкольное образование"
+        },
+        {
+          "href": "/povyshenie-kvalifikacii/predmety/tehnologiya",
+          "label": "Труд и технология"
+        },
+        {
+          "href": "/povyshenie-kvalifikacii/predmety/matematika",
+          "label": "Математика"
+        },
+        {
+          "href": "/programmy/pk-vnedrenie-federalnoy-obrazovatelnoy-programmy-doshkolnogo-obrazovaniya-trebovaniya-i-osobennosti-9eaac4",
+          "label": "Внедрение федеральной программы дошкольного образования"
+        }
+      ],
+      "also": [
+        "/povyshenie-kvalifikacii/shkolnoe",
+        "/povyshenie-kvalifikacii/doshkolnoe",
+        "/povyshenie-kvalifikacii/predmety",
+        "/povyshenie-kvalifikacii/metodika"
+      ],
+      "contact": "Назовите предмет, класс и задачу, которую хотите решить. Поможем найти подходящую тему в учебном плане."
+    }
+  },
+  {
+    "path": "/povyshenie-kvalifikacii/ovz",
+    "parent": "/povyshenie-kvalifikacii",
+    "type": "pk",
+    "label": "Работа с детьми с ОВЗ для педагогов",
+    "title": "Повышение квалификации по работе с детьми с ОВЗ",
+    "description": "Курсы для педагогов, работающих с детьми с ОВЗ. Сравните 9 дистанционных программ для школы, детского сада и школы искусств объёмом от 72 до 144 часов.",
+    "intro": "Как адаптировать задание, организовать занятия в группе или проследить за успехами ребёнка с ограниченными возможностями здоровья? Начните с возраста детей и своей задачи.",
+    "selection": "Если вы осваиваете новое направление работы, сравните программы переподготовки по ОВЗ.",
+    "sections": [
+      {
+        "title": "Если ребёнку трудно включиться в общее задание",
+        "text": "Представьте, что ребёнок понимает устную инструкцию, но теряет последовательность действий при самостоятельной работе. Учителю важно подобрать способ объяснения и разбить задачу на шаги. Для этого подойдёт курс по организации занятий. Если ваша работа включает наблюдение за динамикой на протяжении четверти, сравните его с программой сопровождения."
+      },
+      {
+        "title": "Как выбрать программу для детского сада",
+        "text": "Для занятий со всей группой начните с методики обучения и воспитания дошкольников. Если вы составляете план индивидуальных встреч и обсуждаете его с родителями, посмотрите программы по коррекционно-развивающей работе. Для детей раннего возраста в подборке есть отдельный курс."
+      }
+    ],
+    "faq": [
+      {
+        "question": "В чём разница между курсами по ФГОС на 140 и 144 часа?",
+        "answer": "Курс на 140 часов раскрывает концепцию стандарта и различия образовательных потребностей. Программа на 144 часа посвящена начальной школе и организации доступной среды."
+      },
+      {
+        "question": "Какие программы подойдут воспитателю?",
+        "answer": "В блоке «Детский сад» три курса по 72 часа. Один посвящён занятиям в группе, второй коррекционно-развивающей работе, третий сопровождению детей раннего возраста."
+      },
+      {
+        "question": "Есть ли курс для преподавателя школы искусств?",
+        "answer": "Да. Откройте программу по организации образовательного процесса в ДШИ. Она рассчитана на 72 академических часа и включает адаптацию учебного материала."
+      },
+      {
+        "question": "Что выбрать для работы с индивидуальным маршрутом?",
+        "answer": "В программе психолого-педагогического сопровождения на 144 часа есть темы об индивидуальной работе с ребёнком, наблюдении и фиксации динамики."
+      },
+      {
+        "question": "Где посмотреть более объёмные программы переподготовки?",
+        "answer": "В отдельной подборке собраны четыре программы по обучению и сопровождению детей с ОВЗ. Там можно сравнить общий курс и три варианта по 502 часа."
+      }
+    ],
+    "programIds": [
+      "pk-obuchenie-detey-s-ovz",
+      "pk-metodika-organizacii-obrazovatelnogo-processa-dlya-obuchayuschihsya-invalidov-i-lic-s-ovz-v-obraz-4e0a37",
+      "pk-psihologo-pedagogicheskoe-soprovozhdenie-obuchayuschihsya-s-ovz",
+      "pk-metodika-organizacii-obrazovatelnogo-processa-dlya-obuchayuschihsya-invalidov-i-lic-s-ovz-v-dshi",
+      "pk-koncepciya-fgos-dlya-obuchayuschihsya-s-ovz",
+      "pk-organizaciya-obrazovatelnogo-processa-dlya-detey-s-ogranichennymi-vozmozhnostyami-fgos-noo-obucha-c68335",
+      "pk-metodika-i-tehnologii-obucheniya-i-vospitaniya-detey-doshkolnogo-vozrasta-s-ovz-v-usloviyah-reali-e7f295",
+      "pk-psihologo-pedagogicheskie-osobennosti-korrekcionno-razvivayuschey-raboty-s-detmi-s-ovz-v-doshkoln-eb1bb4",
+      "pk-psihologo-pedagogicheskoe-soprovozhdenie-detey-rannego-vozrasta-s-ogranichennymi-vozmozhnostyami-671e9e"
+    ],
+    "guide": {
+      "photo": "mentoring",
+      "groups": [
+        {
+          "id": "obuchenie",
+          "title": "Организация занятий и сопровождение",
+          "label": "Занятия и сопровождение"
+        },
+        {
+          "id": "fgos-ovz",
+          "title": "ФГОС для обучающихся с ОВЗ",
+          "label": "ФГОС и начальная школа"
+        },
+        {
+          "id": "doshkolniki",
+          "title": "Ранний возраст и детский сад",
+          "label": "Детский сад"
+        }
+      ],
+      "cards": {
+        "pk-obuchenie-detey-s-ovz": {
+          "group": "obuchenie",
+          "summary": "Планирование уроков и внеурочных занятий с учётом интересов ребёнка. В программе есть отдельная тема о мотивации."
+        },
+        "pk-metodika-organizacii-obrazovatelnogo-processa-dlya-obuchayuschihsya-invalidov-i-lic-s-ovz-v-obraz-4e0a37": {
+          "group": "obuchenie",
+          "summary": "Как заметить, что вызывает затруднения на занятиях, и подобрать упражнения для развития познавательных навыков."
+        },
+        "pk-psihologo-pedagogicheskoe-soprovozhdenie-obuchayuschihsya-s-ovz": {
+          "group": "obuchenie",
+          "summary": "Как составить индивидуальный маршрут и фиксировать изменения в развитии ребёнка."
+        },
+        "pk-metodika-organizacii-obrazovatelnogo-processa-dlya-obuchayuschihsya-invalidov-i-lic-s-ovz-v-dshi": {
+          "group": "obuchenie",
+          "summary": "Для преподавателей детских школ искусств. Разбор способов адаптировать учебный материал и задания."
+        },
+        "pk-koncepciya-fgos-dlya-obuchayuschihsya-s-ovz": {
+          "group": "fgos-ovz",
+          "summary": "Какие образовательные потребности учитывает стандарт и как они связаны с условиями обучения детей."
+        },
+        "pk-organizaciya-obrazovatelnogo-processa-dlya-detey-s-ogranichennymi-vozmozhnostyami-fgos-noo-obucha-c68335": {
+          "group": "fgos-ovz",
+          "summary": "Для начальной школы. Как организовать доступную среду и выстроить сопровождение младшего школьника."
+        },
+        "pk-metodika-i-tehnologii-obucheniya-i-vospitaniya-detey-doshkolnogo-vozrasta-s-ovz-v-usloviyah-reali-e7f295": {
+          "group": "doshkolniki",
+          "summary": "Как спланировать обучение и воспитание дошкольников с разными образовательными потребностями в группе."
+        },
+        "pk-psihologo-pedagogicheskie-osobennosti-korrekcionno-razvivayuschey-raboty-s-detmi-s-ovz-v-doshkoln-eb1bb4": {
+          "group": "doshkolniki",
+          "summary": "Как подобрать коррекционно-развивающие занятия для дошкольника и обсудить с семьёй его индивидуальный маршрут."
+        },
+        "pk-psihologo-pedagogicheskoe-soprovozhdenie-detey-rannego-vozrasta-s-ogranichennymi-vozmozhnostyami-671e9e": {
+          "group": "doshkolniki",
+          "summary": "Сопровождение детей раннего возраста. В центре внимания оценка потребностей ребёнка и взаимодействие с родителями."
+        }
+      },
+      "related": [
+        {
+          "href": "/perepodgotovka/defektologiya/ovz",
+          "label": "Переподготовка по работе с детьми с ОВЗ"
+        },
+        {
+          "href": "/povyshenie-kvalifikacii/fgos",
+          "label": "Курсы по ФГОС для педагогов"
+        },
+        {
+          "href": "/programmy/pk-pedagogika-v-inklyuzivnom-obrazovanii",
+          "label": "Педагогика в инклюзивном образовании"
+        },
+        {
+          "href": "/povyshenie-kvalifikacii/defektologiya",
+          "label": "Коррекционная педагогика"
+        },
+        {
+          "href": "/povyshenie-kvalifikacii/doshkolnoe",
+          "label": "Дошкольное образование"
+        },
+        {
+          "href": "/povyshenie-kvalifikacii/shkolnoe",
+          "label": "Начальная школа"
+        }
+      ],
+      "also": [
+        "/povyshenie-kvalifikacii/defektologiya",
+        "/povyshenie-kvalifikacii/shkolnoe",
+        "/povyshenie-kvalifikacii/doshkolnoe",
+        "/povyshenie-kvalifikacii/psihologiya"
+      ],
+      "contact": "Расскажите, с какой возрастной группой вы работаете и какие занятия планируете. Поможем сравнить программы."
+    }
+  },
+  {
+    "path": "/perepodgotovka/defektologiya/ovz",
+    "parent": "/perepodgotovka/defektologiya",
+    "type": "pp",
+    "label": "Переподготовка по работе с детьми с ОВЗ",
+    "title": "Профессиональная переподготовка по работе с детьми с ОВЗ",
+    "description": "Четыре дистанционные программы переподготовки по работе с детьми с ОВЗ на 250 и 502 часа. Сравните обучение, сопровождение и работу в детском саду.",
+    "intro": "Сравните общую подготовку по обучению детей с ограниченными возможностями здоровья с программами по коррекционно-развивающей работе. Для детского сада есть отдельный вариант.",
+    "selection": "Если вы уже работаете с детьми с ОВЗ и хотите освоить конкретный приём, посмотрите курсы повышения квалификации.",
+    "sections": [
+      {
+        "title": "Что сравнить в программах на 250 и 502 часа",
+        "text": "В программе на 250 часов собраны основы общей и специальной педагогики, педагогическая психология и принципы подготовки занятий. Если в вашей работе будет много индивидуальных встреч с ребёнком и родителями, посмотрите также планы на 502 часа. В них есть оценка потребностей, индивидуальный маршрут и взаимодействие с семьёй."
+      },
+      {
+        "title": "Как различить три программы одинакового объёма",
+        "text": "Часть тем у трёх курсов совпадает. Дошкольный профиль прямо указывает место работы. При выборе между психолого-педагогическим и социально-педагогическим профилями попросите примеры практических заданий и сравните, какую роль специалиста предполагает каждое задание."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Что выбрать для работы в дошкольной группе?",
+        "answer": "Откройте программу по коррекционно-развивающей работе в дошкольном образовательном учреждении. Она рассчитана на 502 академических часа. В плане есть игровые методы и взаимодействие с семьёй."
+      },
+      {
+        "question": "Сколько времени займут 502 часа?",
+        "answer": "Академические часы показывают объём программы. Чтобы определить дату окончания, уточните график, доступную недельную нагрузку и сроки итоговой аттестации."
+      },
+      {
+        "question": "Будет ли в дипломе указана квалификация дефектолога?",
+        "answer": "По одному названию программы это определить нельзя. До поступления запросите точную формулировку квалификации и сопоставьте её с требованиями к выбранной должности. Для сравнения откройте также программы по дефектологии."
+      },
+      {
+        "question": "Можно ли выбрать более короткий курс по сопровождению?",
+        "answer": "Если вы хотите дополнить текущую практику, в подборке повышения квалификации есть курс психолого-педагогического сопровождения на 144 часа. У него другая цель обучения."
+      }
+    ],
+    "programIds": [
+      "pp-obuchenie-detey-s-ovz",
+      "pp-psihologo-pedagogicheskie-osobennosti-korrekcionno-razvivayuschey-raboty-s-detmi-s-ovz",
+      "pp-psihologo-pedagogicheskie-osobennosti-korrekcionno-razvivayuschey-raboty-s-detmi-s-ovz-v-doshkoln-7f820d",
+      "pp-socialno-pedagogicheskie-osobennosti-korrekcionno-razvivayuschey-raboty-s-detmi-s-ogranichennymi-4425ab"
+    ],
+    "guide": {
+      "photo": "preschool-studio",
+      "groups": [
+        {
+          "id": "programmy",
+          "title": "Обучение и сопровождение детей",
+          "label": "К программам"
+        }
+      ],
+      "cards": {
+        "pp-obuchenie-detey-s-ovz": {
+          "group": "programmy",
+          "summary": "Общий курс по обучению детей с ОВЗ. В плане есть специальная педагогика, психология и разработка занятий."
+        },
+        "pp-psihologo-pedagogicheskie-osobennosti-korrekcionno-razvivayuschey-raboty-s-detmi-s-ovz": {
+          "group": "programmy",
+          "summary": "Психолого-педагогический профиль. Оценка образовательных потребностей ребёнка и планирование индивидуальной работы."
+        },
+        "pp-psihologo-pedagogicheskie-osobennosti-korrekcionno-razvivayuschey-raboty-s-detmi-s-ovz-v-doshkoln-7f820d": {
+          "group": "programmy",
+          "summary": "Для работы в детском саду. В программе есть коррекционные занятия, игровые методы и совместная работа с семьёй."
+        },
+        "pp-socialno-pedagogicheskie-osobennosti-korrekcionno-razvivayuschey-raboty-s-detmi-s-ogranichennymi-4425ab": {
+          "group": "programmy",
+          "summary": "Социально-педагогический профиль. Сравните темы о консультировании семьи и поддержке ребёнка с другими программами."
+        }
+      },
+      "related": [
+        {
+          "href": "/povyshenie-kvalifikacii/ovz",
+          "label": "Повышение квалификации по работе с детьми с ОВЗ"
+        },
+        {
+          "href": "/povyshenie-kvalifikacii/ovz#doshkolniki",
+          "label": "Курсы по ОВЗ для детского сада"
+        },
+        {
+          "href": "/programmy/pp-pedagogika-v-inklyuzivnom-obrazovanii",
+          "label": "Переподготовка по инклюзивному образованию"
+        },
+        {
+          "href": "/perepodgotovka/defektologiya",
+          "label": "Коррекционная педагогика"
+        },
+        {
+          "href": "/perepodgotovka/doshkolnoe",
+          "label": "Дошкольное образование"
+        },
+        {
+          "href": "/dokumenty",
+          "label": "Документы об обучении"
+        }
+      ],
+      "also": [
+        "/perepodgotovka/doshkolnoe",
+        "/perepodgotovka/psihologiya"
+      ],
+      "contact": "Сообщите, какое у вас образование и с кем планируете работать. Поможем сравнить учебные планы и уточнить формулировку итогового документа."
+    }
+  },
+  {
+    "path": "/perepodgotovka/predmety/istoriya-i-obschestvoznanie",
+    "parent": "/perepodgotovka/predmety",
+    "type": "pp",
+    "label": "Переподготовка учителей истории и обществознания",
+    "title": "Переподготовка учителей истории и обществознания",
+    "description": "Профессиональная переподготовка на учителя истории или истории и обществознания. Сравните четыре программы дистанционного обучения, темы и объём в часах.",
+    "intro": "Если планируете вести историю, начните с методики преподавания одного предмета. Для работы с двумя дисциплинами сравните три программы по истории и обществознанию.",
+    "selection": "Для действующих учителей есть и короткие курсы по преподаванию истории и обществознания.",
+    "sections": [
+      {
+        "title": "Один предмет или два",
+        "text": "Подумайте, какие уроки вам предстоит готовить. Для занятия по истории можно предложить ученикам сопоставить свидетельства современников одного события. На обществознании акцент смещается на то, как устроены общественные отношения. Если предстоит вести оба предмета, проверьте в плане долю тем по истории, праву и экономике."
+      },
+      {
+        "title": "На что обратить внимание при сравнении часов",
+        "text": "Две программы могут занимать по 502 часа и охватывать разные предметы. Сначала сопоставьте названия дисциплин и содержание модулей. Затем узнайте, сколько времени отведено на разработку уроков и какую работу предстоит представить в конце обучения."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Есть ли переподготовка только по истории?",
+        "answer": "Да. «Теория и методика преподавания истории» рассчитана на 502 академических часа. В названии и содержании этой программы основной предмет один."
+      },
+      {
+        "question": "Можно ли выбрать только обществознание?",
+        "answer": "В этой подборке обществознание изучают вместе с историей. Если вам нужен отдельный профиль, уточните его наличие до выбора программы."
+      },
+      {
+        "question": "Почему у одного курса указаны два объёма?",
+        "answer": "Для методики преподавания истории и обществознания указаны 502 часа и вариант от 1100 часов. Запросите план конкретного варианта и сравните состав дисциплин и учебную нагрузку."
+      },
+      {
+        "question": "Как проверить, подходит ли программа для преподавания двух предметов?",
+        "answer": "Запросите формулировку итогового документа, перечень дисциплин и требования к поступлению. Сопоставьте их с вашим базовым образованием и задачами в школе."
+      }
+    ],
+    "programIds": [
+      "pp-teoriya-i-metodika-prepodavaniya-istorii",
+      "pp-pedagogicheskoe-obrazovanie-uchitel-istorii-i-obschestvoznaniya",
+      "pp-teoriya-i-metodika-prepodavaniya-istorii-i-obschestvoznaniya",
+      "pp-uchitel-istorii-i-obschestvoznaniya"
+    ],
+    "guide": {
+      "photo": "hero-study",
+      "groups": [
+        {
+          "id": "programmy",
+          "title": "История и программы по двум предметам",
+          "label": "К программам"
+        }
+      ],
+      "cards": {
+        "pp-teoriya-i-metodika-prepodavaniya-istorii": {
+          "group": "programmy",
+          "summary": "Только история. Преподавание истории, историография и мультимедийные инструменты для подготовки занятий."
+        },
+        "pp-pedagogicheskoe-obrazovanie-uchitel-istorii-i-obschestvoznaniya": {
+          "group": "programmy",
+          "summary": "Подготовка по двум предметам. Сравните темы об истории России и мира с разделами об обществе и культуре."
+        },
+        "pp-teoriya-i-metodika-prepodavaniya-istorii-i-obschestvoznaniya": {
+          "group": "programmy",
+          "summary": "Методика преподавания двух дисциплин. Для этой программы в каталоге указаны два варианта объёма."
+        },
+        "pp-uchitel-istorii-i-obschestvoznaniya": {
+          "group": "programmy",
+          "summary": "Курс на 256 часов объединяет всемирную историю, устройство общества, экономику и основы педагогики."
+        }
+      },
+      "related": [
+        {
+          "href": "/programmy/pk-uchitel-istorii-i-obschestvoznaniya",
+          "label": "Повышение квалификации учителей истории и обществознания"
+        },
+        {
+          "href": "/programmy/pk-pedagogika-i-metodika-prepodavaniya-istorii-i-obschestvoznaniya-v-usloviyah-realizacii-fgos",
+          "label": "Преподавание истории и обществознания по ФГОС"
+        },
+        {
+          "href": "/perepodgotovka/predmety",
+          "label": "Переподготовка учителей по другим предметам"
+        },
+        {
+          "href": "/dokumenty",
+          "label": "Документы об обучении"
+        }
+      ],
+      "also": [],
+      "contact": "Расскажите, какие предметы хотите вести и какое образование уже получили. Поможем сопоставить учебные планы и варианты нагрузки."
+    }
+  },
+  {
+    "path": "/povyshenie-kvalifikacii/predmety/tehnologiya",
+    "parent": "/povyshenie-kvalifikacii/predmety",
+    "type": "pk",
+    "label": "Повышение квалификации учителей труда и технологии",
+    "title": "Повышение квалификации учителей труда и технологии",
+    "description": "Дистанционное повышение квалификации для учителей труда и технологии. Сравните три курса от 72 часов по методике урока, практическим занятиям и ФГОС.",
+    "intro": "Как провести практическое занятие, познакомить класс с профессиями или подобрать задания по ФГОС? Сравните три курса для учителей предмета «Труд (технология)».",
+    "selection": "Если вы планируете начать преподавать предмет, посмотрите также программу переподготовки.",
+    "sections": [
+      {
+        "title": "Как подобрать курс под практический урок",
+        "text": "Например, класс будет изготавливать макет. Вам нужно распределить этапы работы, объяснить правила безопасности и показать, как ученикам проверить результат. Для подготовки такого занятия начните с курса «Учитель технологии (труда)»."
+      },
+      {
+        "title": "Как связать практику с выбором профессии",
+        "text": "Если вы хотите показать, кто проектирует изделие, подбирает материалы и проверяет качество, сравните курсы по методике. В обоих планах есть профориентация и интерактивные приёмы. Перед выбором попросите примеры заданий для возраста ваших учеников."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Почему в названиях встречаются и «труд», и «технология»?",
+        "answer": "В каталоге программы по предмету используют разные формулировки. Здесь они собраны вместе, чтобы можно было сравнить содержание трёх курсов."
+      },
+      {
+        "question": "Что выбрать для занятий в мастерской?",
+        "answer": "В курсе «Учитель технологии (труда)» есть темы о практических занятиях и технике безопасности. Если вас интересует конкретное оборудование, заранее уточните, входит ли работа с ним в план."
+      },
+      {
+        "question": "Какой курс выбрать по ФГОС?",
+        "answer": "Начните с программы «Педагогика и методика преподавания технологии в условиях реализации ФГОС». Её объём составляет 72 академических часа. Если важна конкретная редакция стандарта, запросите перечень нормативных документов."
+      },
+      {
+        "question": "Все программы рассчитаны на 72 часа?",
+        "answer": "У двух программ указан объём 72 часа. Для курса «Учитель технологии (труда)» указано от 72 часов. Перед выбором уточните доступные варианты и расписание."
+      }
+    ],
+    "programIds": [
+      "pk-uchitel-tehnologii-truda",
+      "pk-teoriya-i-metodika-prepodavaniya-truda-tehnologii",
+      "pk-pedagogika-i-metodika-prepodavaniya-tehnologii-v-usloviyah-realizacii-fgos"
+    ],
+    "guide": {
+      "photo": "learning-materials",
+      "groups": [
+        {
+          "id": "programmy",
+          "title": "Курсы для учителя технологии",
+          "label": "К программам"
+        }
+      ],
+      "cards": {
+        "pk-uchitel-tehnologii-truda": {
+          "group": "programmy",
+          "summary": "Планирование урока, сочетание теории с практикой и правила безопасности в мастерской."
+        },
+        "pk-teoriya-i-metodika-prepodavaniya-truda-tehnologii": {
+          "group": "programmy",
+          "summary": "Интерактивные задания, игровые приёмы и профориентация на уроках труда."
+        },
+        "pk-pedagogika-i-metodika-prepodavaniya-tehnologii-v-usloviyah-realizacii-fgos": {
+          "group": "programmy",
+          "summary": "Предметная методика в условиях ФГОС. В плане есть игровые и мультимедийные инструменты для занятий."
+        }
+      },
+      "related": [
+        {
+          "href": "/povyshenie-kvalifikacii/fgos#predmety",
+          "label": "ФГОС для учителей-предметников"
+        },
+        {
+          "href": "/programmy/pp-uchitel-tehnologii-truda",
+          "label": "Переподготовка на учителя труда"
+        },
+        {
+          "href": "/programmy/pp-teoriya-i-metodika-prepodavaniya-uchebnogo-predmeta-trud-tehnologiya",
+          "label": "Переподготовка по методике преподавания технологии"
+        },
+        {
+          "href": "/povyshenie-kvalifikacii/predmety",
+          "label": "Повышение квалификации по другим предметам"
+        }
+      ],
+      "also": [],
+      "contact": "Опишите практическую задачу и укажите классы, в которых преподаёте. Поможем найти нужную тему в программе."
+    }
   }
 ]
