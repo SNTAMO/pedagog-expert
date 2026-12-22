@@ -94,5 +94,27 @@
   .reading section p {font-size: 16px}
 }
 @media(max-width: 359px) {
+  .count:has(span) {font-size: clamp(12px, 3.8vw, 14px)}
   .page .hero h1, .page .group h2 {font-size: max(25px, calc(10vw - 7px))}
+}
+
+.page :global(.ped-catalog) .jump {margin-bottom: 24px}
+.shortcut {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  width: fit-content;
+  color: var(--ped-green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin: -10px 0 24px;
+}
+@media(min-width: 761px) {
+  .page :global(.ped-catalog) .jump:has(> a:nth-child(4)),
+  .page :global(.ped-catalog) .jump:has(> a:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media(max-width: 760px) {
+  .shortcut {width: 100%}
 }

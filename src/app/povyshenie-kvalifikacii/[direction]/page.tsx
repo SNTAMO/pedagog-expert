@@ -1,3 +1,4 @@
+import {getDirectionGuide} from '@/lib/direction-guides';
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import CollectionPage from '@/components/CollectionPage';
@@ -21,6 +22,8 @@ export function generateStaticParams() {
 export async function generateMetadata({params}:Props):Promise<Metadata> {
   const {direction} = await params;
   const path = `${parent}/${direction}`;
+  const guide = getDirectionGuide(path);
+  if (guide) return pageSeo(guide.seoTitle, guide.description, path);
   const collection = getCollection(path);
   if (collection) return pageSeo(collection.title, collection.description, path);
   return pageSeo(`Повышение квалификации педагогов: ${directionName(direction)}`,
@@ -29,7 +32,8 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
 
 export default async function Page({params}:Props) {
   const {direction} = await params;
-  const collection = getCollection(`${parent}/${direction}`);
+  const path = parent + '/' + direction;
+  const collection = getDirectionGuide(path) ?? getCollection(path);
   if (collection) return <CollectionPage collection={collection}/>;
   if (directionPrograms('pk',direction).length < 2) notFound();
   return <ProgramHub type="pk" direction={direction}/>;

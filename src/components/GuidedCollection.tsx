@@ -2,6 +2,8 @@ import Link from 'next/link';
 import {abs} from '@/lib/site';
 import {directionName, typeLabel, typePath, type ProgramSummary} from '@/lib/catalog';
 import {getCollection, type Collection, type Guide} from '@/lib/collections';
+import {getDirectionGuide} from '@/lib/direction-guides';
+import ProgramCatalog from './ProgramCatalog';
 import ProgramCard from './ProgramCard';
 import PedPhoto from './PedPhoto';
 import ProgramContact from './ProgramContact';
@@ -18,7 +20,8 @@ function programCount(n: number) {
 export default function GuidedCollection({collection: c, guide, programs}: Props) {
   const type = c.type!;
   const root = typePath(type);
-  const other = getCollection(guide.related[0].href);
+  const direction = getDirectionGuide(c.path);
+  const other = getDirectionGuide(guide.related[0].href) ?? getCollection(guide.related[0].href);
   const crumbs = [
     {href: '/', label: 'Главная'},
     {href: root, label: typeLabel(type)},
@@ -43,6 +46,21 @@ export default function GuidedCollection({collection: c, guide, programs}: Props
       ({'@type':'Question', name:f.question, acceptedAnswer:{'@type':'Answer', text:f.answer}}))}
   ]};
 
+  const cards = <>
+      {groups.length > 1 && <nav aria-label="Перейти к группе программ" className={styles.jump}>
+        {groups.map(g => <a key={g.id} href={'#'+g.id}>{g.label}<span>{g.items.length}</span></a>)}
+      </nav>}
+      {direction?.guide.shortcuts.map(item =>
+        <Link className={styles.shortcut} key={item.href} href={item.href}>{item.label}</Link>)}
+      {groups.map(g => <section key={g.id} className={styles.group} id={g.id} aria-labelledby={g.id+'-title'}>
+        <h2 id={g.id+'-title'}>{g.title}</h2>
+        <div className={'ped-course-grid ped-collection-programs '+(g.items.length===3 ? styles.three : '')}>
+          {g.items.map(p => <ProgramCard key={p.slug} showPhoto={false}
+            program={{...p,description:guide.cards[p.slug].summary}}/>)}
+        </div>
+      </section>)}
+  </>;
+
   return <div className={styles.page}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld).replace(/</g,'\\u003c')}}/>
     <section className="ped-intro">
@@ -52,7 +70,10 @@ export default function GuidedCollection({collection: c, guide, programs}: Props
         </nav>
         <div className={styles.hero}>
           <div>
-            <div className={styles.count}>{programCount(programs.length)} · Дистанционно</div>
+            <div className={styles.count}>
+              {programCount(programs.length)} · Дистанционно
+              {direction && <span> ·&nbsp;{type === 'pk' ? 'Удостоверение' : 'Диплом'}</span>}
+            </div>
             <h1>{c.title}</h1>
             <p className="ped-lead">{c.intro}</p>
             <div className={styles.actions}>
@@ -68,16 +89,9 @@ export default function GuidedCollection({collection: c, guide, programs}: Props
       </div>
     </section>
     <div className="ped-container" id="vybor">
-      {groups.length > 1 && <nav aria-label="Перейти к группе программ" className={styles.jump}>
-        {groups.map(g => <a key={g.id} href={'#'+g.id}>{g.label}<span>{g.items.length}</span></a>)}
-      </nav>}
-      {groups.map(g => <section key={g.id} className={styles.group} id={g.id} aria-labelledby={g.id+'-title'}>
-        <h2 id={g.id+'-title'}>{g.title}</h2>
-        <div className={'ped-course-grid ped-collection-programs '+(g.items.length===3 ? styles.three : '')}>
-          {g.items.map(p => <ProgramCard key={p.slug} showPhoto={false}
-            program={{...p,description:guide.cards[p.slug].summary}}/>)}
-        </div>
-      </section>)}
+      {direction ? <div id="programmy">
+        <ProgramCatalog fixedType={type} fixedDirection={c.path.split('/')[2]}>{cards}</ProgramCatalog>
+      </div> : cards}
       <aside className={styles.alternative}>
         <p>{c.selection}</p>
         <Link className="ped-text-link" href={guide.related[0].href}>{guide.related[0].label}</Link>

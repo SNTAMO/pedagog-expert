@@ -4,7 +4,7 @@ import {programs,directions,type ProgramType} from '@/lib/catalog';
 import {searchPrograms,queryProgramType} from '@/lib/catalog-search';
 import ProgramCard from './ProgramCard';
 import {CATALOG_PAGE_SIZE as PAGE_SIZE,catalogPagePath} from '@/lib/catalog-paging';
-export default function ProgramCatalog({fixedType,fixedDirection,initialPage=1,crawlablePagination=false}:{fixedType?:ProgramType;fixedDirection?:string;initialPage?:number;crawlablePagination?:boolean}){
+export default function ProgramCatalog({fixedType,fixedDirection,initialPage=1,crawlablePagination=false,children}:{children?:React.ReactNode;fixedType?:ProgramType;fixedDirection?:string;initialPage?:number;crawlablePagination?:boolean}){
  const[type,setType]=useState(fixedType||'all'),[direction,setDirection]=useState(fixedDirection||'all'),[search,setSearch]=useState(''),[input,setInput]=useState(''),[page,setPage]=useState(initialPage),[filtersOpen,setFiltersOpen]=useState(false);
  useEffect(()=>{const read=()=>{const p=new URLSearchParams(location.search),t=p.get('type'),d=p.get('direction'),q=p.get('q')||'';setType(fixedType||(t==='pk'||t==='pp'?t:queryProgramType(q)));setDirection(fixedDirection||(directions.some(x=>x.id===d)?d!:'all'));setSearch(q);setInput(q);setPage(Math.max(1,parseInt(p.get('page')||location.pathname.match(/\/stranica\/(\d+)$/)?.[1]||'1',10)||1));};read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read);},[fixedType,fixedDirection,initialPage]);
  function update(t:string,d:string,q:string,n=1){setType(t);setDirection(d);setSearch(q.trim());setInput(q);setPage(n);const p=new URLSearchParams();if(!fixedType&&t!=='all')p.set('type',t);if(!fixedDirection&&d!=='all')p.set('direction',d);if(q.trim())p.set('q',q.trim());if(n>1)p.set('page',String(n));history.pushState(null,'',(crawlablePagination?'/programmy':location.pathname)+(p.size?'?'+p:''));}
@@ -21,6 +21,7 @@ export default function ProgramCatalog({fixedType,fixedDirection,initialPage=1,c
  {!fixedType&&<div className="ped-tabs" role="group" aria-label="Вид обучения">{[['all','Все программы'],['pk','Повышение квалификации'],['pp','Переподготовка']].map(([value,label])=><button type="button" key={value} aria-pressed={type===value} onClick={()=>update(value,direction,search)}>{label}</button>)}</div>}
  {!fixedDirection&&<label className="ped-direction-filter"><span className="sr-only">Направление</span><select value={direction} onChange={e=>update(type,e.target.value,search)}><option value="all">Все направления</option>{available.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}</select></label>}
  <div className="ped-mobile-filter-actions"><button className="ped-button" onClick={()=>{setFiltersOpen(false);document.getElementById('catalog-results')?.scrollIntoView({block:'start'});}}>Показать программы</button><button className="ped-button ped-button-outline" onClick={reset}>Сбросить все фильтры</button></div></div></>}
+ {children && !search ? children : <>
  <div className="ped-result-row" id="catalog-results"><p role="status">Найдено программ: {selected.length}</p>{selected.length>0&&<p>Показаны {start+1}-{Math.min(start+PAGE_SIZE,selected.length)}</p>}
  {selected.length>0&&search&&<button className="ped-button ped-button-outline" onClick={clearQuery}>Очистить запрос</button>}</div>
  <div className="ped-course-grid">{selected.slice(start,start+PAGE_SIZE).map(p=><ProgramCard key={p.slug} program={p}/>)}</div>
@@ -29,5 +30,6 @@ export default function ProgramCatalog({fixedType,fixedDirection,initialPage=1,c
  : !fixedDirection&&direction!=='all'&&<button className="ped-button ped-button-outline" onClick={()=>update(type,'all','')}>Все направления</button>}
  </div>}
  {pages>1&&<nav className="ped-pagination" aria-label="Страницы каталога">{crawlablePagination&&type==='all'&&direction==='all'&&!search?<>{current>1?<a className="ped-button ped-button-outline" href={catalogPagePath(current-1)}>Предыдущая страница</a>:<span className="ped-page-disabled">Предыдущая страница</span>}<span>Страница {current} из {pages}</span>{current<pages?<a className="ped-button ped-button-outline" href={catalogPagePath(current+1)}>Следующая страница</a>:<span className="ped-page-disabled">Следующая страница</span>}</>:<><button className="ped-button ped-button-outline" disabled={current===1} onClick={()=>move(current-1)}>Предыдущая страница</button><span aria-live="polite">Страница {current} из {pages}</span><button className="ped-button ped-button-outline" disabled={current===pages} onClick={()=>move(current+1)}>Следующая страница</button></>}</nav>}
+ </>}
  </div>;
 }
