@@ -30,7 +30,7 @@ assert.match(await get('/robots.txt'),/^Disallow:\s*\/\s*$/mi);
 result.disallow=true;
 const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true});
 try{
-for(const [width,height] of [[390,844],[360,800],[430,932]]){
+for(const [width,height] of [[360,800],[430,932],[390,844]]){
  const ctx=await browser.newContext({...devices['Pixel 7'],viewport:{width,height},deviceScaleFactor:1,locale:'ru-RU',reducedMotion:'reduce',serviceWorkers:'block'});
  await ctx.route('**/*',route=>{const r=route.request();if(new URL(r.url()).origin!==base||!['GET','HEAD'].includes(r.method()))return route.abort();return route.continue()});
  const page=await ctx.newPage();
@@ -93,32 +93,68 @@ for(const [width,height] of [[390,844],[360,800],[430,932]]){
       const id=c.guide.groups[1].id;
       await art.locator('a[href="#'+id+'"]').click();
       await page.waitForFunction(h=>location.hash==='#'+h,id);
-      await page.waitForFunction(h=>Math.abs(document.getElementById(h).getBoundingClientRect().top)<60,id,{timeout:2500}).catch(()=>{});
+      await page.waitForFunction(h=>Math.abs(document.getElementById(h).getBoundingClientRect().top)<60,id,{timeout:8000});
     }
     await page.screenshot({path:path.join(out,slugfile+'-cards.png')});
-    const target='/programmy/'+c.programIds[0];
-    await page.locator('main .ped-program-link h3').first().tap();
-    await page.waitForURL(base+target);
-    const back=page.locator('main a[href="'+c.path+'"]').first();
-    await back.tap();await page.waitForURL(base+c.path);
-    result.taps.push({from:c.path,to:target,returned:true});
   }
  }
+ const navPage=page;
+ async function follow(locator,href,tag){
+   await locator.waitFor({state:'visible',timeout:12000});
+   await locator.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+   await locator.evaluate(el=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   const hit=await locator.evaluate(el=>{
+     const b=el.getBoundingClientRect();
+     const a=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.closest('a');
+     return a?.getAttribute('href');
+   });
+   assert.equal(hit,href,tag+' hit target '+hit);
+   await locator.tap({timeout:6000});
+   await page.waitForURL(base+href,{waitUntil:'commit',timeout:11500});
+   await page.locator('main h1').first().waitFor();
+   console.log('Tap OK',tag,new URL(page.url()).pathname);
+ }
+ async function attempt(tag,func){
+   try{await func()}
+   catch(e){
+     console.log('navigation failed',tag,navPage.url(),e.message.slice(0,320));
+     result.failures.push([tag,navPage.url(),e.message.slice(0,220)]);
+     await page.screenshot({path:path.join(out,tag+'-error.png')}).catch(()=>{});
+   }
+ }
  if(width===390){
-  await page.goto(base+pages[1].path);
-  for(const dest of [pages[2],pages[1]]){
-    const link=page.locator('main .ped-intro .ped-text-link');
-    const first=await page.locator('main a[href="#vybor"]').boundingBox(), second=await link.boundingBox();
-    assert.ok(first&&second&&second.y>=first.y+first.height-1&&Math.abs(first.width-second.width)<2&&second.y+second.height<=height);
-    assert.equal(await link.getAttribute('href'),dest.path);
-    await link.tap();await page.waitForURL(base+dest.path);result.taps.push({switch:dest.path});
-  }
-  await page.goto(base+pages[0].path);
-  const jump=pages[1].path+'#fgos-ovz';
-  await page.locator('main a[href="'+jump+'"]').first().tap();
-  await page.waitForURL(base+jump);
-  await page.waitForFunction(()=>Math.abs(document.getElementById('fgos-ovz')?.getBoundingClientRect().top)<80);
-  result.taps.push({anchor:jump});
+   for(const c of pages){
+     await attempt(slug(c),async()=>{
+       await page.goto(base+c.path,{waitUntil:'load'});
+       const target='/programmy/'+c.programIds[0];
+       await follow(page.locator('main .ped-program-link h3').first(),target,slug(c)+'-card');
+       await follow(page.locator('main a[href="'+c.path+'"]').first(),c.path,slug(c)+'-back');
+       result.taps.push({from:c.path,to:target,returned:true});
+     });
+   }
+   await attempt('switch',async()=>{
+     await page.goto(base+pages[1].path);
+     for(const dest of [pages[2],pages[1]]){
+       const link=page.locator('main .ped-intro .ped-text-link');
+       const first=await page.locator('main a[href="#vybor"]').boundingBox(),second=await link.boundingBox();
+       assert.ok(first&&second&&second.y>=first.y+first.height-1&&Math.abs(first.width-second.width)<2&&second.y+second.height<=height);
+       await follow(link,dest.path,'switch');result.taps.push({switch:dest.path});
+     }
+   });
+   await attempt('fgos-ovz',async()=>{
+    await page.goto(base+pages[0].path);
+    const jump=pages[1].path+'#fgos-ovz';
+    await follow(page.locator('main a[href="'+jump+'"]').first(),jump,'fgos-ovz');
+    await page.waitForFunction(()=>Math.abs(document.getElementById('fgos-ovz')?.getBoundingClientRect().top)<80,null,{timeout:9000});
+    result.taps.push({anchor:jump});
+   });
+   await attempt('subject',async()=>{
+    const c=pages[0],target='/programmy/'+c.programIds[4];
+    await page.goto(base+c.path+'#predmety');
+    await follow(page.locator('#predmety .ped-program-link h3').first(),target,'subject');
+    await follow(page.locator('main a[href="'+c.path+'"]').first(),c.path,'subject-back');
+    result.taps.push({from:c.path,to:target,returned:true});
+   });
  }
  await ctx.close();
 }
@@ -135,7 +171,7 @@ for(const href of links){
 await installed();
 result.verified=true;
 assert.equal(result.items.length,15);
-assert.equal(result.taps.length,8);
+assert.equal(result.taps.length,9);
 }finally{
  await browser.close();
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(result,null,2));
