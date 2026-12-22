@@ -28,6 +28,13 @@ while read -r digest filename; do
   grep -Fq "href=\"$article\"" <<< "$blog_listing" || { echo "Missing link to $article in the blog"; exit 1; }
   check_noindex_page "$article"
   grep -Fq "property=\"og:type\" content=\"article\"" "$tmp/body" || { echo "Missing article metadata at $article"; exit 1; }
+  if [[ "$slug" == "psikhologo-pedagogicheskiy-konsilium-v-shkole" ]]; then
+    image=/images/ppk-school-diagram.svg
+    grep -Fq "src=\"$image\"" "$tmp/body" || { echo "Missing diagram at $article"; exit 1; }
+    expect_status "$image" 200
+    cmp -s "$tmp/body" "public$image" || { echo "Image mismatch: $image"; exit 1; }
+    echo "Verified $image: HTTP 200 and exact file match."
+  fi
   expect_status "/preview/blog/$slug" 404
   echo "Verified $article: HTTP 200, linked in the blog, noindex header and meta."
 done < ops/approved-articles.sha256
