@@ -1,0 +1,25 @@
+name: Check 22 published course collections
+on:
+  push:
+    branches: [audit/wave2-20261222-fa20c53]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check live revision, noindex and course navigation on mobile
+        env:
+          EXPECTED_REVISION: fa20c5301c2310a5bb9fb953a7b2a3323c429b9a
+        run: node ops/check-landings.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-landing-evidence
+          path: mobile-landing-evidence/
+          retention-days: 14
