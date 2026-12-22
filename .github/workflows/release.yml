@@ -19,6 +19,19 @@ jobs:
           persist-credentials: false
       - name: Package website sources from the selected commit
         run: bash ops/package-site.sh "$GITHUB_SHA" "$RUNNER_TEMP/site.tgz"
+      - name: Validate the exact site package on the runner
+        env:
+          NEXT_PUBLIC_SERVER_URL: https://pedagog-expert.ru
+          ALLOW_INDEX: '0'
+          PEDAGOG_VPS_BUILD: '1'
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          mkdir "$RUNNER_TEMP/site-check"
+          tar -xzf "$RUNNER_TEMP/site.tgz" -C "$RUNNER_TEMP/site-check"
+          cd "$RUNNER_TEMP/site-check"
+          npm ci --no-audit --no-fund
+          npm run build
+          echo "$GITHUB_SHA" > "$RUNNER_TEMP/checked-revision"
       - name: Upload by SFTP, build on the VPS and activate systemd
         env:
           SFTP_ENV: ${{ secrets.SFTP_ENV }}

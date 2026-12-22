@@ -23,8 +23,18 @@ if (!serverUrl) {
  */
 const allowIndex = process.env.ALLOW_INDEX === '1';
 
+const vpsBuild = process.env.PEDAGOG_VPS_BUILD === '1';
+const checkedOnRunner = vpsBuild && process.env.PEDAGOG_PRECHECKED === '1';
+
 const nextConfig: NextConfig = {
-  experimental: { webpackBuildWorker: false, workerThreads: process.platform === 'win32', cpus: process.env.PEDAGOG_VPS_BUILD === '1' ? 1 : 2 },
+  experimental: {
+    webpackBuildWorker: vpsBuild,
+    webpackMemoryOptimizations: vpsBuild,
+    workerThreads: process.platform === 'win32',
+    cpus: vpsBuild ? 1 : 2,
+  },
+  typescript: { ignoreBuildErrors: checkedOnRunner },
+  eslint: { ignoreDuringBuilds: checkedOnRunner },
   distDir: process.env.SEO_BUILD_CHECK === '1' ? '.next-build' : '.next',
   output: process.env.PEDAGOG_VPS_BUILD === '1' ? undefined : 'standalone',
   devIndicators: false,

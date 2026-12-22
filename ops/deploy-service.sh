@@ -16,12 +16,16 @@ BATCH
 digest=$(sha256sum "$RUNNER_TEMP/site.tgz" | cut -d' ' -f1)
 script_digest=$(sha256sum ops/activate-service.py | cut -d' ' -f1)
 echo 'Project delivered by SFTP.'
+checked_revision=""
+if [[ -f "$RUNNER_TEMP/checked-revision" ]] && [[ "$(cat "$RUNNER_TEMP/checked-revision")" == "$GITHUB_SHA" ]]; then
+  checked_revision=$GITHUB_SHA
+fi
 # The login password is sent over the pinned SSH channel on stdin for sudo only.
 activation="cd '$root' || exit 1
 umask 077
 printf '%s  %s\n' '$script_digest' '$folder/activate.py' '$digest' '$folder/site.tgz' | sha256sum -c --status || exit 1
 log='.pedagog-deploy/$job.log'
-python3 -u '$folder/activate.py' '$GITHUB_SHA' '$job' > \"\$log\" 2>&1
+PEDAGOG_CHECKED_REVISION='$checked_revision' python3 -u '$folder/activate.py' '$GITHUB_SHA' '$job' > \"\$log\" 2>&1
 status=\$?
 if [ \"\$status\" -eq 0 ]; then
   grep -E '^(npm (ci|run build) completed|systemctl (start|restart) completed|The requested revision is already running)' \"\$log\"
