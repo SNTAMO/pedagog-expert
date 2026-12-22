@@ -34,12 +34,31 @@ async function installed(){assert.equal((await get('/deployment-revision.txt')).
 await installed();
 assert.match(await get('/robots.txt'),/^Disallow:\s*\/\s*$/mi);
 result.disallow=true;
+result.photoChecks={};
+const hash=v=>require('node:crypto').createHash('sha256').update(v).digest('hex');
+for(const name of new Set(pages.map(x=>x.guide.photo))){
+ const img='/images/'+name+'-640.webp';
+ const expected=hash(fs.readFileSync('public'+img));
+ for(let n=0;n<3;n++){
+  try{
+   const r=await fetch(base+img,{redirect:'error',signal:AbortSignal.timeout(15000)});
+   assert.equal(r.status,200);
+   const digest=hash(Buffer.from(await r.arrayBuffer()));
+   assert.equal(digest,expected,img);
+   result.photoChecks[img]=digest;
+   console.log('Photo exact match',img);
+   break;
+  }catch(e){console.log('Photo check failed',img,e.message.slice(0,90));if(n===2)throw e}
+ }
+}
 const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true});
 try{
 for(const [width,height] of [[360,800],[430,932],[390,844]]){
  const ctx=await browser.newContext({...devices['Pixel 7'],viewport:{width,height},deviceScaleFactor:1,locale:'ru-RU',reducedMotion:'reduce',serviceWorkers:'block'});
  await ctx.route('**/*',route=>{const r=route.request();if(new URL(r.url()).origin!==base||r.headers()['next-router-prefetch']||!['GET','HEAD'].includes(r.method()))return route.abort();return route.continue()});
  const page=await ctx.newPage();
+ page.on('requestfailed',r=>{if(['document','image','stylesheet','script'].includes(r.resourceType()))console.log('Request failed',new URL(r.url()).pathname,r.failure()?.errorText)});
+ page.on('response',r=>{if(r.request().resourceType()==='image'&&r.status()!==200)console.log('Image HTTP',r.status(),new URL(r.url()).pathname)});
  page.on('pageerror',e=>result.failures.push([width,'pageerror',String(e).slice(0,100)]));
  for(const c of pages){
   const res=await page.goto(base+c.path,{waitUntil:'domcontentloaded',timeout:75000});
@@ -48,8 +67,10 @@ for(const [width,height] of [[360,800],[430,932],[390,844]]){
   if(res.status()!==200 || res.url()!==base+c.path){result.failures.push([c.path,width,res.status(),(await page.locator('body').innerText()).slice(0,200)]);continue}
   const art=page.locator('main').filter({has:page.locator('#vybor')});
   await art.locator('img').first().waitFor({timeout:8000});
+  console.log('Decode',await art.locator('img').first().evaluate(el=>el.currentSrc));
+  await page.waitForFunction(()=>document.querySelector('main img')?.complete,null,{timeout:24000});
   await art.locator('img').first().evaluate(el=>el.decode());
-  await page.evaluate(()=>document.fonts.ready);
+  await page.waitForFunction(()=>document.fonts.status==='loaded',null,{timeout:22000});
   await page.screenshot({path:path.join(out,slugfile+'.png')});
   const check=await art.evaluate((el)=>{
     const one=s=>el.querySelector(s),list=s=>Array.from(el.querySelectorAll(s));
