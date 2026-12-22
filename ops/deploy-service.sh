@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 source ops/sftp-session.sh
+sftp_opts+=(-oControlMaster=auto -oControlPersist=60s -oControlPath="$RUNNER_TEMP/pedagog-ssh-%C")
 [[ "$SFTP_USERNAME" == pedagog ]]
 [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ && "$GITHUB_RUN_ID" =~ ^[0-9]+$ && "$GITHUB_RUN_ATTEMPT" =~ ^[0-9]+$ ]]
 root=/var/www/pedagog-expert.ru
