@@ -1,0 +1,203 @@
+.page {
+  padding-block: 28px 48px;
+  --info-gap: clamp(36px, 5vw, 72px);
+}
+.header {
+  padding-bottom: 52px;
+}
+.hero, .columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--info-gap);
+}
+.hero {
+  margin-top: 32px;
+}
+.page .hero h1 {
+  font-size: clamp(36px, 3.6vw, 50px);
+  line-height: 1.1;
+}
+.lead, .section p {
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.lead {
+  margin: 20px 0 24px;
+  font-size: 18px;
+}
+.numbers {
+  display: flex;
+  gap: clamp(24px, 3.5vw, 54px);
+  margin-bottom: 26px;
+}
+.numbers div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+.numbers dt, .details dt, .resources small {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.numbers dd {
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--ped-green);
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+.section {
+  padding-block: 48px;
+  border-top: 1px solid var(--ped-line);
+}
+.section p {
+  margin-top: 14px;
+  max-width: 64ch;
+}
+.section .action {
+  margin-top: 20px;
+}
+.choices, .outcomes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+.choices a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px;
+  border: 1px solid #859b90;
+  border-radius: 9px;
+  color: var(--ped-green);
+  background: #fff;
+}
+.choices a:is(:hover, :focus-visible) {
+  border-color: var(--ped-green);
+  background: #f3f6f2;
+}
+.choices h3 {
+  margin-top: 16px;
+}
+.choices p {
+  margin: 10px 0 20px;
+}
+.choices span, .links a, .resources span {
+  font-weight: 600;
+  color: var(--ped-green);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.choices span {
+  margin-top: auto;
+}
+.columns {
+  align-items: start;
+}
+.details dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 18px 0 12px;
+}
+.details dl div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  line-height: 1.5;
+}
+.links, .resources {
+  display: grid;
+}
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 9px;
+}
+.resources a {
+  display: grid;
+  gap: 5px;
+  padding-block: 13px;
+  border-top: 1px solid var(--ped-line);
+  line-height: 1.45;
+  font-size: 17px;
+}
+.resources a:last-child {
+  padding-bottom: 0;
+}
+.links a:hover, .resources a:hover span {
+  text-decoration-thickness: 2px;
+}
+.columns ol {
+  margin: 0;
+  display: grid;
+  gap: 24px;
+}
+.columns ol p {
+  margin-top: 5px;
+  font-size: 16px;
+}
+.outcomes {
+  gap: 32px;
+}
+.outcomes dt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ped-green);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.outcomes dd {
+  margin: 8px 0 0 40px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.outcomes svg {
+  flex-shrink: 0;
+}
+@media (max-width: 840px) {
+  .hero, .columns, .choices, .outcomes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .hero img {
+    max-height: 400px;
+    object-position: center 36%;
+  }
+  .page {
+    padding-block: 20px 32px;
+  }
+  .page .hero h1 {
+    font-size: clamp(32px, 8.9vw, 40px);
+    line-height: 1.14;
+  }
+  .hero { margin-top: 24px; }
+  .header { padding-bottom: 32px; }
+  .section { padding-block: 32px; }
+  .lead, .section p { font-size: 16px; }
+  .lead { margin-block: 14px 18px; }
+  .numbers { margin-bottom: 22px; }
+  .numbers dd { font-size: 30px; }
+  .numbers dt { font-size: 14px; }
+  .page .action { display: flex; width: 100%; }
+  .choices { margin-top: 20px; gap: 14px; }
+  .choices a { padding: 20px; }
+  .choices h3, .details h3 { font-size: 21px; }
+  .choices p { margin-bottom: 14px; }
+  .page :global(.ped-contact-methods) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 359px) {
+  .choices h3, .outcomes dt { font-size: 18px; }
+  .outcomes dd { margin-left: 0; }
+  .numbers { gap: 15px; }
+  .numbers dt { font-size: 13px; }
+}
