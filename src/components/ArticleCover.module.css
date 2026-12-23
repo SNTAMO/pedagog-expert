@@ -1,0 +1,31 @@
+.lead:global(.ped-photo) {
+  margin-top: 24px;
+  aspect-ratio: 1.96;
+  object-position: 50% 42%;
+}
+.grid:global(.ped-blog-grid) {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr));
+}
+.grid:global(.ped-blog-grid) > :global(.ped-course):only-child {
+  max-width: 580px;
+}
+.grid:global(.ped-blog-grid) :global(.ped-course-body) > :global(.ped-button) {
+  margin-top:auto;
+}
+.grid:global(.ped-blog-grid) > :global(.ped-course):first-child {
+  display:flex;
+  grid-column:auto;
+}
+.grid:global(.ped-blog-grid) > :global(.ped-course):first-child h3 {
+  font-size:23px;
+}
+:global(.ped-blog-grid) :global(.ped-course) > .card:global(.ped-photo),
+:global(.ped-blog-grid) :global(.ped-course):first-child > .card:global(.ped-photo) {
+  aspect-ratio:1.62;
+  border-radius:0;
+  height:auto;
+  object-position:50% 44%;
+}
+@media(max-width:700px){
+  .lead:global(.ped-photo){aspect-ratio:1.5}
+}

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     locale: 'ru_RU',
     siteName: site.name,
     url: baseUrl,
-    images: [{ url: '/images/hero-study-1440.webp', width: 1440, height: 960, alt: 'Фотоиллюстрация: педагог учится за ноутбуком' }],
+    images: [{ url: '/images/hero-geometry-1440.webp', width: 1440, height: 960, alt: 'Учительница объясняет геометрию у меловой доски' }],
   },
   alternates: {
     canonical: '/',
