@@ -10,7 +10,7 @@ export default function Home(){return <>
  <section className="ped-hero">
    <div className="ped-container ped-hero-grid">
      <div>
-       <h1>Повышение квалификации и переподготовка для педагогов</h1>
+       <h1>Повышение квалификации и переподготовка <span>для педагогов</span></h1>
        <nav className="ped-hero-options" aria-label="Вид обучения">
          <Link href={typePath('pk')}>
            <PedIcon name="book" size={26}/>
@@ -23,7 +23,7 @@ export default function Home(){return <>
        </nav>
        <InquiryTrigger label="Подобрать программу" variant="hero" />
      </div>
-     <PedPhoto name="hero-study" priority alt="Фотоиллюстрация: педагог учится за ноутбуком"/>
+     <PedPhoto name="hero-geometry" priority alt="Учительница объясняет геометрию у меловой доски" sizes="(max-width: 700px) 135vw, (max-width: 1230px) 60vw, 710px" />
    </div>
  </section>
  <section className="ped-section"><div className="ped-container"><h2>Найдите свою программу</h2><p className="ped-section-intro">{programs.length} программ · {directions.length} направлений</p><form action="/programmy" className="ped-search-form" role="search"><label className="sr-only" htmlFor="home-search">Название программы или тема</label><input name="q" id="home-search" type="search" placeholder="Название программы или тема"/><button className="ped-button">Найти</button></form><div className="ped-directions">{directions.slice(0,6).map(d=><Link href={`/programmy?direction=${d.id}`} key={d.id}><PedIcon name={directionIcons[d.id]} size={34}/><span>{d.name}</span></Link>)}</div><Link className="ped-text-link ped-all-directions" href="/programmy">Все направления</Link></div></section>

@@ -7,7 +7,7 @@ export default function ProgramCard({program,showPhoto=true}:{program:ProgramSum
     <article className="ped-course ped-program-card">
       <Link className="ped-program-link" href={`/programmy/${program.slug}`} aria-label={`Подробнее: ${program.title}`}>
         <header className="ped-card-heading">
-          <p className="ped-course-type">
+          <p className="ped-course-type" data-training={program.type}>
             <PedIcon name={program.type==='pk'?'book':'diploma'} size={22}/>
             {typeLabel(program.type)}
           </p>

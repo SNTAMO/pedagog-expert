@@ -46,7 +46,7 @@
 .numbers dd {
   font-size: 34px;
   line-height: 1.1;
-  color: var(--ped-green);
+  color: var(--accent);
   letter-spacing: -.035em;
   font-weight: 600;
 }
@@ -72,14 +72,14 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 28px;
-  border: 1px solid #859b90;
+  border: 1px solid var(--rule-strong);
   border-radius: 9px;
-  color: var(--ped-green);
+  color: var(--accent);
   background: #fff;
 }
 .choices a:is(:hover, :focus-visible) {
-  border-color: var(--ped-green);
-  background: #f3f6f2;
+  border-color: var(--accent);
+  background: var(--surface-sunk);
 }
 .choices h3 {
   margin-top: 16px;
@@ -89,7 +89,7 @@
 }
 .choices span, .links a, .resources span {
   font-weight: 600;
-  color: var(--ped-green);
+  color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
@@ -151,7 +151,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: var(--ped-green);
+  color: var(--accent);
   font-size: 19px;
   font-weight: 600;
   line-height: 1.35;

@@ -1,6 +1,6 @@
 /* Optimized local photoillustrations, not photographs of staff or campuses. */
 /* eslint-disable @next/next/no-img-element */
-export type PhotoName='hero-study'|'preschool-studio'|'teacher-study'|'mentoring'|'learning-materials';
+export type PhotoName='hero-geometry'|'hero-study'|'preschool-studio'|'teacher-study'|'mentoring'|'learning-materials';
 export function programPhoto(direction:string,type?:'pk'|'pp'):PhotoName{
  if(direction==='doshkolnoe')return type==='pk'?'learning-materials':'preschool-studio';
  if(['logopediya','psihologiya','upravlenie','vospitanie'].includes(direction))return 'mentoring';

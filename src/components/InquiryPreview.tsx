@@ -49,7 +49,7 @@ export function InquiryTrigger({ label, variant = 'link' }: {
 }) {
   const classes = {
     hero: 'ped-button ' + styles.hero,
-    link: 'ped-text-link ' + styles.link,
+    link: 'ped-button ' + styles.link,
     program: 'ped-button ped-hero-application',
     bar: 'ped-button',
   };

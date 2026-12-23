@@ -13,7 +13,7 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {items.map((it, i) => (
           <li key={it.href} className="flex items-center gap-2">
-            {i > 0 ? <span aria-hidden className="text-rule-strong">/</span> : null}
+            {i > 0 ? <span aria-hidden>/</span> : null}
             {i === items.length - 1 ? (
               <span aria-current="page" className="text-ink-soft">{it.name}</span>
             ) : (

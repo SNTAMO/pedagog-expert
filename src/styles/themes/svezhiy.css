@@ -1,22 +1,23 @@
-/* ── Свежее направление: белое поле + зелёно-бирюзовый ───────────────────────
-   Куда годится: сервисы, здоровье, обучение, всё «лёгкое на вход». Зелёный —
-   рабочий цвет действия, а не заливка половины экрана: широкие цветные полосы
-   быстро превращают страницу в обычный шаблонный лендинг.
-   Скругления крупнее, чем в двух других направлениях, но тоже по ролям. */
+/* Педагог Эксперт. Насыщенный цвет оставлен фотографиям и основным действиям. */
 [data-theme='svezhiy'] {
   --bg: #ffffff;
-  --surface: #f7fbfa;
-  --surface-sunk: #eef6f4;
-  --ink: #16241f;
-  --ink-soft: #38504a;
-  --muted: #67807a;
-  --rule: #d9e8e4;
-  --rule-strong: #b2cdc6;
-  --accent: #0f7a63;
-  --accent-hover: #0a5d4b;
+  --surface: #ffffff;
+  --surface-sunk: #f5f6f7;
+  --ink: #1f2937;
+  --ink-soft: #465365;
+  --muted: #586677;
+  --rule: #dce1e6;
+  --rule-strong: #7f8b98;
+  --accent: #365777;
+  --accent-hover: #203f61;
   --accent-ink: #ffffff;
-  --accent-soft: #dcf1eb;
-  --focus: #0f7a63;
+  --accent-soft: #edf2f6;
+  --focus: #2b5a8d;
+  --ped-action: #d6331f;
+  --ped-action-hover: #ad2212;
+  --ped-paper: #faf9f7;
+  --ped-control: #ced6df;
+  --ped-error: #a61f13;
 
   --face-display: Optima, Candara, 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   --face-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Roboto, Arial, sans-serif;
@@ -27,6 +28,6 @@
   --rad-media: 26px;
   --rad-slab: 36px;
 
-  --elev-raised: 0 1px 2px rgb(22 36 31 / 0.05), 0 10px 30px -18px rgb(15 122 99 / 0.4);
-  --elev-sticky: 0 -6px 22px -14px rgb(22 36 31 / 0.35);
+  --elev-raised: 0 1px 2px rgb(20 34 66 / 0.05), 0 10px 30px -18px rgb(25 37 51 / 0.08);
+  --elev-sticky: 0 -6px 22px -14px rgb(25 37 51 / 0.13);
 }

@@ -11,5 +11,5 @@ import type { ThemeName } from './site';
 export const THEME_COLORS: Record<ThemeName, { bg: string; ink: string; accent: string; muted: string }> = {
   teply: { bg: '#faf6f0', ink: '#2b2320', accent: '#b4522e', muted: '#857468' },
   strogiy: { bg: '#f6f7f8', ink: '#16191d', accent: '#1d4ed8', muted: '#6b747e' },
-  svezhiy: { bg: '#ffffff', ink: '#16241f', accent: '#0f7a63', muted: '#67807a' },
+  svezhiy: { bg: '#ffffff', ink: '#1f2937', accent: '#365777', muted: '#586677' },
 };
