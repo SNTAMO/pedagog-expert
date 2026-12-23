@@ -174,11 +174,30 @@ async function fields(p,id,exercise) {
       await card.evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
       await card.locator('img').evaluate(e=>e.decode());await p.waitForTimeout(220);
       assert.match(await link.getAttribute('href'),/^\/programmy\//);
-      assert.ok(await link.evaluate(el=>{
+      const detail=link.locator('.ped-button'),bg=()=>detail.evaluate(e=>getComputedStyle(e).backgroundColor);
+      row.cardMetrics=await link.evaluate(el=>{
        const r=s=>el.querySelector(s).getBoundingClientRect();
-       return r('.ped-card-heading').bottom<=r('img').top+1 && r('.ped-course-facts').bottom<=r('img').top+1 && getComputedStyle(el.querySelector('.ped-button')).backgroundColor==='rgb(255, 255, 255)';
+       return {heading:r('.ped-card-heading').bottom,facts:r('.ped-course-facts').bottom,image:r('img').top};
+      });
+      assert.ok(row.cardMetrics.heading<=row.cardMetrics.image+1 && row.cardMetrics.facts<=row.cardMetrics.image+1);
+      await p.mouse.move(2,2);await p.waitForTimeout(280);
+      assert.equal(row.normal=await bg(),'rgb(255, 255, 255)');
+      await shot('cards');
+      // Bring the full control into reach above the fixed bar on short screens.
+      await detail.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
+      await p.waitForTimeout(200);
+      const buttonRect=await detail.boundingBox(),barRect=await bar.boundingBox();
+      assert.ok(buttonRect.y>=0&&buttonRect.y+buttonRect.height<=(barRect?.y??p.viewportSize().height));
+      assert.ok(await detail.evaluate(e=>{
+       const r=e.getBoundingClientRect();
+       return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('a')===e.closest('a');
       }));
-      row.cards=true;await shot('cards');
+      await detail.tap({trial:true,timeout:4000});
+      await detail.hover();await p.waitForTimeout(280);
+      assert.equal(row.hover=await bg(),'rgb(237, 242, 246)');
+      await p.mouse.move(2,2);await p.waitForTimeout(280);
+      assert.equal(await bg(),'rgb(255, 255, 255)');
+      row.cards=true;await shot('detail');
      }
      if(['home','program','catalog','article'].includes(name)){
       await p.evaluate(()=>window.scrollTo({top:1000,behavior:'instant'}));
