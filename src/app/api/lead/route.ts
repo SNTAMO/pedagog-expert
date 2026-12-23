@@ -4,9 +4,9 @@ import { NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
 
 export function POST() {
-  return NextResponse.json({ ok: false, error: 'В предварительном просмотре заявки не принимаются.' }, { status: 503 });
+  return NextResponse.json({ ok: false, error: 'Не удалось отправить заявку. Свяжитесь с академией по телефону или почте.' }, { status: 503 });
 }
 
 export function GET() {
-  return NextResponse.json({ ok: false, error: 'Приём заявок пока не подключён.' }, { status: 503 });
+  return NextResponse.json({ ok: false, error: 'Сервис недоступен.' }, { status: 503 });
 }

@@ -12,8 +12,8 @@ import {pageSeo,programSeoTitle} from '@/lib/page-seo';
 
 import {collections} from '@/lib/collections';
 
-import ProgramAction from '@/components/ProgramAction';
 import ProgramContact from '@/components/ProgramContact';
+import { InquiryTrigger } from '@/components/InquiryPreview';
 
 import PedIcon from '@/components/PedIcon';
 
@@ -52,7 +52,7 @@ export default async function ProgramPage({params}:{params:Promise<{slug:string}
 
  <nav className="ped-crumbs" aria-label="Хлебные крошки"><Link href="/">Главная</Link><span>/</span><Link href={typePath(p.type)}>{typeLabel(p.type)}</Link><span>/</span><Link href={directionPath(p.type,p.direction)}>{directionName(p.direction)}</Link></nav>
 
- <div className="ped-program-hero"><div><p className="ped-course-type"><PedIcon name={p.type==='pk'?'book':'diploma'} size={23}/>{typeLabel(p.type)}</p><h1>{p.title}</h1><p className="ped-lead">{p.description}</p><a className="ped-button ped-hero-application" href="#zayavka">Связаться по программе</a></div><PedPhoto name={programPhoto(p.direction,p.type)} priority/></div>
+ <div className="ped-program-hero"><div><p className="ped-course-type"><PedIcon name={p.type==='pk'?'book':'diploma'} size={23}/>{typeLabel(p.type)}</p><h1>{p.title}</h1><p className="ped-lead">{p.description}</p><InquiryTrigger label="Подать заявку" variant="program" /></div><PedPhoto name={programPhoto(p.direction,p.type)} priority/></div>
 
  <dl className="ped-program-facts"><div><PedIcon name="clock"/><dt>Объём программы</dt><dd>{hourLabel(p.hours)}</dd></div>{p.formatLabel&&<div><PedIcon name="laptop"/><dt>Формат обучения</dt><dd>{p.formatLabel}</dd></div>}<div><PedIcon name="diploma"/><dt>Итоговый документ</dt><dd>{p.document}</dd></div></dl>
 
@@ -86,11 +86,11 @@ export default async function ProgramPage({params}:{params:Promise<{slug:string}
 
  <section className="ped-section ped-help-section" id="zayavka" tabIndex={-1} aria-labelledby="program-contact-title">
    <div className="ped-container">
-     <ProgramContact title="Связаться по программе" programTitle={p.title} headingId="program-contact-title" />
+     <ProgramContact title="Связаться по программе" programTitle={p.title} headingId="program-contact-title"
+       request={{kind:'program', topic:p.title, details:(p.type === 'pp' ? 'Переподготовка' : typeLabel(p.type))+' ·\u00a0'+hourLabel(p.hours).replaceAll(' ', '\u00a0')}} />
    </div>
  </section>
 
- <ProgramAction title={p.title}/>
  </div>;
 
 }

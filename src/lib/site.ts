@@ -10,6 +10,7 @@ export type SiteMode = 'site' | 'blog';
 export type ThemeName = 'teply' | 'strogiy' | 'svezhiy';
 
 export interface SiteOrg {
+  privacyEmail: string;
   legalName: string;
   inn: string;
   ogrn: string;

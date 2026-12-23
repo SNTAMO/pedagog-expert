@@ -9,6 +9,7 @@ import ProgramCatalog from './ProgramCatalog';
 import ProgramCard from './ProgramCard';
 import PedPhoto from './PedPhoto';
 import ProgramContact from './ProgramContact';
+import { InquiryTrigger } from './InquiryPreview';
 import styles from './GuidedCollection.module.css';
 
 type Props = {collection: Collection; guide: Guide; programs: ProgramSummary[]};
@@ -86,6 +87,7 @@ export default function GuidedCollection({collection: c, guide, programs}: Props
             <p className="ped-lead">{c.intro}</p>
             <div className={styles.actions}>
               <a className="ped-button" href="#vybor">Выбрать программу</a>
+              <InquiryTrigger label="Получить консультацию" />
               {guide.mode ?
                 <Link className="ped-text-link" href={guide.related[0].href}>
                   {type === 'pk' ? 'Перейти к переподготовке' : 'Перейти к повышению квалификации'}
@@ -136,7 +138,7 @@ export default function GuidedCollection({collection: c, guide, programs}: Props
       </nav>
     </section>
     <section className="ped-section ped-help-section" id="zayavka">
-      <div className="ped-container"><ProgramContact intro={guide.contact}/></div>
+      <div className="ped-container"><ProgramContact request={{kind:'direction',topic:c.title}} intro={guide.contact}/></div>
     </section>
   </div>;
 }

@@ -5,6 +5,7 @@ import {CATALOG_PAGE_SIZE,catalogPagePath} from '@/lib/catalog-paging';
 import {pageSeo} from '@/lib/page-seo';
 import ProgramCatalog from '@/components/ProgramCatalog';
 import ProgramContact from '@/components/ProgramContact';
+import { InquiryTrigger } from '@/components/InquiryPreview';
 export const dynamicParams=false;
 const total=Math.ceil(programs.length/CATALOG_PAGE_SIZE);
 export function generateStaticParams(){return Array.from({length:total-1},(_,i)=>({page:String(i+2)}));}
@@ -15,5 +16,5 @@ export async function generateMetadata({params}:{params:Promise<{page:string}>})
 }
 export default async function CatalogPage({params}:{params:Promise<{page:string}>}){
  const{page}=await params,n=valid(page);if(!n)notFound();
- return <><section className="ped-intro"><div className="ped-container"><nav className="ped-crumbs" aria-label="Хлебные крошки"><Link href="/">Главная</Link><span>/</span><Link href="/programmy">Каталог программ</Link></nav><h1>Программы для педагогов</h1><p className="ped-lead">Страница {n} из {total}. Сравните содержание, объём и условия поступления.</p></div></section><section className="ped-section ped-catalog-section"><div className="ped-container"><ProgramCatalog initialPage={n} crawlablePagination/></div></section><section className="ped-section ped-help-section"><div className="ped-container"><ProgramContact/></div></section></>;
+ return <><section className="ped-intro"><div className="ped-container"><nav className="ped-crumbs" aria-label="Хлебные крошки"><Link href="/">Главная</Link><span>/</span><Link href="/programmy">Каталог программ</Link></nav><h1>Программы для педагогов</h1><p className="ped-lead">Страница {n} из {total}. Сравните содержание, объём и условия поступления.</p><InquiryTrigger label="Помогите выбрать программу" /></div></section><section className="ped-section ped-catalog-section"><div className="ped-container"><ProgramCatalog initialPage={n} crawlablePagination/></div></section><section className="ped-section ped-help-section" id="zayavka"><div className="ped-container"><ProgramContact request={{kind:'catalog'}}/></div></section></>;
 }

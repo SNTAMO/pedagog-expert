@@ -1,11 +1,13 @@
 import { site } from '@/lib/site';
 import PedIcon from './PedIcon';
+import InquiryPreview, { type Inquiry } from './InquiryPreview';
 
 type ProgramContactProps = {
   title?: string;
   intro?: string;
   programTitle?: string;
   headingId?: string;
+  request?: Inquiry;
 };
 
 export default function ProgramContact({
@@ -13,9 +15,14 @@ export default function ProgramContact({
   intro = 'Позвоните или напишите, если хотите сравнить программы или уточнить условия поступления.',
   programTitle,
   headingId,
+  request,
 }: ProgramContactProps) {
   const subject = programTitle ? `Вопрос о программе «${programTitle}»` : 'Помощь с выбором программы';
   const { phone, email } = site.org;
+
+  if (request) {
+    return <InquiryPreview request={request} phone={phone} email={email} subject={subject} headingId={headingId} />;
+  }
 
   return (
     <div className="ped-help">
