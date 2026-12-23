@@ -1,0 +1,24 @@
+name: Verify live editorial photography
+on:
+  push:
+    branches: [audit/editorial-20261223-2b8848e]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check exact WebPs, article links, mobile layout and indexing
+        run: node ops/check-editorial.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-evidence
+          path: editorial-evidence/
+          retention-days: 10
