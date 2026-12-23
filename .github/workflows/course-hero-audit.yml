@@ -1,0 +1,27 @@
+name: Verify published course heroes
+on:
+  push:
+    branches: [audit/course-hero-20261223-a8764df]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check the deployed revision and all 518 heroes
+        run: node ops/verify-heroes.cjs
+      - name: Test layout and course interactions at three phone widths
+        if: success() || failure()
+        run: node ops/mobile-heroes.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: course-hero-evidence
+          path: course-hero-evidence/
+          retention-days: 10
