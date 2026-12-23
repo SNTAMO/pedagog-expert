@@ -52,7 +52,7 @@ export default function ProgramHero({ program: p }: { program: Program }) {
         <div className={styles.stage}>
           <div className={styles.copy}>
             <p className={styles.kind} data-training={p.type}>
-              <PedIcon name={p.type === 'pk' ? 'book' : 'diploma'} size={23} />
+              <PedIcon name={p.type === 'pk' ? 'book' : 'diploma'} size={26} />
               {typeLabel(p.type)}
             </p>
             <h1 id="course-title" className={titleSize(subject)} style={sizing}>
@@ -67,19 +67,19 @@ export default function ProgramHero({ program: p }: { program: Program }) {
         </div>
         <dl className={styles.facts}>
           <div className={styles.hours}>
-            <dt><PedIcon name="clock" size={24} />Объём программы</dt>
+            <dt><PedIcon name="clock" size={28} />Объём программы</dt>
             <dd>{/\d/.test(p.hours) ? hours : 'Уточняется'}</dd>
           </div>
           {p.formatLabel && <div>
-            <dt><PedIcon name="laptop" size={24} />Формат обучения</dt>
+            <dt><PedIcon name="laptop" size={28} />Формат обучения</dt>
             <dd>{p.formatLabel}</dd>
           </div>}
           <div className={styles.document}>
-            <dt><PedIcon name="diploma" size={24} /><span className="sr-only">Итоговый документ</span></dt>
+            <dt><PedIcon name="certificate" size={28} /><span className="sr-only">Итоговый документ</span></dt>
             <dd>{credential} <span>{qualification.join(' ')}</span></dd>
           </div>
           <div className={styles.jump}>
-            <dt><PedIcon name="book" size={24} />
+            <dt><PedIcon name="topics" size={28} />
               <a href={topics.length ? '#soderzhanie' : '#postuplenie'}>
                 {topics.length ? 'Смотреть программу' : 'Узнать условия'}
               </a>

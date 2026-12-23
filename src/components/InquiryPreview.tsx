@@ -135,7 +135,7 @@ function Intro({ request, modal, headingId }: { request: Inquiry; modal?: boolea
       <h2 id={headingId}>{copy.title}</h2>
       {'topic' in request && (
         <div className={styles.topic}>
-          <PedIcon name={request.kind === 'program' ? 'diploma' : 'book'} size={23} />
+          <PedIcon name={request.kind === 'program' ? 'topics' : 'book'} size={23} />
           <div>{request.topic}{request.kind === 'program' && <small>{request.details}</small>}</div>
         </div>
       )}
