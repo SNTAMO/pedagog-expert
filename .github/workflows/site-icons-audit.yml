@@ -1,0 +1,27 @@
+name: Verify published icons on pedagog-expert.ru
+on:
+  push:
+    branches: [audit/icons-20261223-ec0431b]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check the SVG sprite, revision and icons on all 518 programs
+        run: node ops/verify-icons.cjs
+      - name: Test all icons, menu and forms at three phone widths
+        if: success() || failure()
+        run: node ops/mobile-icons.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-icons-evidence
+          path: site-icons-evidence/
+          retention-days: 10
