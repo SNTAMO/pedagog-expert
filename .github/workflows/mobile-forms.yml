@@ -1,0 +1,23 @@
+name: Check published inquiry forms on mobile
+on:
+  push:
+    branches: [audit/forms-20261223-6b10958]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify forms, disabled submission, phones and noindex on the deployed site
+        run: node ops/check-forms.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-form-evidence
+          path: mobile-form-evidence/
+          retention-days: 14
