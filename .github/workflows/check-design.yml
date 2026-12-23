@@ -1,0 +1,23 @@
+name: Verify published design on mobile
+on:
+  push:
+    branches: [audit/design-20261223-ee5083e]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify published layout, images, CTA, disabled lead forms and noindex
+        run: node ops/check-design.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-design-evidence
+          path: mobile-design-evidence/
+          retention-days: 14
