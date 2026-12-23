@@ -1,0 +1,14 @@
+.photo {
+  object-fit: cover;
+  object-position: 50% 44%;
+}
+:global(.ped-program-link) > .photo:global(.ped-photo) {
+  aspect-ratio: 1.77;
+}
+:global(.ped-program-hero) > .photo:global(.ped-photo) {
+  aspect-ratio: 1.44;
+}
+@media(max-width: 700px) {
+  :global(.ped-program-link) > .photo:global(.ped-photo) {aspect-ratio: 1.68}
+  :global(.ped-program-hero) > .photo:global(.ped-photo) {aspect-ratio: 1.5}
+}

@@ -7,7 +7,7 @@ import CatalogNavigation from './CatalogNavigation';
 import {programs as allPrograms} from '@/lib/catalog';
 import ProgramCatalog from './ProgramCatalog';
 import ProgramCard from './ProgramCard';
-import PedPhoto from './PedPhoto';
+import CoursePhoto from './CoursePhoto';
 import ProgramContact from './ProgramContact';
 import { InquiryTrigger } from './InquiryPreview';
 import styles from './GuidedCollection.module.css';
@@ -62,7 +62,7 @@ export default function GuidedCollection({collection: c, guide, programs}: Props
       {groups.map(g => <section key={g.id} className={styles.group} id={g.id} aria-labelledby={g.id+'-title'}>
         <h2 id={g.id+'-title'}>{g.title}</h2>
         <div className={'ped-course-grid ped-collection-programs '+(g.items.length===3 ? styles.three : '')}>
-          {g.items.map(p => <ProgramCard key={p.slug} showPhoto={false}
+          {g.items.map(p => <ProgramCard key={p.slug}
             program={{...p,description:guide.cards[p.slug].summary}}/>)}
         </div>
         {catalog && guide.shortcuts?.filter(item => item.label === g.label).map(item =>
@@ -97,7 +97,7 @@ export default function GuidedCollection({collection: c, guide, programs}: Props
                 </Link>}
             </div>
           </div>
-          <PedPhoto name={guide.photo} priority sizes="(max-width: 760px) 94vw, (max-width: 1240px) 40vw, 488px"/>
+          <CoursePhoto path={c.path} priority/>
         </div>
       </div>
     </section>

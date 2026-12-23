@@ -17,7 +17,7 @@ import { InquiryTrigger } from '@/components/InquiryPreview';
 
 import PedIcon from '@/components/PedIcon';
 
-import PedPhoto,{programPhoto} from '@/components/PedPhoto';
+import CoursePhoto from '@/components/CoursePhoto';
 
 export const dynamicParams=false;
 
@@ -52,7 +52,7 @@ export default async function ProgramPage({params}:{params:Promise<{slug:string}
 
  <nav className="ped-crumbs" aria-label="Хлебные крошки"><Link href="/">Главная</Link><span>/</span><Link href={typePath(p.type)}>{typeLabel(p.type)}</Link><span>/</span><Link href={directionPath(p.type,p.direction)}>{directionName(p.direction)}</Link></nav>
 
- <div className="ped-program-hero"><div><p className="ped-course-type" data-training={p.type}><PedIcon name={p.type==='pk'?'book':'diploma'} size={23}/>{typeLabel(p.type)}</p><h1>{p.title}</h1><p className="ped-lead">{p.description}</p><InquiryTrigger label="Подать заявку" variant="program" /></div><PedPhoto name={programPhoto(p.direction,p.type)} priority/></div>
+ <div className="ped-program-hero"><div><p className="ped-course-type" data-training={p.type}><PedIcon name={p.type==='pk'?'book':'diploma'} size={23}/>{typeLabel(p.type)}</p><h1>{p.title}</h1><p className="ped-lead">{p.description}</p><InquiryTrigger label="Подать заявку" variant="program" /></div><CoursePhoto path={`/programmy/${p.slug}`} priority/></div>
 
  <dl className="ped-program-facts"><div><PedIcon name="clock"/><dt>Объём программы</dt><dd>{hourLabel(p.hours)}</dd></div>{p.formatLabel&&<div><PedIcon name="laptop"/><dt>Формат обучения</dt><dd>{p.formatLabel}</dd></div>}<div><PedIcon name="diploma"/><dt>Итоговый документ</dt><dd>{p.document}</dd></div></dl>
 

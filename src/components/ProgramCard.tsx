@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import {typeLabel,hourLabel,type ProgramSummary} from '@/lib/catalog';
 import PedIcon from './PedIcon';
-import PedPhoto,{programPhoto} from './PedPhoto';
-export default function ProgramCard({program,showPhoto=true}:{program:ProgramSummary;showPhoto?:boolean}){
+import CoursePhoto from './CoursePhoto';
+export default function ProgramCard({program}:{program:ProgramSummary}){
   return (
     <article className="ped-course ped-program-card">
       <Link className="ped-program-link" href={`/programmy/${program.slug}`} aria-label={`Подробнее: ${program.title}`}>
@@ -17,7 +17,7 @@ export default function ProgramCard({program,showPhoto=true}:{program:ProgramSum
           <span><PedIcon name="clock" size={19}/>{hourLabel(program.hours)}</span>
           {program.formatLabel&&<span><PedIcon name="laptop" size={19}/>{program.formatLabel}</span>}
         </div>
-        {showPhoto&&<PedPhoto name={programPhoto(program.direction,program.type)}/>}
+        <CoursePhoto path={`/programmy/${program.slug}`}/>
         <p className="ped-course-description">{program.description}</p>
         <span className="ped-button ped-button-outline">Подробнее</span>
       </Link>
