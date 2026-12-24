@@ -42,6 +42,10 @@ for image in /images/activity-rectangles-704.webp /images/activity-rectangles-di
   expect_status "$image" 200
   cmp -s "$tmp/body" "public$image" || { echo "Image mismatch: $image"; exit 1; }
 done
+verification=/yandex_3a83d798aeba4f8c.html
+expect_status "$verification" 200
+cmp -s "$tmp/body" "public$verification" || { echo "Yandex verification file mismatch"; exit 1; }
+echo "Verified $verification: HTTP 200 and exact file match."
 expect_status /deployment-revision.txt 200
 [[ "$(cat "$tmp/body")" == "$revision" ]] || { echo 'The domain is serving a different revision'; exit 1; }
 expect_status /robots.txt 200
