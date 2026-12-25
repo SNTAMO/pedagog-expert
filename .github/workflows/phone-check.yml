@@ -1,0 +1,24 @@
+name: Verify pedagog-expert.ru phone links
+on:
+  push:
+    branches: [audit/phone-20261225-e092af7]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check phone links in Chrome and exercise the goal without sending data
+        run: node ops/check-phone.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-check
+          path: phone-check/
+          retention-days: 7
