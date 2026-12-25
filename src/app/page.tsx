@@ -23,6 +23,7 @@ export default function Home(){return <>
          </Link>
        </nav>
        <InquiryTrigger label="Подобрать программу" variant="hero" />
+       <div id="home-cookie-slot" />
      </div>
      <PedPhoto name="hero-geometry" priority alt="Учительница объясняет геометрию у меловой доски" sizes="(max-width: 700px) 135vw, (max-width: 1230px) 60vw, 710px" />
    </div>

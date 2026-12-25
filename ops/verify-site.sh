@@ -16,8 +16,9 @@ check_noindex_page() {
   expect_status "$page" 200
   grep -Eiq '^x-robots-tag:.*noindex' "$tmp/headers" || { echo "$page has no noindex header"; exit 1; }
   grep -Eiq '<meta[^>]+name="robots"[^>]+content="[^"]*noindex' "$tmp/body" || { echo "$page has no noindex meta tag"; exit 1; }
+  grep -Fq 'data-consent-counter="live"' "$tmp/body" || { echo "$page has no consent-gated analytics"; exit 1; }
 }
-for page in / /programmy /programmy/pp-vospitatel-doshkolnogo-uchrezhdeniya /blog; do
+for page in / /politika /programmy /programmy/pp-vospitatel-doshkolnogo-uchrezhdeniya /blog; do
   check_noindex_page "$page"
 done
 blog_listing=$(cat "$tmp/body")

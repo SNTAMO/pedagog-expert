@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import ConsentScript from '@/components/ConsentScript';
 import { allowIndex, baseUrl, homeTitle, site } from '@/lib/site';
 
 /**
@@ -47,7 +46,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" data-theme={site.theme}>
       <body className="flex min-h-dvh flex-col">
-        <ConsentScript metrikaId={site.analytics.metrikaId} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-field focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"

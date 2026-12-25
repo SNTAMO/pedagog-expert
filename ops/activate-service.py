@@ -17,6 +17,7 @@ SERVICE = "pedagog-expert.service"
 OPTIONS = {
     "NEXT_PUBLIC_SERVER_URL": "https://pedagog-expert.ru",
     "ALLOW_INDEX": "0",
+    "PEDAGOG_METRIKA_ENABLED": "1",
     "PEDAGOG_VPS_BUILD": "1",
 }
 ENV_FILE = ".env.production.local"
@@ -89,7 +90,7 @@ def main():
     (stage / REV_FILE).write_text(revision + "\n")
     env_path = site_file(ENV_FILE)
     existing = env_path.read_text() if env_path.exists() else ""
-    kept = [line for line in existing.splitlines() if not re.match(r"^\s*(?:export\s+)?(?:NEXT_PUBLIC_SERVER_URL|ALLOW_INDEX|PEDAGOG_VPS_BUILD)\s*=", line)]
+    kept = [line for line in existing.splitlines() if not re.match(r"^\s*(?:export\s+)?(?:NEXT_PUBLIC_SERVER_URL|ALLOW_INDEX|PEDAGOG_METRIKA_ENABLED|PEDAGOG_VPS_BUILD)\s*=", line)]
     (stage / ENV_FILE).write_text("\n".join([*kept, *(f"{k}={v}" for k, v in OPTIONS.items())]) + "\n")
     (stage / ENV_FILE).chmod(0o600)
 

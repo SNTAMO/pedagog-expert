@@ -1,0 +1,78 @@
+.settings, .policy {
+  color: inherit;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.settings:hover, .policy:hover { color: var(--accent-hover); }
+.panel {
+  position: fixed;
+  z-index: 45;
+  right: 24px;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  width: min(454px, calc(50% - 36px));
+  max-height: calc(100dvh - 48px - env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px 24px 24px;
+  background: var(--surface);
+  border: 1px solid var(--ped-line);
+  border-radius: 12px;
+  color: var(--ink);
+  box-shadow: 0 6px 36px #182b4324;
+  font: 15px/1.5 var(--face-text);
+  text-align: left;
+}
+.panel.panel h2 { margin: 0 30px 7px 0; font-size: 20px; font-weight: 600; letter-spacing: -.025em; }
+.panel p { color: var(--ink-soft); }
+.panel .status { margin: 0 0 12px; font-weight: 600; }
+.close {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 8px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+}
+.policy { display: flex; min-height: 44px; align-items: center; color: var(--accent); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.actions button {
+  min-height: 46px;
+  padding: 10px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--ped-control);
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+.actions button:hover, .close:hover { border-color: var(--accent); color: var(--accent-hover); }
+@media (min-width: 761px) {
+  body:has(:global(.ped-application-bar:not([hidden]))) .panel { bottom: 94px; max-height: calc(100dvh - 118px); }
+}
+@media (max-width: 760px) {
+  .settings { display: flex; align-items: center; min-height: 44px; width: 100%; }
+  .panel {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 24px);
+    padding: 16px 18px 18px;
+    line-height: 1.4;
+  }
+  .actions { grid-template-columns: 1fr; gap: 8px; }
+  .actions button, .policy { width: 100%; }
+  .close { right: 4px; top: 7px; }
+  :global(#home-cookie-slot) .panel {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-height: none;
+    margin-top: 18px;
+    overflow: visible;
+    box-shadow: none;
+  }
+  body:has(> .panel) :global(.ped-application-bar) { display: none; }
+}

@@ -23,6 +23,7 @@ jobs:
         env:
           NEXT_PUBLIC_SERVER_URL: https://pedagog-expert.ru
           ALLOW_INDEX: '0'
+          PEDAGOG_METRIKA_ENABLED: '1'
           PEDAGOG_VPS_BUILD: '1'
           NEXT_TELEMETRY_DISABLED: '1'
         run: |
@@ -31,6 +32,8 @@ jobs:
           cd "$RUNNER_TEMP/site-check"
           npm ci --no-audit --no-fund
           npm run build
+          grep -Fq 'data-consent-counter="live"' .next/server/app/index.html
+          grep -Fq 'id="analitika"' .next/server/app/politika.html
           echo "$GITHUB_SHA" > "$RUNNER_TEMP/checked-revision"
       - name: Upload by SFTP, build on the VPS and activate systemd
         env:

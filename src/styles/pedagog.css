@@ -98,6 +98,13 @@ button:disabled{cursor:default;opacity:.45}
 .ped-footer-top nav a{display:flex;align-items:center;min-height:44px}
 .ped-footer-top nav a:hover{text-decoration:underline}
 .ped-footer-bottom{margin-top:22px;color:var(--muted);font-size:12px;line-height:1.6;align-items:flex-start}
+.ped-privacy-links{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px}
+.ped-privacy-links a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+ .ped-footer-bottom:has(.ped-privacy-links),.ped-privacy-links{flex-direction:column;align-items:stretch;width:100%;gap:0}
+ .ped-privacy-links a{display:flex;align-items:center;min-height:44px;width:100%}
+ .ped-legal-text>h1{font-size:clamp(26px,7vw,34px);line-height:1.16;overflow-wrap:anywhere}
+}
 .ped-intro{padding:48px 0 22px}
 .ped-intro h1{max-width:970px}
 .ped-intro .ped-lead{margin-bottom:18px}
