@@ -1,0 +1,24 @@
+name: Verify consent and Yandex Metrika on pedagog-expert.ru
+on:
+  push:
+    branches: [audit/metrika-20261225-49f0b8c]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify real consent and three goals in mobile Chrome without contacting staff
+        run: node ops/check-metrika.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: metrika-evidence
+          path: metrika-evidence/
+          retention-days: 7
