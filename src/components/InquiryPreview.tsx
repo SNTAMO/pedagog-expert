@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import PedIcon from './PedIcon';
+import { captureLeadParams, leadContext } from '@/lib/lead-browser';
 import styles from './InquiryPreview.module.css';
 
 export type Inquiry =
@@ -63,14 +65,19 @@ export function InquiryTrigger({ label, variant = 'link' }: {
   );
 }
 
-function InquiryFields({ action, prefix, contactPhone }: { action: string; prefix: string; contactPhone: string }) {
+function InquiryFields({ action, prefix, contactPhone, request }: { action: string; prefix: string; contactPhone: string; request: Inquiry }) {
+  const router = useRouter();
   const [errors, setErrors] = useState({ phone: false, consent: false });
-  const [checked, setChecked] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [common, setCommon] = useState('');
   const phone = useRef<HTMLInputElement>(null);
   const consent = useRef<HTMLInputElement>(null);
 
-  function validate(event: FormEvent<HTMLFormElement>) {
+  useEffect(() => captureLeadParams(), []);
+
+  async function validate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending) return;
     const value = phone.current!.value.trim();
     const number = value.replace(/[\s()-]/g, '');
     const invalid = {
@@ -78,28 +85,57 @@ function InquiryFields({ action, prefix, contactPhone }: { action: string; prefi
       consent: !consent.current!.checked,
     };
     setErrors(invalid);
-    setChecked(false);
+    setCommon('');
     if (invalid.phone || invalid.consent) {
       const field = invalid.phone ? phone : consent;
       requestAnimationFrame(() => field.current?.focus());
       return;
     }
-    event.currentTarget.reset();
-    setChecked(true);
+
+    const form = new FormData(event.currentTarget);
+    const topic = 'topic' in request ? request.topic : '';
+    const details = 'details' in request ? request.details : '';
+    setSending(true);
+    try {
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: String(form.get('name') || ''),
+          phone: value,
+          message: [topic, details].filter(Boolean).join('. '),
+          source: `inquiry-${request.kind}-${prefix}`,
+          preset: 'inquiry',
+          consent: form.get('consent') === 'on',
+          consentMarketing: form.get('consentMarketing') === 'on',
+          ...leadContext(form),
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.ok) {
+        try { sessionStorage.setItem('lead_sent', '1'); } catch { /* private mode */ }
+        router.push('/spasibo');
+        return;
+      }
+      setCommon(String(result.error || 'Заявку не приняли. Позвоните нам, пожалуйста.'));
+    } catch {
+      setCommon('Не дошло до сервера. Проверьте связь или позвоните нам.');
+    } finally {
+      setSending(false);
+    }
   }
 
-  // Contact by phone only. Keep the inputs unnamed and never post or persist their values.
   return (
     <form className={styles.form} method="dialog" autoComplete="off" noValidate
       aria-label={action} onSubmit={validate}
-      onInput={() => setChecked(false)}>
+      onInput={() => setCommon('')}>
       <div className={styles.field}>
         <label htmlFor={prefix + '-name'}>Имя <span>необязательно</span></label>
-        <input id={prefix + '-name'} type="text" maxLength={80} placeholder="Как к вам обращаться?" />
+        <input id={prefix + '-name'} name="name" type="text" maxLength={80} placeholder="Как к вам обращаться?" />
       </div>
       <div className={styles.field}>
         <label htmlFor={prefix + '-phone'}>Телефон</label>
-        <input id={prefix + '-phone'} ref={phone} type="tel" inputMode="tel" required maxLength={24}
+        <input id={prefix + '-phone'} name="phone" ref={phone} type="tel" inputMode="tel" required maxLength={24}
           placeholder="+7 (___) ___-__-__" aria-invalid={errors.phone}
           aria-describedby={errors.phone ? prefix + '-phone-error' : undefined}
           onChange={() => errors.phone && setErrors({ ...errors, phone: false })} />
@@ -107,21 +143,21 @@ function InquiryFields({ action, prefix, contactPhone }: { action: string; prefi
       </div>
       <div>
         <div className={styles.consent}>
-          <input id={prefix + '-consent'} ref={consent} type="checkbox" required aria-invalid={errors.consent}
+          <input id={prefix + '-consent'} name="consent" ref={consent} type="checkbox" required aria-invalid={errors.consent}
             aria-describedby={errors.consent ? prefix + '-consent-error' : undefined}
             onChange={() => errors.consent && setErrors({ ...errors, consent: false })} />
           <label htmlFor={prefix + '-consent'}>Даю <a href="/soglasie" target="_blank" rel="noopener">согласие на обработку персональных данных</a></label>
         </div>
         {errors.consent && <p id={prefix + '-consent-error'} className={styles.error} role="alert">Для отправки нужно согласие на обработку данных</p>}
       </div>
-      <button type="submit" className="ped-button">{action}</button>
+      <div className={styles.consent}>
+        <input id={prefix + '-consent-marketing'} name="consentMarketing" type="checkbox" />
+        <label htmlFor={prefix + '-consent-marketing'}>Можно присылать новости и предложения. Необязательно.</label>
+      </div>
+      <button type="submit" className="ped-button" disabled={sending}>{sending ? 'Отправляем…' : action}</button>
       <div className={styles.note}>
-        <div role="status" id={prefix + '-notice'}>
-          {checked && <p className={styles.call}>
-            Чтобы оставить заявку, позвоните нам
-            <a href={'tel:' + contactPhone.replace(/[^+\d]/g, '')}>{contactPhone}</a>
-          </p>}
-        </div>
+        {common && <p className={styles.error} role="alert">{common}</p>}
+        <p className={styles.call}>Если не удалось отправить заявку, позвоните нам <a href={'tel:' + contactPhone.replace(/[^+\d]/g, '')}>{contactPhone}</a></p>
         <a href="/politika" target="_blank" rel="noopener">Политика обработки персональных данных</a>
       </div>
     </form>
@@ -177,7 +213,7 @@ export default function InquiryPreview({ request, phone, email, subject, heading
       <div className={styles.panel} ref={panel} data-inquiry={request.kind}>
         <Intro request={request} headingId={headingId} />
         <div className={styles.card}>
-          <InquiryFields action={prompts[request.kind].action} prefix="inquiry" contactPhone={phone} />
+          <InquiryFields action={prompts[request.kind].action} prefix="inquiry" contactPhone={phone} request={request} />
         </div>
         <div className={styles.contacts}>
           <a href={'tel:' + phone.replace(/[^\d+]/g, '')} aria-label={'Позвонить ' + phone}>
@@ -199,7 +235,7 @@ export default function InquiryPreview({ request, phone, email, subject, heading
             <PedIcon name="close" size={24} />
           </button>
           <Intro request={request} modal headingId="dialog-title" />
-          <InquiryFields key={dialogVersion} action={copy.action} prefix="dialog" contactPhone={phone} />
+          <InquiryFields key={dialogVersion} action={copy.action} prefix="dialog" contactPhone={phone} request={request} />
         </div>
       </dialog>
     </>

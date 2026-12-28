@@ -4,9 +4,10 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { preset as getPreset } from '@/lib/lead-presets';
+import { captureLeadParams, leadContext } from '@/lib/lead-browser';
 
 /**
- * Единственная форма заявки на сайте. Второй копии быть не должно — различия
+ * Форма заявки для коммерческих блоков и блога. Различия между её размещениями
  * задаются пресетом (src/lib/lead-presets.ts).
  *
  * Что здесь обязательно и почему:
@@ -55,6 +56,7 @@ export default function LeadForm({ presetName = 'default', source, title, classN
   // сборки страницы, и «время заполнения» считалось бы неделями.
   useEffect(() => {
     startedAt.current = Date.now();
+    captureLeadParams();
   }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -75,6 +77,7 @@ export default function LeadForm({ presetName = 'default', source, title, classN
       website: String(form.get('website') || ''),
       consent: form.get('consent') === 'on',
       consentMarketing: form.get('consentMarketing') === 'on',
+      ...leadContext(form),
     };
 
     try {
