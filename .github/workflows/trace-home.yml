@@ -1,0 +1,29 @@
+name: Trace mobile home layout
+on:
+  push:
+    branches: [audit/seo-home-cls-8f80ac7]
+permissions:
+  contents: read
+jobs:
+  trace:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    timeout-minutes: 6
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Compare anonymous mobile loads before and after cookie refusal
+        env:
+          RELEASE: '8f80ac76616b718f431c24f26f6ac45046ffa268'
+        run: node ops/trace-layout.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-trace
+          path: final/
+          retention-days: 5
