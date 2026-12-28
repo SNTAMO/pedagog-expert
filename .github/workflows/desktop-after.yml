@@ -1,0 +1,38 @@
+name: Confirm desktop timings in independent runs
+on:
+  push:
+    branches: [audit/seo-desktop-8f80ac7]
+permissions:
+  contents: read
+jobs:
+  desktop:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        pass: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up the same version of Lighthouse
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/perf" --ignore-scripts --no-audit --no-fund lighthouse@12.8.2
+      - name: Run the desktop profile on five templates
+        env:
+          MODE: desktop
+          PASS: ${{ matrix.pass }}
+          RELEASE: '8f80ac76616b718f431c24f26f6ac45046ffa268'
+        run: node ops/desktop-after.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-${{ matrix.pass }}
+          path: seo-perf/results.json
+          retention-days: 5
