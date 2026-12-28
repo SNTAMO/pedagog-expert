@@ -1,0 +1,26 @@
+name: Verify pedagog-expert.ru phone mask
+on:
+  push:
+    branches: [audit/phone-mask-20261228-3b12c46]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check deployed forms in Chrome with form submission blocked
+        env:
+          RELEASE: '3b12c467dc4240f08302117f1bc56d85ede2c71a'
+        run: node ops/check-mask.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mask-check
+          path: mask-check/
+          retention-days: 7
