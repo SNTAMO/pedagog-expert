@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { preset as getPreset } from '@/lib/lead-presets';
 import { captureLeadParams, leadContext } from '@/lib/lead-browser';
+import { usePhoneMask } from './usePhoneMask';
 
 /**
  * Форма заявки для коммерческих блоков и блога. Различия между её размещениями
@@ -48,6 +49,7 @@ export default function LeadForm({ presetName = 'default', source, title, classN
   const id = (name: string) => `${uid}${name}`;
   const inline = variant === 'inline';
   const startedAt = useRef<number>(0);
+  const phone = usePhoneMask();
   const [state, setState] = useState<State>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [common, setCommon] = useState('');
@@ -153,10 +155,11 @@ export default function LeadForm({ presetName = 'default', source, title, classN
           <input
             id={id('phone')}
             name="phone"
+            ref={phone}
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            placeholder="+7 900 000-00-00"
+            placeholder="+7 (___) ___-__-__"
             required
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? id('phone-error') : undefined}

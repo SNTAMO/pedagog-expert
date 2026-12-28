@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import PedIcon from './PedIcon';
 import { captureLeadParams, leadContext } from '@/lib/lead-browser';
 import styles from './InquiryPreview.module.css';
+import { usePhoneMask } from './usePhoneMask';
 
 export type Inquiry =
   | { kind: 'home' | 'catalog' }
@@ -70,7 +71,7 @@ function InquiryFields({ action, prefix, contactPhone, request }: { action: stri
   const [errors, setErrors] = useState({ phone: false, consent: false });
   const [sending, setSending] = useState(false);
   const [common, setCommon] = useState('');
-  const phone = useRef<HTMLInputElement>(null);
+  const phone = usePhoneMask();
   const consent = useRef<HTMLInputElement>(null);
 
   useEffect(() => captureLeadParams(), []);
@@ -135,10 +136,10 @@ function InquiryFields({ action, prefix, contactPhone, request }: { action: stri
       </div>
       <div className={styles.field}>
         <label htmlFor={prefix + '-phone'}>Телефон</label>
-        <input id={prefix + '-phone'} name="phone" ref={phone} type="tel" inputMode="tel" required maxLength={24}
+        <input id={prefix + '-phone'} name="phone" ref={phone} type="tel" inputMode="tel" required
           placeholder="+7 (___) ___-__-__" aria-invalid={errors.phone}
           aria-describedby={errors.phone ? prefix + '-phone-error' : undefined}
-          onChange={() => errors.phone && setErrors({ ...errors, phone: false })} />
+          onInput={() => errors.phone && setErrors({ ...errors, phone: false })} />
         {errors.phone && <p id={prefix + '-phone-error'} className={styles.error} role="alert">Проверьте номер телефона</p>}
       </div>
       <div>
