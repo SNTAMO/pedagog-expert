@@ -1,0 +1,50 @@
+name: Check technical SEO release
+on:
+  push:
+    branches: [audit/seo-after-8f80ac7]
+permissions:
+  contents: read
+env:
+  RELEASE: '8f80ac76616b718f431c24f26f6ac45046ffa268'
+jobs:
+  verify:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [ui, mobile, desktop, vitals, crawl]
+    env:
+      MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: matrix.mode != 'crawl'
+        with:
+          node-version: 22
+      - name: Install isolated browser tools
+        if: matrix.mode != 'crawl'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          if [ "$MODE" != ui ]; then
+            npm install --prefix "$RUNNER_TEMP/perf" --ignore-scripts --no-audit --no-fund lighthouse@12.8.2 web-vitals@4.2.4
+          fi
+      - name: Verify the public release without sending leads
+        run: |
+          case "$MODE" in
+            crawl) python3 ops/seo-after-crawl.py ;;
+            ui) node ops/seo-after-ui.cjs ;;
+            mobile|desktop|vitals) node ops/seo-after-perf.cjs ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-${{ matrix.mode }}
+          path: |
+            final/
+            seo-perf/
+            seo-public/*.json
+          retention-days: 5
