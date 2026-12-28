@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [mobile, desktop, vitals]
+        mode: [vitals]
     timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4

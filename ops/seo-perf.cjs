@@ -16,7 +16,8 @@ async function lab(ctx,name,location,width,pass) {
  const p=await ctx.newPage()
  try{
    p.setDefaultTimeout(10500)
-   await p.addInitScript({path:dir+'/web-vitals/dist/web-vitals.iife.js'})
+   const lib=fs.readFileSync(dir+'/web-vitals/dist/web-vitals.iife.js','utf8')
+   await p.addInitScript({content:lib+'\n;globalThis.__vitals=webVitals;'})
    await p.addInitScript(()=>{
      document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation()},true)
    })
@@ -25,7 +26,15 @@ async function lab(ctx,name,location,width,pass) {
    assert.match(r.headers()['x-robots-tag']||'',/noindex/i)
    await p.evaluate(()=>{
       window.metrics={}
-      for (const key of ['CLS','LCP','INP','TTFB','FCP']) window.webVitals['on'+key](v=>{window.metrics[key]=Number(v.value.toFixed(3))},{reportAllChanges:true})
+      if(window.__vitals){
+        window.metrics.engine='web-vitals'
+        for (const key of ['CLS','LCP','INP','TTFB','FCP']) window.__vitals['on'+key](v=>{window.metrics[key]=Number(v.value.toFixed(3))},{reportAllChanges:true})
+      }else{
+        window.metrics.engine='performance-observer'
+        window.metrics.rawShifts=0
+        new PerformanceObserver(list=>{for(const e of list.getEntries())window.metrics.LCP=e.startTime}).observe({type:'largest-contentful-paint',buffered:true})
+        new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.metrics.rawShifts+=e.value}).observe({type:'layout-shift',buffered:true})
+      }
       new PerformanceObserver(list=>{for(const e of list.getEntries())if(e.interactionId)window.metrics.longestEventMs=Math.max(e.duration,window.metrics.longestEventMs||0)}).observe({type:'event',buffered:true,durationThreshold:16})
    })
    await p.waitForFunction(()=>document.querySelector('#inquiry-phone')&&Object.keys(document.querySelector('#inquiry-phone')).some(k=>k.startsWith('__reactProps')))
