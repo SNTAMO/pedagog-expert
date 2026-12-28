@@ -1,0 +1,37 @@
+name: Website speed and interactions
+on:
+  push:
+    branches: [audit/seo-vitals-20261228-3b12c46]
+permissions:
+  contents: read
+jobs:
+  perf:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [mobile, desktop, vitals]
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install lab tools outside the website
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/perf" --ignore-scripts --no-audit --no-fund lighthouse@12 web-vitals@4
+      - name: Test five public templates without form submissions
+        env:
+          RELEASE: '3b12c467dc4240f08302117f1bc56d85ede2c71a'
+          MODE: ${{ matrix.mode }}
+        run: node ops/seo-perf.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-${{ matrix.mode }}
+          path: seo-perf/
+          retention-days: 4
