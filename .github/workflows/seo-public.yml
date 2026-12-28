@@ -1,0 +1,25 @@
+name: Public SEO acceptance
+on:
+  push:
+    branches: [audit/seo-stage2-20261228-3b12c46]
+permissions:
+  contents: read
+jobs:
+  crawl:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read sitemap and public pages
+        env:
+          RELEASE: '3b12c467dc4240f08302117f1bc56d85ede2c71a'
+        run: python3 -u ops/seo-public.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-public
+          path: seo-public/
+          retention-days: 2
