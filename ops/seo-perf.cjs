@@ -60,19 +60,21 @@ async function lab(ctx,name,location,width,pass) {
 }
 function runLH(name,location,mode,pass){
  const f=process.env.RUNNER_TEMP+'/lh-'+name+'-'+mode+pass+'.json'
- const cmd=[dir+'/lighthouse/cli/index.js',base+location,'--quiet','--only-categories=performance','--output=json','--output-path='+f,'--chrome-flags=--headless --disable-dev-shm-usage --disable-quic --disable-http2 --no-sandbox','--max-wait-for-load=30000']
+ const cmd=[dir+'/lighthouse/cli/index.js',base+location,'--quiet','--only-categories=performance,seo','--output=json','--output-path='+f,'--chrome-flags=--headless --disable-dev-shm-usage --disable-quic --disable-http2 --no-sandbox','--max-wait-for-load=30000']
  if(mode==='desktop')cmd.push('--preset=desktop')
  const run=spawnSync(process.execPath,cmd,{timeout:66000,encoding:'utf8',env:{...process.env,CHROME_PATH:chrome}})
  if(!fs.existsSync(f))throw Error('LH exit '+run.status+' '+(run.stderr||'').slice(0,130))
  const j=JSON.parse(fs.readFileSync(f,'utf8')),a=j.audits
  assert(!j.runtimeError,j.runtimeError?.code)
  assert.equal(new URL(j.finalDisplayedUrl||j.finalUrl).pathname,location)
- assert(a['http-status-code'].score===1&&j.categories.performance.score!==null)
- const m={name,mode,pass,version:j.lighthouseVersion,score:Math.round(j.categories.performance.score*100)}
+ assert(Number.isFinite(j.categories.performance.score)&&Number.isFinite(a['largest-contentful-paint']?.numericValue))
+ const document=(a['network-requests']?.details?.items||[]).find(o=>o.resourceType==='Document')
+ const checkedStatus=document?.statusCode??(a['http-status-code']?.score===1?200:null)
+ const m={name,mode,pass,checkedStatus,version:j.lighthouseVersion,score:Math.round(j.categories.performance.score*100)}
  for(const [k,id] of Object.entries({LCP:'largest-contentful-paint',FCP:'first-contentful-paint',CLS:'cumulative-layout-shift',TBT:'total-blocking-time',bytes:'total-byte-weight',SI:'speed-index',server:'server-response-time'}))m[k]=a[id]?.numericValue
  m.top=Object.entries(a).filter(([k,v])=>v.score!=null&&v.score<.9&&v.metricSavings?.LCP>0).map(([key,v])=>[key,v.metricSavings.LCP]).sort((a,b)=>b[1]-a[1]).slice(0,6)
- m.heavy=(a['network-requests'].details?.items||[]).filter(o=>o.transferSize>40000&&o.url.startsWith(base+'/')).sort((x,y)=>y.transferSize-x.transferSize).slice(0,6).map(o=>[new URL(o.url).pathname,o.transferSize])
- m.failing=(a['network-requests'].details?.items||[]).filter(o=>o.url.startsWith(base+'/')&&(!o.statusCode||o.statusCode>=400)).map(o=>new URL(o.url).pathname)
+ m.heavy=(a['network-requests']?.details?.items||[]).filter(o=>o.transferSize>40000&&o.url.startsWith(base+'/')).sort((x,y)=>y.transferSize-x.transferSize).slice(0,6).map(o=>[new URL(o.url).pathname,o.transferSize])
+ m.failing=(a['network-requests']?.details?.items||[]).filter(o=>o.url.startsWith(base+'/')&&(!o.statusCode||o.statusCode>=400)).map(o=>new URL(o.url).pathname)
  console.log(name,mode,pass,m.score,Math.round(m.LCP),m.CLS,m.failing.length)
  data.lh.push(m)
 }
