@@ -1,0 +1,25 @@
+name: Confirm noindex on every page
+on:
+  push:
+    branches: [audit/seo-confirm-8f80ac7]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm the active revision, headers, markup and internal links
+        env:
+          RELEASE: '8f80ac76616b718f431c24f26f6ac45046ffa268'
+        run: python3 ops/confirm-noindex.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checked-pages
+          path: seo-public/*.json
+          retention-days: 5
