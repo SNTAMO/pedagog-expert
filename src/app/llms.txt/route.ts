@@ -23,6 +23,11 @@ export function GET() {
   lines.push(`> ${site.tagline}`);
   lines.push('');
 
+  lines.push('## Программы обучения','');
+  for(const [path,name] of [['/programmy','Каталог программ'],['/povyshenie-kvalifikacii','Повышение квалификации'],['/perepodgotovka','Профессиональная переподготовка'],['/kontakty','Контакты']]){
+    lines.push(`- [${name}](${abs(path)})`);
+  }
+  lines.push('');
   if (isSiteMode) {
     const services = getAllServices();
     if (services.length) {

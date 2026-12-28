@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   title: homeTitle(),
   description: site.tagline,
   applicationName: site.name,
+  icons: {icon: {url:'/favicon.svg', type:'image/svg+xml', sizes:'any'}},
   // Тот же рычаг, что в robots.txt и в заголовке X-Robots-Tag: пока
   // ALLOW_INDEX не равен «1», сайт закрыт всеми тремя способами сразу.
   robots: allowIndex ? { index: true, follow: true } : { index: false, follow: false },

@@ -1,3 +1,5 @@
+const categoryDescription=(name:string)=>`${name}: материалы для педагогов с примерами из школы, ответами на вопросы и ссылками на источники.`;
+import {pageSeo} from '@/lib/page-seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -9,7 +11,7 @@ import { getCategories, getCategory, getPost, getPostsByCategory, type Post } fr
 import { getHub } from '@/lib/hubs';
 import { pageTitle, site } from '@/lib/site';
 import {
-  breadcrumbLd, collectionPageLd, faqLd, itemListLd, ldScript, organizationLd, webPageLd, websiteLd,
+  breadcrumbLd, collectionPageLd, faqLd, itemListLd, ldScript, organizationLd, websiteLd,
 } from '@/lib/seo';
 
 
@@ -50,18 +52,8 @@ export async function generateMetadata({ params }: { params: Promise<{ cat: stri
   if (!category) return {};
   const hub = getHub(category.slug, category.name);
   const path = `/blog/kategoriya/${category.slug}`;
-  if (hub) {
-    return {
-      title: pageTitle(hub.title || hub.h1 || category.name),
-      description: hub.description || `Материалы рубрики «${category.name}».`,
-      alternates: { canonical: path },
-    };
-  }
-  return {
-    title: pageTitle(`${category.name} — материалы рубрики`),
-    description: `Материалы рубрики «${category.name}».`,
-    alternates: { canonical: path },
-  };
+  return pageSeo(pageTitle(hub?.title || hub?.h1 || `${category.name}: статьи для педагогов`),
+    hub?.description || categoryDescription(category.name),path);
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ cat: string }> }) {
@@ -84,7 +76,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ cat: 
       organizationLd(),
       websiteLd(),
       breadcrumbLd(crumbs, path),
-      webPageLd({ path, name: category.name, description: `Материалы рубрики «${category.name}».` }),
+      collectionPageLd({path, name:category.name, description:categoryDescription(category.name)}),
+      itemListLd(posts.map(p=>({name:p.title,url:`/blog/${p.slug}`})), path),
     ]);
     return (
       <>

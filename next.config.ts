@@ -50,6 +50,9 @@ const nextConfig: NextConfig = {
   // это оборачивается «Cannot find module» уже на запуске.
   outputFileTracingRoot: path.dirname(fileURLToPath(import.meta.url)),
   poweredByHeader: false,
+  async rewrites() {
+    return [{source:'/favicon.ico', destination:'/favicon.svg'}];
+  },
   async redirects() {
     return loadRedirects();
   },
@@ -71,5 +74,6 @@ const staticExport: NextConfig = {
   images: { unoptimized: true },
   headers: undefined,
   redirects: undefined,
+  rewrites: undefined,
 };
 export default process.env.PEDAGOG_SFTP_EXPORT === '1' ? staticExport : nextConfig;

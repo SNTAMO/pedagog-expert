@@ -74,7 +74,7 @@ button:disabled{cursor:default;opacity:.45}
 .ped-steps{list-style:none;margin:28px 0 12px;padding:0;display:grid;gap:24px}
 .ped-steps li{display:flex;gap:20px}
 .ped-steps li>span{display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;border-radius:6px;background:var(--accent-soft);color:var(--ink-soft);font-size:24px;font-weight:600}
-.ped-steps h3{font-size:20px;line-height:1.5}
+.ped-steps :is(h2,h3){font-size:20px;line-height:1.5}
 .ped-steps p{margin-top:5px;color:var(--ink-soft);line-height:1.6;font-size:16px}
 .ped-help-section{padding-top:36px;padding-bottom:40px}
 .ped-help{border-radius:10px;background:var(--surface-sunk);padding:38px 42px}
@@ -148,6 +148,25 @@ button:disabled{cursor:default;opacity:.45}
  .ped-program-link:hover .ped-button{background:var(--accent-soft);color:var(--accent-hover);border-color:var(--accent)}
 }
 .ped-pagination{display:flex;align-items:center;justify-content:center;gap:32px;margin:40px 0 0;font-size:15px}
+.ped-page-jump{margin:-4px 0 22px;border:1px solid var(--ped-line);border-radius:8px;color:var(--accent);font-size:15px}
+.ped-page-jump summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 16px;border-radius:inherit;font-weight:600;list-style:none}
+.ped-page-jump summary::-webkit-details-marker{display:none}
+.ped-page-jump summary span{margin-left:auto;font-weight:400}
+.ped-page-jump summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.ped-page-jump[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.ped-page-jump nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;padding:8px;border-top:1px solid var(--ped-line);max-height:min(440px,55vh);overflow-y:auto}
+.ped-page-jump nav>*{min-height:46px;padding:9px 12px;border-radius:5px;display:flex;align-items:center;justify-content:space-between;gap:6px;color:inherit;font:inherit}
+.ped-page-jump small{font-size:13px;color:var(--ink-soft)}
+.ped-page-jump :is(summary,a,button):hover{background:var(--surface-sunk)}
+.ped-page-jump nav [aria-current]{font-weight:600;background:var(--accent-soft);color:var(--ink)}
+.ped-page-jump nav :focus-visible{outline-offset:-3px}
+@media(max-width:760px){
+ .ped-page-jump summary{font-size:14px;padding-inline:12px;gap:7px}
+ .ped-page-jump nav{grid-template-columns:1fr}
+ .ped-page-jump nav>*,.ped-pagination .ped-button{width:100%}
+ .ped-pagination{flex-direction:column}
+}
+@media(max-width:360px){.ped-page-jump summary span{font-size:0}.ped-page-jump summary span::after{content:"Выбрать";font-size:14px}}
 .ped-empty{padding:65px 28px;text-align:center;background:var(--surface-sunk);border-radius:9px}
 .ped-empty h2{font-size:26px}
 .ped-empty p{margin:18px 0 24px;line-height:1.6}
@@ -267,7 +286,7 @@ button:disabled{cursor:default;opacity:.45}
  .ped-directions{grid-template-columns:1fr;gap:12px;margin:24px 0 18px}
  .ped-directions>a{font-size:17px;gap:16px;min-height:68px;padding:14px 17px}
  .ped-directions .ped-icon{width:29px;height:29px}
- .ped-steps{gap:22px;margin:26px 0}.ped-steps h3{font-size:19px}
+ .ped-steps{gap:22px;margin:26px 0}.ped-steps :is(h2,h3){font-size:19px}
  .ped-entry-grid>.ped-photo{aspect-ratio:1.5}
  .ped-help-section{padding-top:25px}
  .ped-help{padding:25px 20px;border-radius:9px}
@@ -389,3 +408,30 @@ html:has(.ped-program-page){scroll-padding-bottom:96px}
 @media(max-width:700px){.ped-form{grid-template-columns:1fr}.ped-form>button{width:100%;min-width:0}.ped-consent-links{flex-direction:column;align-items:stretch}.ped-contact-details>div{grid-template-columns:1fr;gap:6px}}
 
 @media(max-width:700px){.ped-consent-links a{display:flex;align-items:center;width:100%;min-height:44px}}
+
+.ped-related-inner { max-width:850px }
+.ped-related-cards { display:flex; gap:20px; flex-direction:column; margin-top:24px }
+.ped-related-cards .related-card { display:flex; flex-direction:row; align-items:center; color:var(--ink); text-decoration:none }
+.ped-related-cards .related-card:hover { border-color:var(--accent) }
+.ped-related-cards .ped-photo { width:35%; align-self:stretch; object-fit:cover; height:auto; aspect-ratio:1.5; border-radius:0 }
+.ped-related-cards .ped-course-body { flex:1; padding:24px }
+.ped-related-cards h3 { font-size:clamp(22px,2vw,28px); line-height:1.2 }
+@media(max-width:700px) {
+ .ped-related-cards .related-card { flex-direction:column; align-items:stretch }
+ .ped-related-cards .ped-photo { width:100% }
+ .ped-related-cards .ped-course-body { padding:20px }
+}
+.ped-blog-tabs { flex-wrap:wrap; margin:14px 0 28px }
+.ped-category-links > * { display:flex; align-items:center; min-height:48px; padding:12px 0; font-size:15px; color:var(--ink-soft); border-bottom:2px solid transparent }
+.ped-category-links [aria-current] { color:var(--accent); font-weight:600; border-color:var(--accent) }
+.ped-category-links a:hover { color:var(--accent-hover); text-decoration:underline; text-underline-offset:4px }
+.ped-article .ped-inline-consult { padding:clamp(18px,4vw,32px); background:#f1f5fb; border-radius:22px; margin:36px 0 }
+.ped-article .ped-inline-consult strong { font-size:1.2em; line-height:1.25 }
+.ped-article .ped-inline-consult p { margin:12px 0 20px }
+.ped-article .ped-inline-consult a.ped-button { color:white; background:var(--ped-action); border-color:var(--ped-action); text-decoration:none; text-align:center }
+.ped-article .ped-inline-consult a.ped-button:hover { background:var(--ped-action-hover) }
+@media (max-width:700px) {
+ .ped-category-links > * { width:100%; padding:12px }
+ .ped-category-links [aria-current] { background:var(--surface-sunk) }
+ .ped-inline-consult .ped-button { width:100% }
+}

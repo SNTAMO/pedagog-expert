@@ -1,8 +1,9 @@
+import {pageSeo} from '@/lib/page-seo';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import LegalShell from '@/components/LegalShell';
 import {site} from '@/lib/site';
-export const metadata:Metadata={title:'Согласие на обработку персональных данных | Педагог Эксперт',description:'Проект отдельного согласия для обращения о подборе программы на pedagog-expert.ru.',alternates:{canonical:'/soglasie'}};
+export const metadata:Metadata={...pageSeo('Согласие на обработку персональных данных | Педагог Эксперт','Проект отдельного согласия для обращения о подборе программы на pedagog-expert.ru.','/soglasie'),};
 export default function Consent(){return <LegalShell title="Согласие на обработку персональных данных" path="/soglasie" version="22.12.2026">
  <p>После подключения приёма заявок, отмечая отдельное поле согласия и отправляя форму на {site.domain}, я буду давать {site.org.legalName} согласие на обработку данных на следующих условиях.</p>
  <h2>1. Цель</h2><p>Ответ на моё обращение о дополнительном профессиональном образовании, уточнение задачи и подбор программы обучения.</p>

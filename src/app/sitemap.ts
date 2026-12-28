@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const catalog = programs.map(p => ({ url: abs(`/programmy/${p.slug}`) }));
   const blog = posts.length ? [
     { url: abs('/blog') },
+    ...Array.from(new Set(posts.map(p=>p.author).filter(Boolean))).map(slug=>({url:abs(`/author/${slug}`)})),
     ...getCategories().map(c => ({ url: abs(`/blog/kategoriya/${c.slug}`) })),
     ...Array.from({ length: Math.max(0, blogPageCount() - 1) }, (_, i) => ({ url: abs(`/blog/stranica/${i + 2}`) })),
     ...posts.map(p => ({ url: abs(`/blog/${p.slug}`), ...(p.updated || p.date ? { lastModified: new Date(p.updated || p.date) } : {}) })),

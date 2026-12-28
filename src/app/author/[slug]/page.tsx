@@ -1,3 +1,4 @@
+import {pageSeo} from '@/lib/page-seo';
 import type { Metadata } from 'next';
 import { getAuthor, getAuthors } from '@/lib/authors';
 import { notFound } from 'next/navigation';
@@ -23,18 +24,15 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getAuthors().map(({ slug }) => ({ slug }));
+  const published = new Set(getAllPosts().map(p => p.author));
+  return getAuthors().filter(a => published.has(a.slug)).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const author = getAuthor(slug);
   const name = author.name;
-  return {
-    title: pageTitle(name),
-    description: author.bio || `Материалы автора «${name}».`,
-    alternates: { canonical: `/author/${slug}` },
-  };
+  return pageSeo(pageTitle(name),author.bio || `Публикации автора «${name}» о педагогике и дополнительном профессиональном образовании.`,`/author/${slug}`);
 }
 
 export default async function AuthorPage({ params }: { params: Promise<{ slug: string }> }) {

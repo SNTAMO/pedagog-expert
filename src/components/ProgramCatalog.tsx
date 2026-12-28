@@ -66,6 +66,7 @@ export default function ProgramCatalog({
  const showFeatured = !!children && !search && !full && !filtered;
  const pages=Math.max(1,Math.ceil(selected.length/PAGE_SIZE)),current=Math.min(page,pages),start=(current-1)*PAGE_SIZE;
  const available=directions.filter(d=>programs.some(p=>p.direction===d.id&&(!fixedType||p.type===fixedType)));
+ const directPages = crawlablePagination && !filtered && !search;
  const reset=()=>update(fixedType||'all',fixedDirection||'all','',1,'',false);
  const clearQuery=()=>update(type,direction,'');
  function move(n:number){update(type,direction,search,n);document.getElementById('catalog-results')?.scrollIntoView({block:'start'});}
@@ -93,12 +94,30 @@ export default function ProgramCatalog({
  {showFeatured ? children : <>
  <div className="ped-result-row" id="catalog-results"><p role="status">{hours && <span>{hours} ак. ч. · </span>}Найдено программ: {selected.length}</p>{selected.length>0&&<p>Показаны {start+1}-{Math.min(start+PAGE_SIZE,selected.length)}</p>}
  {selected.length>0&&search&&<button className="ped-button ped-button-outline" onClick={clearQuery}>Очистить запрос</button>}</div>
+ {crawlablePagination && pages > 1 && (
+   <details className="ped-page-jump" key={JSON.stringify([current, type, direction, search, hours])}>
+     <summary>Страница {current} из {pages}<span>Выбрать страницу</span></summary>
+     <nav aria-label="Быстрый переход к странице каталога">
+       {Array.from({length:pages}, (_, i) => {
+         const n=i+1;
+         const label = <><span>Страница {n}</span><small>{i*PAGE_SIZE+1}-{Math.min(n*PAGE_SIZE,selected.length)}</small></>;
+         if (n === current) return <span key={n} aria-current="page">{label}</span>;
+         if (directPages) return <a key={n} href={catalogPagePath(n)+'#catalog-results'}>{label}</a>;
+         return <button type="button" key={n} onClick={()=>{
+           move(n);
+           requestAnimationFrame(()=>document.querySelector<HTMLElement>('.ped-page-jump summary')?.focus({preventScroll:true}));
+         }}>{label}</button>;
+       })}
+     </nav>
+   </details>
+ )}
+ <h2 className="sr-only">Программы по выбранным условиям</h2>
  <div className="ped-course-grid">{selected.slice(start,start+PAGE_SIZE).map(p=><ProgramCard key={p.slug} program={p}/>)}</div>
  {!selected.length&&<div className="ped-empty"><h2>По этому запросу ничего не найдено</h2><p>Попробуйте более короткое название или выберите другое направление.</p>
  {search ? <button className="ped-button ped-button-outline" onClick={clearQuery}>Очистить запрос</button>
  : !fixedDirection&&direction!=='all'&&<button className="ped-button ped-button-outline" onClick={()=>update(type,'all','')}>Все направления</button>}
  </div>}
- {pages>1&&<nav className="ped-pagination" aria-label="Страницы каталога">{crawlablePagination&&type==='all'&&direction==='all'&&!search?<>{current>1?<a className="ped-button ped-button-outline" href={catalogPagePath(current-1)}>Предыдущая страница</a>:<span className="ped-page-disabled">Предыдущая страница</span>}<span>Страница {current} из {pages}</span>{current<pages?<a className="ped-button ped-button-outline" href={catalogPagePath(current+1)}>Следующая страница</a>:<span className="ped-page-disabled">Следующая страница</span>}</>:<><button className="ped-button ped-button-outline" disabled={current===1} onClick={()=>move(current-1)}>Предыдущая страница</button><span aria-live="polite">Страница {current} из {pages}</span><button className="ped-button ped-button-outline" disabled={current===pages} onClick={()=>move(current+1)}>Следующая страница</button></>}</nav>}
+ {pages>1&&<nav className="ped-pagination" aria-label="Страницы каталога">{directPages?<>{current>1?<a className="ped-button ped-button-outline" href={catalogPagePath(current-1)}>Предыдущая страница</a>:<span className="ped-page-disabled">Предыдущая страница</span>}<span>Страница {current} из {pages}</span>{current<pages?<a className="ped-button ped-button-outline" href={catalogPagePath(current+1)}>Следующая страница</a>:<span className="ped-page-disabled">Следующая страница</span>}</>:<><button className="ped-button ped-button-outline" disabled={current===1} onClick={()=>move(current-1)}>Предыдущая страница</button><span aria-live="polite">Страница {current} из {pages}</span><button className="ped-button ped-button-outline" disabled={current===pages} onClick={()=>move(current+1)}>Следующая страница</button></>}</nav>}
  </>}
  </div>;
 }

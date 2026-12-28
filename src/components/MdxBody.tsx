@@ -1,3 +1,7 @@
+const diagramSize:Record<string,{width:number;height:number}>={
+  '/images/ppk-school-diagram.svg':{width:468,height:699},
+  '/images/activity-rectangles-diagram.webp':{width:1408,height:840}
+};
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import { Fragment, type ReactNode } from 'react';
@@ -56,7 +60,7 @@ const components = {
   ),
   img: (props: React.ComponentProps<'img'>) => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img {...props} alt={props.alt || ''} loading="lazy" className="rounded-media" />
+    <img {...(typeof props.src==="string" ? diagramSize[props.src] : {})} {...props} alt={props.alt || ''} loading="lazy" className="rounded-media" />
   ),
   // Внешние ссылки («Источники», первоисточники) — в новой вкладке: читатель
   // возвращается к статье, а не теряет её. rel только noopener: ссылка на

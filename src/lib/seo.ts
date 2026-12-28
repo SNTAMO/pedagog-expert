@@ -37,7 +37,7 @@ export function graph(nodes: object[]) {
 
 /** Готовая строка для dangerouslySetInnerHTML — чтобы не плодить объекты в разметке. */
 export function ldScript(nodes: object[]) {
-  return { __html: JSON.stringify(graph(nodes)) };
+  return { __html: JSON.stringify(graph(nodes)).replace(/</g, '\\u003c') };
 }
 
 /**
@@ -59,7 +59,7 @@ export function ogImage(cover?: string): string {
 }
 
 export function personId(slug: string): string {
-  return `${baseUrl}/author/${slug}#person`;
+  return `${baseUrl}/author/${slug}#${slug==='redakciya'?'editorial':'person'}`;
 }
 
 /**
@@ -122,6 +122,13 @@ export function blogLd() {
  */
 export function personLd(slug?: string) {
   const a = getAuthor(slug || site.author.slug);
+  if (a.slug === 'redakciya') {
+    return {
+      '@type':'Organization', '@id':personId(a.slug), name:a.name,
+      url:abs(`/author/${a.slug}`), description:a.bio,
+      parentOrganization:{'@id':ORG_ID},
+    };
+  }
   // Регалии из authors.json: раньше assign_authors.py их собирал, а шаблон
   // молча выбрасывал — в разметку уезжали только имя и должность. Для
   // медицинского сайта это главное, что отличает врача от «редакции».

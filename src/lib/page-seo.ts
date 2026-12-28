@@ -19,3 +19,13 @@ export function programSeoTitle(title:string,type:'pk'|'pp',slug?:string):string
  if(full.length<=70)return full;
  return `${title} | ${type==='pk'?'Повышение квалификации':'ПП'}`;
 }
+
+// Keep complete phrases and the study load, even for multi-line official titles.
+export function programDescription(subject:string,kind:string,hours:string,detail:string,seoTitle:string) {
+ const label = seoTitle.split(' | ')[0];
+ const duration = hours.replace(/\.$/,'');
+ const full = `«${subject}». ${kind}, ${duration}.`;
+ const base = full.length<=127 ? full : `${label}. ${kind}, ${duration}.`;
+ const candidates = [detail,'Темы курса, условия поступления и итоговый документ.','Программа курса и условия поступления.','Содержание курса.'];
+ return [base, candidates.find(s=>s && base.length+s.length<160)].filter(Boolean).join(' ');
+}

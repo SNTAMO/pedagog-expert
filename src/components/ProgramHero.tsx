@@ -51,12 +51,12 @@ export default function ProgramHero({ program: p }: { program: Program }) {
       <div className={styles.sheet}>
         <div className={styles.stage}>
           <div className={styles.copy}>
-            <p className={styles.kind} data-training={p.type}>
-              <PedIcon name={p.type === 'pk' ? 'book' : 'diploma'} size={26} />
-              {typeLabel(p.type)}
-            </p>
             <h1 id="course-title" className={titleSize(subject)} style={sizing}>
-              {subject}{detail && <>{' '}<span className={styles.detail}>{detail}</span></>}
+              <span className={styles.kind} data-training={p.type}>
+                <PedIcon name={p.type === 'pk' ? 'book' : 'diploma'} size={26} />
+                {typeLabel(p.type)}
+              </span>{' '}
+              <span>{subject}{detail && <>{' '}<span className={styles.detail}>{detail}</span></>}</span>
             </h1>
             <p className={styles.duration}><PedIcon name="clock" size={18} />{hours}</p>
             <InquiryTrigger label="Подать заявку" variant="program" />

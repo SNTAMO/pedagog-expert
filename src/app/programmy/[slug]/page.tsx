@@ -1,3 +1,4 @@
+import {faqLd, ldScript, organizationLd, websiteLd, webPageLd} from '@/lib/seo';
 import type {Metadata} from 'next';
 
 import Link from 'next/link';
@@ -8,7 +9,7 @@ import {programs,typeLabel,typePath,directionName,directionPath,hourLabel} from 
 
 import {abs} from '@/lib/site';
 
-import {pageSeo,programSeoTitle} from '@/lib/page-seo';
+import {pageSeo,programSeoTitle,programDescription} from '@/lib/page-seo';
 
 import {collections} from '@/lib/collections';
 
@@ -25,7 +26,8 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 
  const {slug}=await params,p=programs.find(p=>p.slug===slug);if(!p)return {};
 
- return pageSeo(programSeoTitle(p.title,p.type,p.slug),`«${p.title}». ${typeLabel(p.type)}, ${hourLabel(p.hours)}. ${p.description}`,`/programmy/${slug}`);
+ const title=programSeoTitle(p.title,p.type,p.slug);
+ return pageSeo(title,programDescription(p.title,typeLabel(p.type),hourLabel(p.hours),p.description,title),`/programmy/${slug}`);
 
 }
 
@@ -33,7 +35,8 @@ export default async function ProgramPage({params}:{params:Promise<{slug:string}
 
  const{slug}=await params,p=programs.find(p=>p.slug===slug);if(!p)notFound();
 
- const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
+ const path=`/programmy/${slug}`;
+ const breadcrumbs={'@id':abs(path)+'#breadcrumb','@type':'BreadcrumbList',itemListElement:[
 
  {'@type':'ListItem',position:1,name:'Главная',item:abs('/')},
 
@@ -44,7 +47,13 @@ export default async function ProgramPage({params}:{params:Promise<{slug:string}
 
  return <div className="ped-program-page">
 
- <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbs).replace(/</g,'\\u003c')}}/>
+ <script type="application/ld+json" dangerouslySetInnerHTML={ldScript([
+   organizationLd(),websiteLd(),breadcrumbs,
+   {...webPageLd({path,name:p.title,description:p.description}),mainEntity:{'@id':abs(path)+'#course'}},
+   {'@type':'Course','@id':abs(path)+'#course',url:abs(path),name:p.title,description:p.description,
+     inLanguage:'ru-RU',educationalLevel:typeLabel(p.type),teaches:p.topics,educationalCredentialAwarded:p.document},
+   ...(p.faq.length?[faqLd(p.faq.map(({question,answer})=>({q:question,a:answer})),path)]:[])
+ ])}/>
 
  <ProgramHero program={p} />
 

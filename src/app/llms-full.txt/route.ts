@@ -1,3 +1,4 @@
+import {programs} from '@/lib/catalog';
 import { abs, isSiteMode, site } from '@/lib/site';
 import { getAllPosts } from '@/lib/posts';
 import { getAllServices, priceLabel } from '@/lib/services';
@@ -34,6 +35,11 @@ export function GET() {
   lines.push(site.tagline);
   lines.push('');
 
+  lines.push('## Программы обучения','');
+  for(const [path,name] of [['/programmy','Каталог программ'],['/povyshenie-kvalifikacii','Повышение квалификации'],['/perepodgotovka','Профессиональная переподготовка'],['/kontakty','Контакты']]){
+    lines.push(`- [${name}](${abs(path)})`);
+  }
+  lines.push('');
   if (isSiteMode) {
     for (const s of getAllServices()) {
       lines.push(`## Услуга: ${s.h1}`);
@@ -48,6 +54,9 @@ export function GET() {
     }
   }
 
+  for(const course of programs){
+    lines.push(`## ${course.title}`, '', abs(`/programmy/${course.slug}`), course.description,'');
+  }
   for (const p of getAllPosts()) {
     lines.push(`## ${p.h1}`);
     lines.push('');
