@@ -30,12 +30,16 @@ jobs:
           mkdir "$RUNNER_TEMP/site-check"
           tar -xzf "$RUNNER_TEMP/site.tgz" -C "$RUNNER_TEMP/site-check"
           cd "$RUNNER_TEMP/site-check"
+          python3 -m py_compile "$GITHUB_WORKSPACE/ops/activate-service.py"
+          bash -n "$GITHUB_WORKSPACE/ops/deploy-service.sh"
           npm ci --no-audit --no-fund
           npm run build
           grep -Fq 'data-consent-counter="live"' .next/server/app/index.html
           grep -Fq 'id="analitika"' .next/server/app/politika.html
+          test -s .next/BUILD_ID
+          tar --exclude=.next/cache -czf "$RUNNER_TEMP/build.tgz" .next
           echo "$GITHUB_SHA" > "$RUNNER_TEMP/checked-revision"
-      - name: Upload by SFTP, build on the VPS and activate systemd
+      - name: Upload by SFTP and activate the prebuilt site
         env:
           SFTP_ENV: ${{ secrets.SFTP_ENV }}
           SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}

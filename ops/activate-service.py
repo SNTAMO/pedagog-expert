@@ -63,6 +63,7 @@ def main():
 
     work = STATE / job
     stage = work / "stage"
+    compiled = work / "compiled"
     backup = work / "backup"
     state_file = STATE / "current.json"
     previous = json.loads(state_file.read_text()) if state_file.exists() else {}
@@ -71,7 +72,10 @@ def main():
         print("The requested revision is already running.")
         shutil.rmtree(work)
         return
+    if os.environ.get("PEDAGOG_CHECKED_REVISION") != revision:
+        raise RuntimeError("The runner did not validate this revision")
     stage.mkdir()
+    compiled.mkdir()
     backup.mkdir()
     with tarfile.open(work / "site.tgz") as bundle:
         for member in bundle:
@@ -84,6 +88,23 @@ def main():
             with bundle.extractfile(member) as reader, target.open("xb") as output:
                 shutil.copyfileobj(reader, output)
             target.chmod(0o644)
+
+    with tarfile.open(work / "build.tgz") as bundle:
+        for member in bundle:
+            name = Path(member.name)
+            if not name.parts or name.parts[0] != ".next" or ".." in name.parts or member.name.startswith("/"):
+                raise ValueError("Invalid entry in compiled package")
+            if member.isdir():
+                continue
+            if not member.isreg():
+                raise ValueError("Invalid entry in compiled package")
+            target = compiled / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with bundle.extractfile(member) as reader, target.open("xb") as output:
+                shutil.copyfileobj(reader, output)
+            target.chmod(0o644)
+    if not (compiled / ".next/BUILD_ID").is_file():
+        raise RuntimeError("The compiled package is missing .next/BUILD_ID")
 
     if not (stage / "package.json").is_file():
         raise RuntimeError("The archive must have package.json at the root")
@@ -120,14 +141,13 @@ def main():
             else:
                 dest.unlink(missing_ok=True)
             touched.append(name)
-        env = {**os.environ, **OPTIONS, "NEXT_TELEMETRY_DISABLED": "1", "npm_config_include": "dev"}
-        subprocess.run(["npm", "ci"], env=env, stdin=subprocess.DEVNULL, check=True)
+        env = {**os.environ, **OPTIONS, "NEXT_TELEMETRY_DISABLED": "1"}
+        subprocess.run(["npm", "ci", "--omit=dev", "--no-audit", "--no-fund"], env=env, stdin=subprocess.DEVNULL, check=True)
         print("npm ci completed.")
-        env["PEDAGOG_PRECHECKED"] = "1" if os.environ.get("PEDAGOG_CHECKED_REVISION") == revision else "0"
-        subprocess.run(["npm", "run", "build"], env=env, stdin=subprocess.DEVNULL, check=True)
+        (compiled / ".next").rename(site_file(".next"))
         if not (ROOT / ".next/BUILD_ID").is_file():
             raise RuntimeError("Build is missing .next/BUILD_ID")
-        print("npm run build completed.")
+        print("prebuilt Next.js build installed.")
         action = "restart" if was_active else "start"
         service_attempted = True
         control(action)
@@ -158,7 +178,9 @@ def main():
     # Only private temporary files created by this successful invocation are removed.
     shutil.rmtree(stage)
     shutil.rmtree(backup)
+    compiled.rmdir()
     (work / "site.tgz").unlink()
+    (work / "build.tgz").unlink()
     (work / "activate.py").unlink()
     work.rmdir()
 
