@@ -13,7 +13,7 @@ function titleSize(title: string) {
   return styles.short;
 }
 
-// Keep the full official title in a single H1. Some titles have a second
+// Use the editorial heading when available. Some titles have a second
 // sentence or a lengthy qualifier that can sit below the subject.
 function titleParts(title: string) {
   if (title.length > 100) {
@@ -33,7 +33,7 @@ function topicLabel(n: number) {
 export default function ProgramHero({ program: p }: { program: Program }) {
   const hours = hourLabel(p.hours);
   const topics = p.topics.filter(topic => !/состав дисциплин.*уточня[ею]тся/i.test(topic));
-  const [subject, detail] = titleParts(p.title);
+  const [subject, detail] = titleParts(p.heading ?? p.title);
   const longestWord = Math.max(...subject.split(/[\s-]+/).map(word => word.length));
   const sizing = { '--word-length': longestWord } as CSSProperties;
   const [credential, ...qualification] = p.document.split(' ');
