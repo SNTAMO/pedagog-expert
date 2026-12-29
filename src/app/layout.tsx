@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           К содержанию
         </a>
-        <SiteHeader />
+        <SiteHeader phone={site.org.phone} />
         <main id="main" tabIndex={-1} className="flex-1">
           {children}
         </main>

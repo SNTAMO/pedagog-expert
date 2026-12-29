@@ -41,6 +41,8 @@ button:disabled{cursor:default;opacity:.45}
 .ped-header nav a[aria-current]{color:var(--accent);border-color:var(--accent)}
 .ped-header nav a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
 .ped-menu-toggle{display:none}
+.ped-header-phone{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;white-space:nowrap;font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.ped-header-phone:hover,.ped-header-phone:focus-visible{color:var(--accent-hover);text-decoration:underline;text-underline-offset:5px}
 .ped-hero{padding:48px 0 50px;background:var(--ped-paper)}
 .ped-hero h1 span{display:inline-block;max-width:100%}
 .ped-hero-grid{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;gap:60px}
@@ -238,6 +240,7 @@ button:disabled{cursor:default;opacity:.45}
 .ped-document,.ped-info-card{max-width:100%}
 @media(max-width:1050px){
  .ped-header-row{gap:24px}.ped-header nav{gap:18px;font-size:13px}.ped-brand{font-size:24px}
+ .ped-header-phone{font-size:16px}
  .ped-hero-grid,.ped-program-hero{gap:34px}.ped-hero h1{font-size:clamp(38px,5.25vw,46px)}
  .ped-type-card{padding:26px;gap:18px}.ped-type-card h2{font-size:24px}
  .ped-filters{align-items:stretch;flex-direction:column}.ped-direction-filter{max-width:none}
@@ -250,14 +253,20 @@ button:disabled{cursor:default;opacity:.45}
  .ped-hero-options .ped-icon{width:22px;height:22px;padding:6px}
  .ped-hero-grid>.ped-photo{aspect-ratio:0.84}
 }
+@media(max-width:960px){
+ .ped-header-row{min-height:82px;flex-wrap:wrap;column-gap:22px;row-gap:0}
+ .ped-header-phone{margin-left:auto}
+ .ped-header .ped-menu-toggle{display:inline-flex;order:1;width:auto;min-height:44px;padding:10px 12px;font-size:14px;gap:7px}
+ .ped-header nav{display:none;order:2;flex-direction:column;align-items:stretch;gap:0;width:100%;margin:0;padding:5px 0 18px;font-size:16px}
+ .ped-header nav.is-open{display:flex}.ped-header nav a{width:100%;min-height:48px;padding:14px 8px}
+}
 @media(max-width:700px){
  html{scroll-padding-top:16px}
  .ped-container{width:calc(100% - 40px)}
- .ped-header-row{min-height:86px;flex-wrap:wrap;gap:12px;justify-content:space-between;position:relative}
- .ped-brand{font-size:22px;letter-spacing:-.045em}
- .ped-menu-toggle{display:inline-flex;padding:10px 12px;min-height:44px;font-size:14px;gap:7px}
- .ped-header nav{display:none;flex-direction:column;align-items:stretch;gap:0;width:100%;margin:0;padding:5px 0 18px;font-size:16px}
- .ped-header nav.is-open{display:flex}.ped-header nav a{width:100%;min-height:48px;padding:14px 8px}
+ .ped-header-row{justify-content:space-between;column-gap:6px;padding-top:10px}
+ .ped-brand{font-size:21px;letter-spacing:-.045em}
+ .ped-header-phone{order:3;width:100%;margin:9px 0 0;border-top:1px solid var(--ped-line);color:var(--accent)}
+ .ped-header nav.is-open{margin-top:10px;padding-bottom:0}
  .ped-container h1{font-size:36px;line-height:1.14;letter-spacing:-.035em;text-wrap:initial}
  .ped-container h2{font-size:29px;line-height:1.2}
  .ped-container h3{font-size:23px}
@@ -366,7 +375,7 @@ button:disabled{cursor:default;opacity:.45}
 @media(max-width:700px){.ped-comparison>div{grid-template-columns:1fr;gap:6px}.ped-comparison>div:first-child{display:none}.ped-comparison>div>span:first-child{font-weight:600}}
 
 .ped-reading{max-width:900px}.ped-reading h2{margin:36px 0 20px}.ped-reading>p{line-height:1.75;margin-block:20px}.ped-reading dl{display:grid;gap:12px;margin:32px 0}.ped-reading dt{font-size:14px;color:var(--muted)}.ped-reading dd{font-size:24px;margin-bottom:18px}.ped-note{padding:24px;border-radius:8px;background:var(--surface-sunk);line-height:1.7;margin-top:25px}
-@media(max-width:700px){.ped-menu-toggle{width:auto}.ped-header-row{min-height:82px}.ped-brand{font-size:21px}}
+@media(max-width:359px){.ped-header .ped-menu-toggle{padding-inline:8px;gap:5px}.ped-header .ped-brand{font-size:19px}}
 
 /* Crawlable subject navigation; same restrained visual vocabulary. */
 .ped-catalog-navigation{margin:8px 0 28px;border-block:1px solid var(--ped-line)}

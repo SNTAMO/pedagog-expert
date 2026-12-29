@@ -39,12 +39,24 @@ check_noindex_page() {
 }
 for page in / /politika /programmy /programmy/pp-vospitatel-doshkolnogo-uchrezhdeniya /blog; do
   check_noindex_page "$page"
+  node - "$tmp/body" "$page" <<'NODE'
+const fs = require('node:fs');
+const phone = require('./data/site.json').org.phone;
+const html = fs.readFileSync(process.argv[2], 'utf8');
+const header = html.match(/<header\b[^>]*class="ped-header"[^>]*>([\s\S]*?)<\/header>/)?.[1] || '';
+const link = header.match(/<a\b[^>]*class="ped-header-phone"[^>]*>([\s\S]*?)<\/a>/);
+if (!phone || !link || !link[0].includes('href="tel:' + phone.replace(/[^+\d]/g, '') + '"')
+    || link[1].replace(/<[^>]*>/g, '').trim() !== phone) {
+  throw new Error('Missing or incorrect header phone on ' + process.argv[3]);
+}
+NODE
   if [[ "$page" == /politika ]]; then
     if grep -Fq 'data-course-quiz="launch"' "$tmp/body"; then echo "Unexpected quiz on $page"; exit 1; fi
   else
     grep -Fq 'data-course-quiz="launch"' "$tmp/body" || { echo "Missing quiz launcher on $page"; exit 1; }
   fi
 done
+echo 'Verified header phone text and tel link on all five main routes.'
 blog_listing=$(cat "$tmp/body")
 expect_status /deployment-revision.txt 200
 [[ "$(cat "$tmp/body")" == "$revision" ]] || { echo 'The domain is serving a different revision'; exit 1; }
