@@ -5,7 +5,26 @@ revision=${2:?revision}
 [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
 tmp=$(mktemp -d)
 trap 'rm -f "$tmp/headers" "$tmp/body"; rmdir "$tmp"' EXIT
-get() { curl --compressed --silent --show-error --connect-timeout 8 --max-time 35 --dump-header "$tmp/headers" --output "$tmp/body" --write-out '%{http_code}' "$url$1"; }
+# A stalled response must not discard all previously verified pages.
+# Keep all content, status and noindex assertions strict.
+get() {
+  local path=$1 attempt status
+  local -a protocol=()
+  for attempt in 1 2 3 4; do
+    if status=$(curl "${protocol[@]}" --compressed --silent --show-error \
+      --connect-timeout 8 --max-time 35 --speed-limit 1 --speed-time 12 \
+      --dump-header "$tmp/headers" --output "$tmp/body" --write-out '%{http_code}' "$url$path"); then
+      printf '%s' "$status"
+      return 0
+    fi
+    if (( attempt < 4 )); then
+      echo "Transfer interrupted for $path, retrying this URL ($attempt/3)." >&2
+      protocol=(--http1.1)
+      sleep 1
+    fi
+  done
+  return 1
+}
 expect_status() {
   local actual
   actual=$(get "$1") || { echo "Connection failed for $1"; return 1; }
@@ -27,6 +46,12 @@ for page in / /politika /programmy /programmy/pp-vospitatel-doshkolnogo-uchrezhd
   fi
 done
 blog_listing=$(cat "$tmp/body")
+expect_status /deployment-revision.txt 200
+[[ "$(cat "$tmp/body")" == "$revision" ]] || { echo 'The domain is serving a different revision'; exit 1; }
+echo 'Verified deployed revision, noindex headers and meta on all five main routes.'
+expect_status /images/quiz-shield.svg 200
+cmp -s "$tmp/body" public/images/quiz-shield.svg || { echo 'Quiz illustration mismatch'; exit 1; }
+echo 'Verified quiz launcher on home, catalog, course and blog, privacy exclusion and SVG.'
 while read -r digest filename; do
   slug=${filename##*/}
   slug=${slug%.mdx}
@@ -60,15 +85,10 @@ for image in /images/activity-rectangles-704.webp /images/activity-rectangles-di
   expect_status "$image" 200
   cmp -s "$tmp/body" "public$image" || { echo "Image mismatch: $image"; exit 1; }
 done
-expect_status /images/quiz-shield.svg 200
-cmp -s "$tmp/body" public/images/quiz-shield.svg || { echo 'Quiz illustration mismatch'; exit 1; }
-echo 'Verified quiz launcher on home, catalog, course and blog, privacy exclusion and SVG.'
 verification=/yandex_3a83d798aeba4f8c.html
 expect_status "$verification" 200
 cmp -s "$tmp/body" "public$verification" || { echo "Yandex verification file mismatch"; exit 1; }
 echo "Verified $verification: HTTP 200 and exact file match."
-expect_status /deployment-revision.txt 200
-[[ "$(cat "$tmp/body")" == "$revision" ]] || { echo 'The domain is serving a different revision'; exit 1; }
 expect_status /robots.txt 200
 grep -Eq '^Disallow:[[:space:]]*/[[:space:]]*$' "$tmp/body"
 expect_status /api/lead 503
