@@ -1,0 +1,31 @@
+name: Check the updated homepage design on mobile
+on:
+  push:
+    branches: [audit/home-notebook-d45d782]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    env:
+      RELEASE: 'd45d78267bc277e60c303d4d8329bedbd44794da'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser tooling from lockfile
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the live homepage, its links and noindex without sending leads
+        run: node ops/check-home-mobile.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-mobile
+          path: mobile-results/
+          if-no-files-found: error
+          retention-days: 5
