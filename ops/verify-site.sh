@@ -36,6 +36,18 @@ while read -r digest filename; do
     cmp -s "$tmp/body" "public$image" || { echo "Image mismatch: $image"; exit 1; }
     echo "Verified $image: HTTP 200 and exact file match."
   fi
+  if [[ "$slug" == "kak-vybrat-kursy-povysheniya-kvalifikatsii-pedagogu" ]]; then
+    for suffix in 1440.webp 960.webp 640.webp 1-diagram.svg 2-diagram.svg; do
+      image="/images/editorial/$slug-$suffix"
+      grep -Fq "$image" "$tmp/body" || { echo "Missing $image at $article"; exit 1; }
+    done
+    for suffix in 1440.webp 960.webp 640.webp 1-diagram.svg 2-diagram.svg; do
+      image="/images/editorial/$slug-$suffix"
+      expect_status "$image" 200
+      cmp -s "$tmp/body" "public$image" || { echo "Image mismatch: $image"; exit 1; }
+      echo "Verified $image: HTTP 200 and exact file match."
+    done
+  fi
   expect_status "/preview/blog/$slug" 404
   echo "Verified $article: HTTP 200, linked in the blog, noindex header and meta."
 done < ops/approved-articles.sha256

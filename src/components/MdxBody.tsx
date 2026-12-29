@@ -1,4 +1,6 @@
 const diagramSize:Record<string,{width:number;height:number}>={
+  '/images/editorial/kak-vybrat-kursy-povysheniya-kvalifikatsii-pedagogu-1-diagram.svg':{width:600,height:701},
+  '/images/editorial/kak-vybrat-kursy-povysheniya-kvalifikatsii-pedagogu-2-diagram.svg':{width:600,height:669},
   '/images/ppk-school-diagram.svg':{width:468,height:699},
   '/images/activity-rectangles-diagram.webp':{width:1408,height:840}
 };
