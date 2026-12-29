@@ -43,65 +43,52 @@ button:disabled{cursor:default;opacity:.45}
 .ped-menu-toggle{display:none}
 .ped-header-phone{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;white-space:nowrap;font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
 .ped-header-phone:hover,.ped-header-phone:focus-visible{color:var(--accent-hover);text-decoration:underline;text-underline-offset:5px}
-/* Home only. The header and the introduction share one blue backdrop. */
+/* The header and the introduction share the course pages' paper and ink. */
 .ped-header:has(+ main .ped-hero),.ped-hero{
- margin-inline:6px;background:#496de2;color:#fff;--focus:#ffea89
+ margin-inline:6px;background:#e5ebfa;color:var(--ped-ink);
+ --ped-pen:#24468c;--ped-line:#c3d3ee
 }
-.ped-header:has(+ main .ped-hero){
- margin-top:6px;border:0;border-radius:32px 32px 0 0;
- --ped-line:#ffffff47;--accent:#fff;--accent-hover:#fff
+.ped-header:has(+ main .ped-hero){margin-top:6px;border:0;border-radius:32px 32px 0 0}
+.ped-header:has(+ main .ped-hero) .ped-menu-toggle{border-radius:8px;border-color:var(--ped-line)}
+.ped-header:has(+ main .ped-hero) .ped-header-phone{color:var(--ped-ink)}
+.ped-header:has(+ main .ped-hero) .ped-header-phone .ped-icon{color:inherit}
+.ped-hero{
+ border-radius:0 0 32px 32px;text-align:center;overflow:clip;
+ padding:clamp(36px,3.2vw,60px) 0 clamp(44px,4.5vw,76px)
 }
-.ped-header:has(+ main .ped-hero) :is(.ped-brand,.ped-header-phone){color:#fff}
-.ped-header:has(+ main .ped-hero) .ped-brand::after{background:#ffdc66}
-.ped-header:has(+ main .ped-hero) .ped-menu-toggle{
- border:1px solid #ffffff80;background:transparent;border-radius:50px;color:#fff
-}
-.ped-header:has(+ main .ped-hero) .ped-menu-toggle:hover{background:#ffffff1a}
-.ped-hero{border-radius:0 0 32px 32px;text-align:center;padding:clamp(48px,5vw,84px) 0 clamp(44px,4.5vw,76px)}
 .ped-hero-title{position:relative;margin-inline:auto;width:fit-content}
 .ped-hero .ped-hero-title h1{
  color:inherit;font-weight:600;font-size:clamp(52px,5.8vw,88px);letter-spacing:-.055em;line-height:1.01
 }
-.ped-hero-title::before,.ped-hero-title::after,.ped-hero-flower{
+.ped-hero-title::before,.ped-hero-title::after{
  content:"";position:absolute;pointer-events:none;background:center / contain no-repeat;
- filter:drop-shadow(0 8px 8px #19277729)
+ top:50%;transform:translateY(-50%);width:min(29.5vw,455px);aspect-ratio:420/250
 }
-.ped-hero-title::before{
- right:calc(100% + clamp(60px,8.5vw,145px));bottom:-6%;width:clamp(78px,8vw,118px);aspect-ratio:1;
- background-image:url(/images/home-apple.svg);transform:rotate(-14deg)
-}
-.ped-hero-title::after{
- left:calc(100% + clamp(70px,10vw,165px));top:25%;width:clamp(84px,9vw,140px);aspect-ratio:1;
- background-image:url(/images/home-pencil.svg)
-}
-.ped-hero-flower{
- left:calc(100% + 2vw);top:-28%;width:clamp(50px,5.4vw,80px);aspect-ratio:1;
- background-image:url(/images/home-flower.svg);transform:rotate(15deg)
-}
+.ped-hero-title::before{right:101%;background-image:url(/images/home-geometry.svg)}
+.ped-hero-title::after{left:101%;background-image:url(/images/home-book.svg)}
 .ped-hero-facts{
- display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:start;
- max-width:1030px;margin:clamp(48px,5vw,80px) auto 0;padding:0;list-style:none
+ display:grid;grid-template-columns:repeat(4,1fr);
+ max-width:1060px;margin:clamp(45px,4.8vw,76px) auto 0;padding:0;list-style:none
 }
-.ped-hero-facts li{font-size:16px;line-height:1.36;text-wrap:balance}
-.ped-hero-facts strong{display:block;margin-bottom:9px;font-size:clamp(24px,2vw,30px);line-height:1.12;letter-spacing:-.025em}
-.ped-hero-actions,.ped-hero-options{display:flex;align-items:center;justify-content:center;gap:8px}
+.ped-hero-facts li{padding-inline:10px;font-size:clamp(15px,1.2vw,17px);line-height:1.33;text-wrap:balance}
+.ped-hero-facts li+li{border-left:1px solid var(--ped-line)}
+.ped-hero-facts strong{
+ display:block;margin-bottom:9px;font-size:clamp(24px,2vw,30px);line-height:1.12;
+ color:var(--ped-pen);letter-spacing:-.025em
+}
+.ped-hero-actions,.ped-hero-options{display:flex;align-items:center;justify-content:center;gap:16px}
 .ped-hero-actions{margin-top:clamp(42px,4vw,64px)}
 .ped-hero-options a,.ped-hero-actions .ped-button[data-inquiry-trigger]{
- display:flex;gap:10px;align-items:center;justify-content:center;min-height:58px;width:auto;max-width:none;
- border:0;border-radius:80px;padding:13px 24px;margin:0;line-height:1.25;font-size:17px;font-weight:600;
- letter-spacing:-.018em;text-decoration:none;transition:background-color .18s,transform .18s
+ display:flex;gap:10px;align-items:center;justify-content:center;min-height:56px;width:auto;max-width:none;
+ border:0;border-radius:8px;padding:13px clamp(16px,1.7vw,24px);margin:0;
+ line-height:1.25;font-size:clamp(16px,1.25vw,18px);font-weight:600;
+ letter-spacing:-.018em;text-decoration:none;transition:background-color .18s,box-shadow .18s
 }
-.ped-hero-options a{background:white;color:#12182b}
-.ped-hero-options a:hover{background:#eef2ff}
-.ped-hero-options a span{font-size:15px;font-weight:500;color:#52607a}
-.ped-hero-options .ped-icon{color:#3f63df}
-.ped-hero-options a:last-child .ped-icon{color:#ce4a24}
-.ped-hero-actions .ped-button[data-inquiry-trigger]{background:#10121b;color:white}
-.ped-hero-actions .ped-button[data-inquiry-trigger]:hover{background:#232942}
-.ped-hero-note{margin:18px auto 0;font-size:16px;line-height:1.4;text-wrap:balance}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- .ped-hero-options a:hover,.ped-hero-actions button:hover{transform:translateY(-3px)}
-}
+.ped-hero-options a{background:white;color:var(--ped-ink)}
+.ped-hero-options a:is(:hover,:focus-visible){box-shadow:inset 0 0 0 1px var(--ped-pen);color:var(--ped-pen)}
+.ped-hero-options a span{font-size:16px;font-weight:500;color:#52607a}
+.ped-hero-options .ped-icon{color:var(--ped-pen)}
+.ped-hero-note{margin:18px auto 0;font-size:17px;line-height:1.4;text-wrap:balance}
 /* Keep the first visit's consent panel clear of all three actions. */
 #home-cookie-slot #analytics-choice{
  position:relative;inset:auto;max-height:none;width:100%;margin:20px auto 0;box-shadow:none
@@ -115,12 +102,11 @@ button:disabled{cursor:default;opacity:.45}
  #home-cookie-slot #analytics-choice>a{min-height:32px}
 }
 @media(max-width:960px){
- .ped-hero-title::before{right:calc(100% + 4vw)}
- .ped-hero-title::after{left:calc(100% + 5vw)}
- .ped-hero-flower{left:98%;top:-37%}
- .ped-hero-facts{max-width:620px;grid-template-columns:repeat(2,1fr);gap:28px 20px}
+ .ped-hero-title::before,.ped-hero-title::after{width:25vw}
+ .ped-hero-facts{max-width:620px;grid-template-columns:repeat(2,1fr);row-gap:28px}
+ .ped-hero-facts li:nth-child(odd){border:0}
  .ped-hero-actions{max-width:460px;margin-inline:auto}
- .ped-hero-actions,.ped-hero-options{flex-direction:column;width:100%}
+ .ped-hero-actions,.ped-hero-options{flex-direction:column;width:100%;gap:10px}
  .ped-hero-options a,.ped-hero-actions .ped-button[data-inquiry-trigger]{width:100%;min-height:54px}
  .ped-hero-note{max-width:450px}
 }
@@ -130,13 +116,13 @@ button:disabled{cursor:default;opacity:.45}
  .ped-header:has(+ main .ped-hero) .ped-container,.ped-hero .ped-container{width:calc(100% - 32px)}
  .ped-hero{padding:36px 0 32px;border-radius:0 0 22px 22px}
  .ped-hero .ped-hero-title h1{font-size:clamp(29px,9.1vw,52px);line-height:1.04}
- .ped-hero-title::before{width:11.5vw;right:calc(100% + 1.4vw);bottom:-10%}
- .ped-hero-title::after{width:12vw;left:calc(100% + 1.1vw);top:48%}
- .ped-hero-flower{width:9vw;left:96%;top:-49%}
- .ped-hero-facts{margin-top:36px;gap:22px 12px;max-width:470px}
+ .ped-hero-title::before,.ped-hero-title::after{width:18vw}
+ .ped-hero-facts{margin-top:36px;row-gap:22px;max-width:470px}
+ .ped-hero-facts li:nth-child(odd){padding:0 7px 0 0}
+ .ped-hero-facts li:nth-child(even){padding:0 0 0 7px}
  .ped-hero-facts li{font-size:clamp(13px,3.55vw,15px);line-height:1.32}
  .ped-hero-facts strong{font-size:clamp(19px,5.45vw,24px);margin-bottom:5px}
- .ped-hero-actions{margin-top:30px;gap:8px}
+ .ped-hero-actions{margin-top:30px}
  .ped-hero-options a,.ped-hero-actions .ped-button[data-inquiry-trigger]{padding:12px 16px;min-height:50px;gap:8px;font-size:clamp(14px,4.1vw,17px)}
  .ped-hero-options a span{font-size:14px}
  .ped-hero-note{font-size:14px;margin-top:14px;max-width:350px}

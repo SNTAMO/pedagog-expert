@@ -18,7 +18,6 @@ export default function Home(){return <>
    <div className="ped-container">
      <div className="ped-hero-title">
        <h1 id="home-title">{`${programs.length} ${noun}`} <br/>для педагогов</h1>
-       <span className="ped-hero-flower" aria-hidden="true" />
      </div>
      <ul className="ped-hero-facts" aria-label="Преимущества обучения">
        <li><strong>«Сколково»</strong>Есть программы университета с разрешением фонда</li>
