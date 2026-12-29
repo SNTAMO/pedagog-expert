@@ -1,0 +1,31 @@
+name: Check sports program pages on mobile
+on:
+  push:
+    branches: [audit/sports-mobile-d110326]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'SNTAMO/pedagog-expert'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    env:
+      RELEASE: 'd11032681fb85a339894229943efd0f3c8855129'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser tooling from lockfile
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check the 15 published pages in mobile Chrome without sending leads
+        run: node ops/check-sports-mobile.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sports-mobile
+          path: mobile-results/
+          if-no-files-found: error
+          retention-days: 5
