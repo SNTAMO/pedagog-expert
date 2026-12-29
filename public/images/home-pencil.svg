@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 152" fill="none">
+ <defs>
+  <linearGradient id="rubber" x2="1" y2=".08"><stop stop-color="#ea417b"/><stop offset=".26" stop-color="#ffafc0"/><stop offset=".51" stop-color="#ff7293"/><stop offset=".88" stop-color="#f23763"/><stop offset="1" stop-color="#bf2354"/></linearGradient>
+  <linearGradient id="metal"><stop stop-color="#8595cf"/><stop offset=".22" stop-color="#fff"/><stop offset=".43" stop-color="#cadbfc"/><stop offset=".69" stop-color="#7588ba"/><stop offset=".86" stop-color="#d2e4ff"/><stop offset="1" stop-color="#8f9ed3"/></linearGradient>
+  <linearGradient id="wood"><stop stop-color="#ee9958"/><stop offset=".21" stop-color="#ffdea1"/><stop offset=".38" stop-color="#fff1c8"/><stop offset=".72" stop-color="#f9bb72"/><stop offset="1" stop-color="#d0713d"/></linearGradient>
+  <linearGradient id="body"><stop stop-color="#ffb000"/><stop offset=".23" stop-color="#fff45d"/><stop offset=".38" stop-color="#ffe72c"/><stop offset=".61" stop-color="#ffbf01"/><stop offset=".78" stop-color="#ff9500"/><stop offset="1" stop-color="#e26a08"/></linearGradient>
+  <linearGradient id="lead"><stop stop-color="#26326d"/><stop offset=".36" stop-color="#58659b"/><stop offset=".72" stop-color="#14193c"/><stop offset="1" stop-color="#15142a"/></linearGradient>
+ </defs>
+ <g transform="rotate(39 76 76)">
+  <rect x="57" y="-4" width="38" height="40" rx="12" fill="url(#rubber)"/>
+  <path d="M64 10q0-8 8-9" stroke="#ffebed" stroke-width="4" stroke-linecap="round" opacity=".72"/>
+  <path d="m57 112 17 43q2 4 4 0l17-43-4-15H61Z" fill="url(#wood)"/>
+  <path d="m69 142 5 13q2 4 4 0l5-13q-6-6-14 0" fill="url(#lead)"/>
+  <path d="M57 24h38v88q-5-10-11-1-9-11-18 0-5-8-9 1Z" fill="url(#body)"/>
+  <path d="M66 30v79" stroke="#fff899" stroke-width="2.4" stroke-linecap="round" opacity=".86"/>
+  <path d="M84 30v80L94 98V30" fill="#ec7800" opacity=".36"/>
+  <rect x="55.5" y="18" width="41" height="21" rx="4" fill="url(#metal)"/>
+  <path d="M57 23h38m-38 10h38" stroke="#50619c" stroke-width="2" opacity=".55"/>
+  <path d="M57 25h38m-38 10h38" stroke="#fff" stroke-width="1.2" opacity=".8"/>
+ </g>
+</svg>

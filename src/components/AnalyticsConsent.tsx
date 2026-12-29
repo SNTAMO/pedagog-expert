@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import { startMeter, type MeterConfig } from '@/lib/metrika';
@@ -29,6 +29,12 @@ export default function AnalyticsConsent({ mode, counter, domain, phone, email, 
   const settings = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
   const meter = useRef<ReturnType<typeof startMeter>>(undefined);
+  const [homeSlot, setHomeSlot] = useState<HTMLElement | null>(null);
+
+  // On client-side navigation the destination page is not in the DOM until commit.
+  useLayoutEffect(() => {
+    setHomeSlot(pathname === '/' ? document.getElementById('home-cookie-slot') : null);
+  }, [pathname]);
 
   useEffect(() => {
     function refresh() { setChoice(readChoice(key)); }
@@ -95,7 +101,7 @@ export default function AnalyticsConsent({ mode, counter, domain, phone, email, 
   if (choice === undefined) return null;
   const visible = open || (choice === null && !dismissed && !['/politika', '/soglasie'].includes(pathname));
 
-  const slot = !open && pathname === '/' ? document.getElementById('home-cookie-slot') : null;
+  const slot = !open && pathname === '/' ? homeSlot : null;
 
   return <>
     <button className={styles.settings} type="button" ref={settings} aria-expanded={visible}

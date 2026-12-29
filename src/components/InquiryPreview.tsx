@@ -196,7 +196,9 @@ export default function InquiryPreview({ request, phone, email, subject, heading
     function measure() {
       const rect = trigger?.getBoundingClientRect();
       const onScreen = rect && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight - 94;
-      setVisibleBar(!onScreen && section.getBoundingClientRect().top > window.innerHeight - 94);
+      // A short screen can put the home CTA below the fold. Let visitors reach both catalog links first.
+      const showFallback = request.kind === 'home' && rect ? rect.bottom <= 0 : !onScreen;
+      setVisibleBar(showFallback && section.getBoundingClientRect().top > window.innerHeight - 94);
     }
     const observer = new IntersectionObserver(measure, {rootMargin: '0px 0px -94px 0px'});
     observer.observe(section);
@@ -207,7 +209,7 @@ export default function InquiryPreview({ request, phone, email, subject, heading
       observer.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, []);
+  }, [request.kind]);
 
   return (
     <>
