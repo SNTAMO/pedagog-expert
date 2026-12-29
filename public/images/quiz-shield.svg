@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 214" fill="none">
+ <defs>
+  <path id="s" d="M107 15Q115 9 124 15C146 28 165 33 186 37Q196 39 196 50L195 83C194 137 166 168 124 191Q116 196 107 191C63 168 37 135 36 83L35 50Q35 39 46 37C68 33 86 28 107 15Z"/>
+  <linearGradient id="edge" x1="0" y1="0" x2=".2" y2="1">
+   <stop stop-color="#aacbfc"/><stop offset=".13" stop-color="#f5fcff"/><stop offset=".22" stop-color="#7faffb"/><stop offset=".27" stop-color="#376ee5"/><stop offset=".42" stop-color="#173fba"/><stop offset=".63" stop-color="#548afc"/><stop offset=".82" stop-color="#06217e"/><stop offset=".95" stop-color="#366ce3"/><stop offset="1" stop-color="#04186b"/>
+  </linearGradient>
+  <linearGradient id="rim" x1=".15" y1="0" x2=".81" y2="1">
+   <stop stop-color="#fff"/><stop offset=".22" stop-color="#a4e0ff"/><stop offset=".4" stop-color="#548aff"/><stop offset=".59" stop-color="#2049c7"/><stop offset=".8" stop-color="#4676ef"/><stop offset="1" stop-color="#0029b6"/>
+  </linearGradient>
+  <linearGradient id="pearl" x1=".96" y1=".82" x2="0" y2=".1">
+   <stop stop-color="#e1edff"/><stop offset=".2" stop-color="#548bf7"/><stop offset=".33" stop-color="#2543af"/><stop offset=".51" stop-color="#a7d4ff"/><stop offset=".7" stop-color="#fff"/><stop offset=".87" stop-color="#81acfa"/><stop offset="1" stop-color="#fff"/>
+  </linearGradient>
+  <linearGradient id="lip" x1=".3" y1="0" x2=".6" y2="1">
+   <stop stop-color="#194dd7"/><stop offset=".4" stop-color="#4896ff"/><stop offset=".83" stop-color="#aacaff"/><stop offset="1" stop-color="#effcff"/>
+  </linearGradient>
+  <radialGradient id="cobalt" cx=".16" cy=".03" r="1.08">
+   <stop stop-color="#9cefff"/><stop offset=".23" stop-color="#51afff"/><stop offset=".49" stop-color="#236afa"/><stop offset=".78" stop-color="#0e45e7"/><stop offset=".94" stop-color="#082bbc"/><stop offset="1" stop-color="#1f54ef"/>
+  </radialGradient>
+  <linearGradient id="glass" x1=".48" y1="0" x2=".58" y2="1">
+   <stop stop-color="#fff" stop-opacity=".59"/><stop offset=".55" stop-color="#dffcff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/>
+  </linearGradient>
+  <linearGradient id="white" x1=".4" y1="0" x2=".6" y2="1">
+   <stop stop-color="#ebfaff"/><stop offset=".29" stop-color="#fff"/><stop offset=".75" stop-color="#f6faff"/><stop offset="1" stop-color="#d4e8ff"/>
+  </linearGradient>
+  <linearGradient id="side" x1=".05" y1=".5" x2=".86" y2=".9">
+   <stop stop-color="#d9ebff"/><stop offset=".36" stop-color="#6596f6"/><stop offset=".6" stop-color="#8ec0ff"/><stop offset=".78" stop-color="#4472d4"/><stop offset="1" stop-color="#d1eaff"/>
+  </linearGradient>
+  <radialGradient id="float"><stop stop-color="#285dcd" stop-opacity=".4"/><stop offset="1" stop-color="#2152ca" stop-opacity="0"/></radialGradient>
+  <filter id="blur" x="-.6" y="-.6" width="2.2" height="2.2"><feGaussianBlur stdDeviation="5"/></filter>
+  <path id="tick" d="m79 101 25 23 46-55" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="star" d="M0-16C2-3 3-2 14 0 3 2 2 3 0 16-2 3-3 2-14 0-3-2-2-3 0-16Z"/>
+ </defs>
+ <ellipse cx="121" cy="199" rx="78" ry="10.5" fill="url(#float)"/>
+ <g transform="rotate(9 120 102) translate(7 -4) scale(.91 1)">
+  <use xlink:href="#s" x="14" y="9" fill="#3868cf" opacity=".27" filter="url(#blur)"/>
+  <path d="M112 13Q125 10 140 17Q164 30 199 38Q211 40 211 51L210 84C208 138 182 171 139 193Q130 198 112 193L100 74Z" fill="url(#edge)" stroke="#589afa"/>
+  <path d="M193 39Q208 40 209 52L207 92" stroke="#e5f8ff" stroke-width="2" opacity=".62"/>
+  <use xlink:href="#s" fill="url(#rim)" stroke="url(#pearl)" stroke-width="2.8"/>
+  <use xlink:href="#s" transform="translate(4.6 4.1) scale(.96)" fill="none" stroke="#efffff" stroke-width="1" opacity=".64"/>
+  <use xlink:href="#s" transform="translate(10.4 9.2) scale(.91)" fill="url(#lip)" stroke="url(#pearl)" stroke-width="2.2"/>
+  <use xlink:href="#s" transform="translate(13.9 12.3) scale(.88)" fill="url(#cobalt)" stroke="#f4ffff" stroke-opacity=".73" stroke-width="1.8"/>
+  <path d="M53 56Q53 50 61 48C82 44 94 40 111 30Q116 27 121 30Q144 42 171 48C142 51 91 80 57 126C52 113 49 85 53 56Z" fill="url(#glass)"/>
+  <path d="M172 117Q159 152 119 174Q105 170 88 153Q134 163 172 117Z" fill="#8fcfff" opacity=".16"/>
+  <path d="M54 87 53 58Q53 50 62 48Q83 44 92 39" stroke="white" stroke-width="2" opacity=".73"/>
+  <use xlink:href="#tick" x="5" y="11" stroke="#032287" opacity=".67" filter="url(#blur)"/>
+  <use xlink:href="#tick" x="3" y="6" stroke="url(#side)"/>
+  <use xlink:href="#tick" x="2" y="4" stroke="url(#side)"/>
+  <use xlink:href="#tick" x="1" y="2" stroke="#a9cdfc"/>
+  <use xlink:href="#tick" stroke="url(#white)"/>
+  <path d="m72 97q5-8 11-3l16 14m13 2 32-44q4-5 9-3" stroke="white" opacity=".86" stroke-width="2.2" stroke-linecap="round"/>
+ </g>
+ <use xlink:href="#star" transform="translate(57 33) scale(1.2)" fill="white"/>
+ <use xlink:href="#star" transform="translate(14 110) scale(.65)" fill="#5289f8"/>
+ <use xlink:href="#star" transform="translate(199 153) scale(.91)" fill="#5289f8"/>
+ <use xlink:href="#star" transform="translate(218 132) scale(.5)" fill="white"/>
+</svg>

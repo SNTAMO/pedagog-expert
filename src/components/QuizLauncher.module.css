@@ -1,0 +1,12 @@
+.launch {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--accent);
+  cursor: pointer;
+}
+.launch:hover { text-decoration: underline; }
+@media(max-width:700px) { .launch { width:100%; padding:10px 0; } }

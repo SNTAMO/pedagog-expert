@@ -20,6 +20,11 @@ check_noindex_page() {
 }
 for page in / /politika /programmy /programmy/pp-vospitatel-doshkolnogo-uchrezhdeniya /blog; do
   check_noindex_page "$page"
+  if [[ "$page" == /politika ]]; then
+    if grep -Fq 'data-course-quiz="launch"' "$tmp/body"; then echo "Unexpected quiz on $page"; exit 1; fi
+  else
+    grep -Fq 'data-course-quiz="launch"' "$tmp/body" || { echo "Missing quiz launcher on $page"; exit 1; }
+  fi
 done
 blog_listing=$(cat "$tmp/body")
 while read -r digest filename; do
@@ -55,6 +60,9 @@ for image in /images/activity-rectangles-704.webp /images/activity-rectangles-di
   expect_status "$image" 200
   cmp -s "$tmp/body" "public$image" || { echo "Image mismatch: $image"; exit 1; }
 done
+expect_status /images/quiz-shield.svg 200
+cmp -s "$tmp/body" public/images/quiz-shield.svg || { echo 'Quiz illustration mismatch'; exit 1; }
+echo 'Verified quiz launcher on home, catalog, course and blog, privacy exclusion and SVG.'
 verification=/yandex_3a83d798aeba4f8c.html
 expect_status "$verification" 200
 cmp -s "$tmp/body" "public$verification" || { echo "Yandex verification file mismatch"; exit 1; }
@@ -65,4 +73,4 @@ expect_status /robots.txt 200
 grep -Eq '^Disallow:[[:space:]]*/[[:space:]]*$' "$tmp/body"
 expect_status /api/lead 503
 expect_status /preview/blog/pk-ili-perepodgotovka 404
-echo 'Revision, pages, noindex, draft visibility and disabled leads verified.'
+echo 'Revision, pages, noindex, draft visibility and lead GET guard verified.'

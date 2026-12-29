@@ -84,6 +84,8 @@ export function startMeter(config: MeterConfig) {
       send?.('reachGoal', 'phone_click');
     } else if (link?.protocol === 'mailto:' && link.pathname === config.email) {
       send?.('reachGoal', 'email_click');
+    } else if (event.target.closest('[data-quiz-start]') && document.querySelector('#course-quiz[open]')) {
+      send?.('reachGoal', 'form_open');
     } else if (event.target.closest('[data-inquiry-trigger]') && document.querySelector('#inquiry-dialog[open]')) {
       send?.('reachGoal', 'form_open');
     }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import PedIcon from './PedIcon';
-import { captureLeadParams, leadContext } from '@/lib/lead-browser';
+import { captureLeadParams, leadContext, markLeadSent } from '@/lib/lead-browser';
 import styles from './InquiryPreview.module.css';
 import { usePhoneMask } from './usePhoneMask';
 
@@ -114,7 +114,7 @@ function InquiryFields({ action, prefix, contactPhone, request }: { action: stri
       });
       const result = await response.json().catch(() => ({}));
       if (response.ok && result.ok) {
-        try { sessionStorage.setItem('lead_sent', '1'); } catch { /* private mode */ }
+        markLeadSent();
         router.push('/spasibo');
         return;
       }

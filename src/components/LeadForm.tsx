@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { preset as getPreset } from '@/lib/lead-presets';
-import { captureLeadParams, leadContext } from '@/lib/lead-browser';
+import { captureLeadParams, leadContext, markLeadSent } from '@/lib/lead-browser';
 import { usePhoneMask } from './usePhoneMask';
 
 /**
@@ -92,11 +92,7 @@ export default function LeadForm({ presetName = 'default', source, title, classN
       if (res.ok && data.ok) {
         // Страница благодарности, а не сообщение на месте формы: на ней стоит
         // вторая цель аналитики и отдаётся то, что обещали.
-        try {
-          sessionStorage.setItem('lead_sent', '1');
-        } catch {
-          // приватный режим запрещает запись — заявке это мешать не должно
-        }
+        markLeadSent();
         router.push('/spasibo');
         return;
       }
