@@ -1,4 +1,6 @@
 const diagramSize:Record<string,{width:number;height:number}>={
+  '/images/editorial/formy-promezhutochnoy-attestatsii-uchashchikhsya-v-shkole-1-diagram.svg':{width:600,height:637},
+  '/images/editorial/formy-promezhutochnoy-attestatsii-uchashchikhsya-v-shkole-2-diagram.svg':{width:600,height:701},
   '/images/editorial/kak-vybrat-kursy-povysheniya-kvalifikatsii-pedagogu-1-diagram.svg':{width:600,height:701},
   '/images/editorial/kak-vybrat-kursy-povysheniya-kvalifikatsii-pedagogu-2-diagram.svg':{width:600,height:669},
   '/images/ppk-school-diagram.svg':{width:468,height:699},

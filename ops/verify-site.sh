@@ -78,7 +78,7 @@ while read -r digest filename; do
     cmp -s "$tmp/body" "public$image" || { echo "Image mismatch: $image"; exit 1; }
     echo "Verified $image: HTTP 200 and exact file match."
   fi
-  if [[ "$slug" == "kak-vybrat-kursy-povysheniya-kvalifikatsii-pedagogu" ]]; then
+  if [[ "$slug" == "kak-vybrat-kursy-povysheniya-kvalifikatsii-pedagogu" || "$slug" == "formy-promezhutochnoy-attestatsii-uchashchikhsya-v-shkole" ]]; then
     for suffix in 1440.webp 960.webp 640.webp 1-diagram.svg 2-diagram.svg; do
       image="/images/editorial/$slug-$suffix"
       grep -Fq "$image" "$tmp/body" || { echo "Missing $image at $article"; exit 1; }
