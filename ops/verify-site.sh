@@ -71,6 +71,11 @@ while read -r digest filename; do
   grep -Fq "href=\"$article\"" <<< "$blog_listing" || { echo "Missing link to $article in the blog"; exit 1; }
   check_noindex_page "$article"
   grep -Fq "property=\"og:type\" content=\"article\"" "$tmp/body" || { echo "Missing article metadata at $article"; exit 1; }
+  if [[ "$slug" == "formy-promezhutochnoy-attestatsii-uchashchikhsya-v-shkole" ]]; then
+    grep -Fq 'учитель не может сам поменять её на устный опрос' "$tmp/body" || { echo "Missing revised assessment guidance at $article"; exit 1; }
+    grep -Fq 'fgosreestr.edsoo.ru/api/files/foop/33' "$tmp/body" || { echo "Missing assessment source at $article"; exit 1; }
+    echo "Verified revised assessment guidance and federal curriculum source at $article."
+  fi
   if [[ "$slug" == "psikhologo-pedagogicheskiy-konsilium-v-shkole" ]]; then
     image=/images/ppk-school-diagram.svg
     grep -Fq "src=\"$image\"" "$tmp/body" || { echo "Missing diagram at $article"; exit 1; }
